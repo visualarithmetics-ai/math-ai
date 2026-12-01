@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Solar System Atlas — Planets, Orbits, Stars and Motion</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --paper:#F4F7FB; --surface:#FFFFFF; --ink:#0F1B2D; --ink2:#42536B; --ink3:#66768C;
+  --line:#D8E0EB; --accent:#0A57B8; --accent-soft:#E6F0FB;
+  --sun:#D4690A; --sun-soft:#FFF0DC; --teal:#0E7C7B; --teal-soft:#E1F3F2;
+  --good:#1E8A4C; --bad:#C23B2E; --warn:#8A5A00;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 48px;
+}
+.wrap{max-width:1100px; margin:0 auto}
+a{color:var(--accent); text-underline-offset:3px}
+a:hover{color:#073F86}
+a:focus-visible,.vcard:focus-visible,summary:focus-visible{outline:3px solid #7FB2EE; outline-offset:2px; border-radius:4px}
+h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0; line-height:1.15}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+
+.nav{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
+  background:var(--paper); border-bottom:1px solid var(--line);
+  max-width:1100px; margin:0 auto;
+}
+.nav ul{list-style:none; margin:0; padding:10px 0; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.nav li{flex:none}
+.nav a{
+  display:block; padding:6px 12px; border-radius:999px; text-decoration:none;
+  font-size:13px; font-weight:500; color:var(--ink2); border:1px solid transparent;
+}
+.nav a:hover{background:var(--surface); border-color:var(--line); color:var(--ink)}
+
+.hero{padding:40px 0 8px}
+.kicker{font-family:var(--font-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--sun); margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6vw,62px); font-weight:700; letter-spacing:-.025em; max-width:16ch}
+.hero .lead{font-size:clamp(17px,2.2vw,20px); color:var(--ink2); max-width:64ch; margin-top:18px}
+
+.ladder{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; margin-top:28px; box-shadow:0 1px 0 rgba(15,27,45,.02)}
+.ladder h2{font-size:20px}
+.ladder .sub{color:var(--ink3); font-size:14px; margin:4px 0 18px}
+.srow{display:grid; grid-template-columns:220px minmax(0,1fr); gap:4px 16px; align-items:center; padding:9px 0; border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0}
+.srow .name{font-weight:600; font-size:14px; line-height:1.3}
+.srow .name small{display:block; font-weight:400; color:var(--ink3); font-size:12.5px}
+.track{display:flex; align-items:center; gap:10px; min-width:0}
+.bar{flex:none; height:22px; border-radius:4px; background:var(--c,var(--accent)); width:calc((100% - 112px) * var(--v) / 620); min-width:3px}
+.track b{flex:none; width:102px; font-family:var(--font-mono); font-weight:500; font-size:13px; font-variant-numeric:tabular-nums}
+.ladder .foot{margin:14px 0 0; font-size:13px; color:var(--ink3)}
+@media(max-width:640px){.srow{grid-template-columns:minmax(0,1fr)}}
+
+.sec{margin-top:64px; scroll-margin-top:80px}
+.sec-head{max-width:72ch; margin-bottom:22px}
+.eyebrow{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:8px}
+.sec h2{font-size:clamp(26px,4vw,38px); font-weight:700; letter-spacing:-.018em}
+.sec-head p{color:var(--ink2); margin-top:12px; font-size:17px}
+.cols{display:grid; gap:24px; grid-template-columns:minmax(0,1fr); align-items:start}
+@media(min-width:880px){
+  .cols.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .cols.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+}
+.prose{min-width:0}
+.prose h3{font-size:18px; margin:20px 0 8px}
+.prose h3:first-child{margin-top:0}
+.prose h4{font-family:var(--font-display); font-size:16px; margin:18px 0 6px}
+.prose ul{margin:0 0 12px; padding-left:20px}
+.prose li{margin:5px 0}
+.prose strong{font-weight:600}
+
+.facts{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr); gap:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:0 0 14px; overflow:hidden}
+.facts dt,.facts dd{margin:0; padding:10px 14px; border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--font-mono); font-size:12px; color:var(--ink2); background:#F8FAFD; text-transform:uppercase; letter-spacing:.05em}
+.facts dd{font-size:15px}
+.facts dt:last-of-type,.facts dd:last-of-type{border-bottom:0}
+@media(max-width:560px){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts dt{border-bottom:0; padding-bottom:2px}
+}
+
+.note{background:var(--sun-soft); border:1px solid #F3D3A6; border-radius:10px; padding:12px 14px; font-size:14.5px; color:#5B3306; margin:14px 0}
+.note b{color:#8A4506}
+.callout{background:var(--accent-soft); border:1px solid #C9DDF5; border-radius:10px; padding:12px 14px; font-size:14.5px; color:#123E6E; margin:14px 0}
+.callout b{color:#0A57B8}
+.warnbox{background:#FFF7E8; border:1px solid #E8C98A; border-radius:10px; padding:12px 14px; font-size:14.5px; color:#5F4300; margin:14px 0}
+.warnbox b{color:#8A5A00}
+
+details{background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:14px 0; overflow:hidden}
+details summary{
+  cursor:pointer; padding:14px 16px; font-weight:600; font-family:var(--font-display);
+  font-size:15.5px; color:var(--ink); list-style:none;
+  display:flex; align-items:center; justify-content:space-between; gap:12px; background:#F8FAFD;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+"; font-family:var(--font-mono); font-size:18px; color:var(--accent); flex:none}
+details[open] summary::after{content:"−"}
+details summary:hover{color:var(--accent)}
+.details-body{padding:16px}
+.details-body p:last-child{margin-bottom:0}
+
+figure{margin:0; min-width:0}
+.fig{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px}
+.fig svg{display:block; width:100%; height:auto; max-width:100%}
+figcaption{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.5}
+.pair{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair .t{font-family:var(--font-display); font-weight:600; font-size:15px; margin-bottom:6px}
+
+.s-t{font-family:var(--font-body); font-size:13px; fill:var(--ink)}
+.s-b{font-weight:600}
+.s-m{fill:var(--ink3); font-size:12px}
+.s-mono{font-family:var(--font-mono); font-size:12px; fill:var(--ink2)}
+.s-big{font-size:20px; font-weight:600; font-family:var(--font-display)}
+
+.tbl{overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:540px}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--font-mono); font-weight:500; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); background:#EDF2F8; white-space:nowrap}
+td.n{font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:13px; white-space:nowrap}
+.cap{font-size:13px; color:var(--ink3); margin:-4px 0 12px}
+
+.watch-h{font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); margin:28px 0 10px}
+.watch{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.vcard{
+  display:grid; grid-template-columns:44px minmax(0,1fr); gap:12px; align-items:start;
+  padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  color:var(--ink); text-decoration:none; transition:border-color .15s, box-shadow .15s;
+}
+.vcard:hover{border-color:var(--accent); box-shadow:0 2px 10px rgba(10,87,184,.10); color:var(--ink)}
+.vplay{width:44px; height:44px; border-radius:50%; background:var(--accent-soft); display:grid; place-items:center}
+.vplay svg{width:18px; height:18px; fill:var(--accent); margin-left:2px}
+.vcard.page .vplay{background:var(--teal-soft); border-radius:12px}
+.vcard.page .vplay svg{fill:var(--teal); margin-left:0}
+.vt{display:block; font-weight:600; font-size:15px; line-height:1.3}
+.vt::after{content:" \2197"; color:var(--accent)}
+.vs{display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--ink3); margin:3px 0 6px; letter-spacing:.02em}
+.vd{display:block; font-size:13.5px; color:var(--ink2); line-height:1.45}
+
+.links{columns:2 280px; column-gap:28px; padding-left:18px; margin:0}
+.links li{margin:6px 0; break-inside:avoid}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--ink2); margin-top:10px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px}
+
+.sky-controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.sky-controls label{font-size:13.5px;color:var(--ink2);display:flex;align-items:center;gap:8px;font-family:var(--font-mono)}
+.sky-controls input[type=range]{accent-color:var(--accent);width:130px}
+.sky-controls input[type=date]{font-family:var(--font-mono);font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}
+.sky-wrap{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}
+#skyCanvas{display:block;width:100%;height:auto;border-radius:10px;background:#0B1424}
+.sky-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink2);margin-top:10px}
+.sky-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@media(max-width:640px){.sky-controls label{font-size:12.5px}.sky-controls input[type=range]{width:90px}}
+
+.energy-chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.energy-chart h3{font-size:16px;margin-bottom:14px}
+.ebar-row{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}
+.ebar-row .en{font-weight:600;font-size:13px}
+.ebar-track{position:relative;height:20px;background:#F0F4FA;border-radius:3px;overflow:hidden}
+.ebar-fill{position:absolute;top:0;left:0;height:100%;border-radius:3px}
+.ebar-fill.eff{background:#7FB2EE}
+.ebar-fill.act{background:#E85D3E}
+.ebar-val{font-family:var(--font-mono);font-size:12px;text-align:right;color:var(--ink2)}
+
+
+footer{margin-top:64px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--ink3); max-width:80ch}
+
+/* Refinements: comfortable reading, keyboard access and print output */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#0A57B8;padding:10px 14px;border:2px solid #0A57B8;border-radius:8px;font-weight:600}
+.skip-link:focus{top:12px}
+code{font-family:var(--font-mono);font-size:.92em;background:#EDF2F8;color:#243B58;padding:.08em .32em;border-radius:4px;overflow-wrap:anywhere}
+.hero{padding-top:34px}
+.sec{scroll-margin-top:92px}
+.nav{box-shadow:0 3px 12px rgba(20,40,70,.045)}
+.nav a[aria-current="location"]{background:var(--accent-soft);color:var(--accent);border-color:#C9DDF5}
+.fig,.ladder,.energy-chart,.sky-wrap{box-shadow:0 5px 22px rgba(28,51,84,.045)}
+.tbl:focus-within{outline:2px solid #7FB2EE;outline-offset:2px}
+button,input,select{font:inherit}
+input:focus-visible{outline:3px solid #7FB2EE;outline-offset:2px}
+@media(max-width:640px){
+  body{font-size:15.5px}
+  .hero{padding-top:28px}
+  .ladder{padding:17px}
+  .sec{margin-top:48px}
+  .facts dt,.facts dd{padding-left:12px;padding-right:12px}
+  .energy-chart{padding:14px}
+  .ebar-row{grid-template-columns:90px minmax(0,1fr) 72px;gap:6px;font-size:12px}
+}
+@media print{
+  :root{--paper:#fff;--surface:#fff;--ink:#111;--ink2:#333;--ink3:#555;--line:#bbb}
+  body{background:#fff!important;color:#111;padding:0;font-size:11pt}
+  .wrap{max-width:none}
+  .nav,.sky-controls,.skip-link{display:none!important}
+  .sec{break-inside:auto;margin-top:28px}
+  figure,.fig,.tbl,details,.watch,.ladder{break-inside:avoid;box-shadow:none}
+  details:not([open])>.details-body{display:block}
+  a{color:#111;text-decoration:underline}
+  .vcard{break-inside:avoid}
+  #skyCanvas{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+
+/* Reference catalogue and learning tools */
+.grid.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.panel h3{margin-top:0}
+.panel p:last-child{margin-bottom:0}
+.callout{border-left:4px solid #6D9DD3;background:#F1F6FC;padding:14px 16px;border-radius:0 10px 10px 0;margin:18px 0;color:#263B54}
+.small-note,.caption{font-size:12.5px;color:var(--ink3);line-height:1.55}
+.source-links{font-size:13px}
+.equation{font-family:var(--font-mono);font-size:1.1em;background:#EEF3F9;border-radius:7px;padding:8px 12px;display:inline-block;color:#1F3B5C}
+.panel label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}
+.panel input{width:100%;max-width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#172B43}
+.panel button{margin-top:12px;border:1px solid #2D67A4;background:#2D67A4;color:white;padding:9px 14px;border-radius:8px;font-weight:650;cursor:pointer}
+.panel button:hover{background:#214F80}
+.result{font-weight:700;color:#174F86;background:#EDF5FD;border-radius:8px;padding:11px;margin-top:12px;min-height:42px}
+.export-panel{margin-top:18px}
+@media(max-width:680px){.grid.two{grid-template-columns:1fr}.panel{padding:15px}}
+.explore-grid{margin:24px 0 8px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px}.explore-head{max-width:72ch}.explore-head h2{font-size:clamp(23px,3.4vw,32px)}.explore-head p{color:var(--ink2);margin-top:9px}.explore-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.explore-cards a{display:flex;flex-direction:column;gap:7px;text-decoration:none;color:var(--ink);background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:15px}.explore-cards a:hover{border-color:var(--accent);background:#f0f6fd}.explore-cards b{font-family:var(--font-display);font-size:14px}.explore-cards span{font-size:13px;color:var(--ink2);line-height:1.45}.seasonal-lab{margin:28px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 22px rgba(28,51,84,.045)}.lab-head h3{font-size:23px;margin:0 0 8px}.lab-head p{color:var(--ink2);max-width:78ch}.lab-controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;padding:12px;background:#f4f7fb;border-radius:10px;margin:16px 0}.lab-controls label{font-size:13px;font-weight:650}.lab-controls input[type=date]{padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff}.lab-controls input[type=range]{accent-color:var(--accent);min-width:160px;flex:1}.lab-controls output{font-family:var(--font-mono);font-size:13px}.lab-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px}.moon-card,.track-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f9fbfe;min-width:0}.moon-card{text-align:center}.moon-card svg{width:min(100%,200px)}.track-legend{font-size:12.5px;color:var(--ink2)}.track-card svg{width:100%;height:auto;display:block}.track-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}.track-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.dot-plei{background:#fff;border:1px solid #8192a8}.dot-moon{background:#f4df9a}.seasonal-lab .small-note{margin-top:12px}@media(max-width:720px){.explore-cards{grid-template-columns:1fr 1fr}.lab-grid{grid-template-columns:1fr}.moon-card svg{width:150px}}@media(max-width:460px){.explore-cards{grid-template-columns:1fr}.lab-controls input[type=range]{min-width:100%}}
+.moon-card{background:#0A1020;border-radius:12px;padding:16px;text-align:center;color:#E8E0D0}
+.moon-card b{display:block;margin-top:10px;font-size:16px;color:#f4df9a}
+.moon-card span{display:block;margin-top:4px;font-size:13px;color:#9fb3cc}
+.moon-card svg{display:block;margin:0 auto;background:#0A1020}
+
+.mono{font-family:var(--font-mono);font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="wrap">
+<main id="main-content">
+<nav aria-label="Sections" class="nav">
+<ul><li><a href="#bodies">The Sun &amp; planets</a></li><li><a href="#orbital-plane">Why orbits share a plane</a></li><li><a href="#planet-data">Planet data</a></li><li><a href="#satellites">Moons &amp; rings</a></li><li><a href="#mechanics">Orbital mechanics</a></li><li><a href="#barycenter">The moving Sun &amp; barycentre</a></li><li><a href="#energy">Energy &amp; temperature</a></li><li><a href="#lagrange">Lagrange points</a></li><li><a href="#trojans">Trojans &amp; resonances</a></li><li><a href="#apex">Solar neighbourhood</a></li><li><a href="#galaxy">The Sun in the Galaxy</a></li><li><a href="#cmb">Motion through the CMB</a></li><li><a href="#skyviewer">Explore the sky</a></li><li><a href="#pleiades">The Moon &amp; Pleiades</a></li><li><a href="#stars">Stars &amp; constellations</a></li>
+<li><a href="#sky-align">Sky alignment</a></li>
+<li><a href="#orbit-lab">Orbit lab</a></li>
+<li><a href="#data-tools">Calculators &amp; data</a></li><li><a href="#resources">Sources &amp; further reading</a></li></ul>
+</nav>
+<header class="hero">
+<div class="kicker">Reference atlas · physics and observation</div>
+<h1>Solar System Atlas</h1>
+<p class="lead">Planets, orbits, the Sun’s motion through the Galaxy, and tools to explore the sky. Data from NASA, JPL, ESA Gaia and Planck.</p>
+</header><section class="explore-grid" id="explore"><div class="explore-head"><div class="eyebrow">Start exploring</div><h2>From planetary systems to the wider Universe</h2><p>Start with the planets and orbital physics, then the barycentre and the Sun’s path in the Galaxy. Observing tools and the seasonal Moon–Pleiades guide come later.</p></div><div class="explore-cards"><a href="#bodies"><b>01 · The planetary system</b><span>Sun, planets, dwarf planets and their physical properties</span></a><a href="#mechanics"><b>02 · Orbital physics</b><span>Kepler’s laws, gravity, perturbations and resonances</span></a><a href="#barycenter"><b>03 · Motion and energy</b><span>Barycentre, energy balance and gravitational structures</span></a><a href="#galaxy"><b>04 · The Solar System in space</b><span>Solar motion, Galactic orbit and the cosmic microwave background</span></a><a href="#skyviewer"><b>05 · Observe the sky</b><span>Interactive sky map and seasonal observing guide</span></a><a href="#data-tools"><b>06 · Data and calculations</b><span>Reference tables, calculators and scientific sources</span></a></div></section><section class="sec" id="bodies">
+<div class="sec-head">
+<div class="eyebrow">The bodies themselves</div>
+<h2>Size, temperature, and spectra</h2>
+<p>The Sun's light is a near-blackbody continuum with absorption lines. Planets shine mostly by reflected sunlight and by their own thermal infrared.</p>
+</div>
+<div class="cols two">
+<div class="prose">
+<h3>The Sun</h3>
+<dl class="facts">
+<dt>Radius</dt><dd>695,700 km, about 109 Earth radii</dd>
+<dt>Volume</dt><dd>≈ 1.41×10¹⁸ km³, about 1.3 million Earths</dd>
+<dt>Photosphere</dt><dd>≈ 5,772 K</dd>
+<dt>Core</dt><dd>≈ 15.7 million K</dd>
+<dt>Corona</dt><dd>1–2 million K</dd>
+<dt>Spectral type</dt><dd>G2 V</dd>
+<dt>Peak emission</dt><dd>≈ 500 nm</dd>
+</dl>
+<div class="note"><b>A common mislabel.</b> The Sun is often called a "yellow dwarf". Its output peaks in the green, and the sum of all colors is close to white. G2 V is the spectral class; the yellow tint comes mostly from Earth's atmosphere.</div>
+</div>
+<div class="prose">
+<h3>Spectra in short</h3>
+<ul>
+<li><strong>Sun:</strong> continuum with Fraunhofer absorption lines from hydrogen, helium and metals in the cooler outer layers.</li>
+<li><strong>Rocky planets:</strong> emit mostly thermal infrared (about 5–50 µm), with absorption bands from CO₂, H₂O, O₃ and CH₄.</li>
+<li><strong>Venus:</strong> a thick CO₂ atmosphere absorbs strongly in the infrared and traps surface heat.</li>
+<li><strong>Earth:</strong> an infrared window near 8–13 µm lets heat escape; H₂O and CO₂ bands absorb outside it.</li>
+<li><strong>Gas giants:</strong> H₂ and He continuum with CH₄ and NH₃ bands, plus reflected sunlight.</li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:28px;font-size:18px">Temperatures</h3>
+<div class="tbl"><table>
+<thead><tr><th>Body</th><th>Effective temp.</th><th>Surface or 1-bar temp.</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Mercury</td><td class="n">≈ 440 K</td><td class="n">≈ 100–700 K</td><td>No atmosphere, large day–night swing</td></tr>
+<tr><td>Venus</td><td class="n">≈ 230 K</td><td class="n">≈ 735 K</td><td>Strong CO₂ greenhouse. Hotter than Mercury at the surface</td></tr>
+<tr><td>Earth</td><td class="n">≈ 255 K</td><td class="n">≈ 288 K</td><td>Greenhouse warming ≈ 33 K</td></tr>
+<tr><td>Mars</td><td class="n">≈ 210 K</td><td class="n">≈ 210–220 K mean</td><td>Extremes from −150 °C to +20 °C; thin CO₂ air</td></tr>
+<tr><td>Jupiter</td><td class="n">≈ 125 K</td><td class="n">≈ 165 K at 1 bar</td><td>Internal heat, no solid surface</td></tr>
+<tr><td>Saturn</td><td class="n">≈ 95 K</td><td class="n">≈ 135 K at 1 bar</td><td>Internal heat</td></tr>
+<tr><td>Uranus</td><td class="n">≈ 59 K</td><td class="n">≈ 76 K at 1 bar</td><td>Little internal heat</td></tr>
+<tr><td>Neptune</td><td class="n">≈ 59 K</td><td class="n">≈ 72 K at 1 bar</td><td>Internal heat</td></tr>
+<tr><td>Moon</td><td class="n">—</td><td class="n">≈ 100–390 K</td><td>No atmosphere</td></tr>
+</tbody>
+</table></div>
+<p class="cap">Effective temperatures for the giant planets are measured emission temperatures, including internal heat; the energy section below lists equilibrium temperatures from absorbed sunlight alone. Interiors: only the Sun's core is well constrained. Gas giants reach thousands of kelvin deep inside; Earth's outer core is roughly 3,000–5,000 K.</p>
+<div class="watch">
+<a class="vcard page" href="https://eyes.nasa.gov/apps/solar-system/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">NASA Eyes on the Solar System</span><span class="vs">INTERACTIVE · NASA</span><span class="vd">Real-time 3D view of planets, moons and missions with time control.</span></span>
+</a>
+</div>
+</section><section class="sec" id="orbital-plane">
+<div class="sec-head">
+<div class="eyebrow">Orbital architecture · Formation and dynamics</div>
+<h2>Why the planets orbit in nearly the same plane</h2>
+<p>The planets do not move on one mathematically perfect sheet, but their orbits are concentrated close to the ecliptic. This is a fossil of the Solar System's formation: the Sun and planets grew from a rotating cloud whose gas and dust settled into a flattened protoplanetary disk.</p>
+</div>
+<div class="cols two">
+<div class="prose">
+<h3>From a rotating cloud to a disk</h3>
+<p>A collapsing cloud contracts under gravity. Even a small initial rotation becomes more important as the cloud shrinks: conservation of angular momentum resists collapse perpendicular to the rotation axis. Gas particles collide, exchange momentum and dissipate random motion, so the cloud becomes flatter. Dust grains collide and stick; larger bodies grow through accretion and collisions.</p>
+<p>The result is not a perfectly thin disk. It has a finite thickness, turbulence, pressure, magnetic effects and local disturbances. Planets form within this disk, so their orbital angular-momentum vectors initially point in broadly the same direction. Later gravitational interactions, resonances, migration and collisions alter individual orbits without erasing the overall architecture.</p>
+<div class="callout"><b>Key distinction.</b> The ecliptic is Earth's orbital plane (more precisely, the mean ecliptic and equinox of a stated epoch). It is a convenient reference plane, not a rigid physical surface that every planet or satellite must follow.</div>
+<h3>Why the orbits are not identical</h3>
+<ul>
+<li><strong>Inclination:</strong> each planet's orbital plane is tilted by a small angle relative to the chosen reference plane.</li>
+<li><strong>Eccentricity:</strong> an orbit can be more or less elongated; coplanarity does not mean circularity.</li>
+<li><strong>Perturbations:</strong> planets continuously pull on one another, changing orbital elements over time.</li>
+<li><strong>Different reference planes:</strong> an inclination quoted relative to the ecliptic cannot be compared directly with one quoted relative to a planet's equator.</li>
+</ul>
+</div>
+<figure class="fig">
+<svg aria-label="A flattened protoplanetary disk with a central young star and planets forming within the disk" role="img" viewbox="0 0 560 360">
+<defs>
+<radialgradient id="diskStar"><stop offset="0" stop-color="#FFF7D6"></stop><stop offset=".55" stop-color="#F5B942"></stop><stop offset="1" stop-color="#D97706"></stop></radialgradient>
+<lineargradient id="diskBand" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#DCEBFA"></stop><stop offset=".5" stop-color="#A9C9E8"></stop><stop offset="1" stop-color="#6D91B8"></stop></lineargradient>
+</defs>
+<ellipse cx="280" cy="180" fill="url(#diskBand)" opacity=".28" rx="238" ry="82" stroke="#6D91B8" stroke-width="1.5"></ellipse>
+<ellipse cx="280" cy="180" fill="none" rx="190" ry="62" stroke="#6D91B8" stroke-dasharray="5 5"></ellipse>
+<ellipse cx="280" cy="180" fill="none" rx="135" ry="43" stroke="#6D91B8" stroke-dasharray="3 5"></ellipse>
+<ellipse cx="280" cy="180" fill="none" rx="76" ry="25" stroke="#6D91B8" stroke-dasharray="3 4"></ellipse>
+<circle cx="280" cy="180" fill="url(#diskStar)" r="25"></circle>
+<circle cx="190" cy="154" fill="#477EAF" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+<circle cx="390" cy="202" fill="#B66C4A" r="11" stroke="#FFFFFF" stroke-width="2"></circle>
+<circle cx="105" cy="195" fill="#718096" r="5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<path d="M45 276 Q280 330 515 276" fill="none" stroke="#A7B7C9" stroke-dasharray="4 5" stroke-width="1.2"></path>
+<text class="s-t s-b" text-anchor="middle" x="280" y="36">A rotating, flattened disk</text>
+<text class="s-t s-b" text-anchor="middle" x="280" y="224">young Sun</text>
+<text class="s-m" text-anchor="middle" x="280" y="315">Schematic — not to scale</text>
+<text class="s-m" x="70" y="115">Gas + dust</text>
+<path d="M115 120 L153 145" fill="none" stroke="#66768C"></path>
+</svg>
+<figcaption>As the cloud collapses, collisions and dissipation help the material settle into a rotating disk. Planets inherit approximately the disk's common orbital plane.</figcaption>
+</figure>
+</div>
+<h3 style="margin-top:28px;font-size:18px">Planetary orbital inclinations</h3>
+<p class="cap">Approximate inclinations relative to the J2000 ecliptic. These are small but non-zero; orbital elements slowly change under gravitational perturbations.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Planet</th><th>Inclination</th><th>What it tells us</th></tr></thead>
+<tbody>
+<tr><td>Mercury</td><td class="n">7.00°</td><td>The largest inclination among the eight major planets.</td></tr>
+<tr><td>Venus</td><td class="n">3.39°</td><td>Close to the ecliptic, but not exactly in it.</td></tr>
+<tr><td>Earth</td><td class="n">≈ 0°</td><td>Defines the ecliptic reference plane.</td></tr>
+<tr><td>Mars</td><td class="n">1.85°</td><td>A modest tilt relative to Earth's orbital plane.</td></tr>
+<tr><td>Jupiter</td><td class="n">1.30°</td><td>Its massive orbit strongly influences the system's long-term dynamics.</td></tr>
+<tr><td>Saturn</td><td class="n">2.49°</td><td>Its orbital plane is close to, but distinct from, the ecliptic.</td></tr>
+<tr><td>Uranus</td><td class="n">0.77°</td><td>Its orbit is very close to the ecliptic, despite the planet's extreme axial tilt.</td></tr>
+<tr><td>Neptune</td><td class="n">1.77°</td><td>Also follows a low-inclination heliocentric orbit.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin-top:28px;font-size:18px">And what about the moons?</h3>
+<div class="cols two">
+<div class="prose">
+<p>Most large regular moons orbit close to the equatorial plane of their parent planet. They probably formed in disks of gas and debris around the young giant planets, in a miniature version of the Solar System's formation. Tidal interactions can gradually change their orbits and synchronize rotation.</p>
+<p>That is why the Galilean moons of Jupiter and many of Saturn's regular moons have low inclinations relative to their planet's equator. Saturn's rings are also confined very close to the planet's equatorial plane.</p>
+</div>
+<div class="prose">
+<p><strong>There are important exceptions.</strong> Earth's Moon has an orbit inclined about 5.1° to the ecliptic. Triton, Neptune's largest moon, travels on a retrograde orbit — opposite Neptune's rotation — and is widely interpreted as a captured object. Many distant, irregular moons have strongly inclined or eccentric orbits, consistent with capture or later dynamical disruption.</p>
+<div class="note"><b>Do not mix the angles.</b> “Moon's inclination to the ecliptic” and “a satellite's inclination to its planet's equator” use different zero-planes. The numerical values answer different questions.</div>
+</div>
+</div>
+<div class="watch">
+<a class="vcard page" href="https://ssd.jpl.nasa.gov/?planet_pos" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">JPL approximate planetary positions</span><span class="vs">REFERENCE · NASA/JPL</span><span class="vd">Orbital elements, inclinations and the limits of simplified Keplerian calculations.</span></span>
+</a>
+<a class="vcard page" href="https://science.nasa.gov/solar-system/moons/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Moons of the Solar System</span><span class="vs">REFERENCE · NASA</span><span class="vd">An overview of natural satellites and their very different orbital histories.</span></span>
+</a>
+</div>
+</section><section class="sec" id="planet-data">
+<p class="eyebrow">REFERENCE CATALOGUE</p>
+<h2>Planetary reference data</h2>
+<p>This catalogue brings the main physical and orbital quantities into one place. Values are rounded reference values, not a substitute for a dated ephemeris. Rotation periods are sidereal; orbital periods are mean sidereal periods. Small differences between published tables can result from adopted constants, reference frames and epochs.</p>
+<div class="callout"><strong>How to read the numbers.</strong> 1 astronomical unit (AU) is the mean Earth–Sun distance, exactly 149,597,870.7 km. Orbital inclination in the table is measured relative to the mean ecliptic and equinox of J2000.0; eccentricity is dimensionless. A negative rotation period indicates retrograde rotation.</div>
+<div aria-label="Planetary physical and orbital data" class="tbl" role="region" tabindex="0">
+<table id="planetDataTable">
+<thead><tr><th>Body</th><th>Mean diameter (km)</th><th>Mass (10²⁴ kg)</th><th>Mean distance (AU)</th><th>Orbital period (years)</th><th>Eccentricity</th><th>Inclination (°)</th><th>Rotation (hours)</th></tr></thead>
+<tbody>
+<tr><th>Mercury</th><td>4,879</td><td>0.3301</td><td>0.3871</td><td>0.2408</td><td>0.2056</td><td>7.005</td><td>1,407.6</td></tr>
+<tr><th>Venus</th><td>12,104</td><td>4.867</td><td>0.7233</td><td>0.6152</td><td>0.0068</td><td>3.394</td><td>−5,832.5</td></tr>
+<tr><th>Earth</th><td>12,756</td><td>5.972</td><td>1.0000</td><td>1.0000</td><td>0.0167</td><td>0.000</td><td>23.934</td></tr>
+<tr><th>Mars</th><td>6,792</td><td>0.6417</td><td>1.5237</td><td>1.8808</td><td>0.0934</td><td>1.850</td><td>24.623</td></tr>
+<tr><th>Jupiter</th><td>142,984</td><td>1,898.2</td><td>5.2028</td><td>11.862</td><td>0.0489</td><td>1.303</td><td>9.925</td></tr>
+<tr><th>Saturn</th><td>120,536</td><td>568.34</td><td>9.5388</td><td>29.457</td><td>0.0565</td><td>2.485</td><td>10.656</td></tr>
+<tr><th>Uranus</th><td>51,118</td><td>86.813</td><td>19.191</td><td>84.017</td><td>0.0463</td><td>0.773</td><td>−17.24</td></tr>
+<tr><th>Neptune</th><td>49,528</td><td>102.41</td><td>30.07</td><td>164.8</td><td>0.0095</td><td>1.770</td><td>16.11</td></tr>
+</tbody>
+</table></div>
+<h3>Dwarf planets</h3>
+<div aria-label="Dwarf planet reference data" class="tbl" role="region" tabindex="0"><table><thead><tr><th>Body</th><th>Mean diameter (km)</th><th>Mean distance (AU)</th><th>Orbital period (years)</th><th>Eccentricity</th><th>Inclination (°)</th></tr></thead><tbody>
+<tr><th>Ceres</th><td>940</td><td>2.77</td><td>4.60</td><td>0.076</td><td>10.59</td></tr>
+<tr><th>Pluto</th><td>2,377</td><td>39.48</td><td>247.9</td><td>0.249</td><td>17.14</td></tr>
+<tr><th>Haumea</th><td>about 1,600 × 1,000 × 1,000</td><td>43.1</td><td>283.3</td><td>0.196</td><td>28.2</td></tr>
+<tr><th>Makemake</th><td>about 1,430</td><td>45.4</td><td>305.3</td><td>0.159</td><td>29.0</td></tr>
+<tr><th>Eris</th><td>about 2,326</td><td>67.7</td><td>557</td><td>0.440</td><td>44.0</td></tr>
+</tbody></table></div>
+<p class="small-note">Planetary physical values are based primarily on NASA/NSSDC and JPL reference tables. Dwarf-planet dimensions are less certain and, for rapidly rotating Haumea, a single spherical diameter is misleading. Orbital elements are rounded and slowly change under gravitational perturbations.</p>
+<p class="source-links">Primary references: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener" target="_blank">NASA/NSSDC Planetary Fact Sheet</a> · <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" rel="noopener" target="_blank">JPL Physical Parameters</a> · <a href="https://science.nasa.gov/solar-system/planets/" rel="noopener" target="_blank">NASA: About the Planets</a>.</p>
+</section><section class="sec" id="satellites">
+<p class="eyebrow">NATURAL SATELLITES</p>
+<h2>Moons, rings and satellite systems</h2>
+<p>Large moons are not simply smaller versions of planets. Some formed in circumplanetary disks, some were captured, and others may be products of giant impacts. Regular satellites usually orbit close to the equatorial plane of their parent planet; distant irregular satellites often have eccentric, highly inclined or retrograde orbits.</p>
+<div class="grid two">
+<article class="panel"><h3>Jupiter</h3><p><strong>Io</strong> — intense tidal heating and active volcanism.</p><p><strong>Europa</strong> — an icy shell over a likely global subsurface ocean.</p><p><strong>Ganymede</strong> — the Solar System’s largest moon; it has its own magnetic field.</p><p><strong>Callisto</strong> — an ancient, heavily cratered icy world.</p><p class="small-note">Three of the four Galilean moons (Io, Europa, Ganymede) are locked in a 1:2:4 orbital resonance; Callisto is not part of it.</p></article>
+<article class="panel"><h3>Saturn</h3><p><strong>Enceladus</strong> — jets of water-rich material emerge from fractures near its south pole.</p><p><strong>Titan</strong> — a dense nitrogen atmosphere and surface lakes and seas of methane and ethane.</p><p><strong>Rings</strong> — countless icy particles, with gaps and structure shaped partly by resonances and shepherd moons.</p></article>
+<article class="panel"><h3>Uranus</h3><p>Its regular moons orbit in a system strongly tilted with the planet’s extreme axial tilt. Miranda has a strikingly varied, tectonically disrupted surface; Ariel, Umbriel, Titania and Oberon are larger icy moons.</p></article>
+<article class="panel"><h3>Neptune</h3><p><strong>Triton</strong> moves on a retrograde orbit and is thought to be a captured Kuiper Belt object. Tidal evolution may eventually bring it close enough to be disrupted.</p></article>
+</div>
+<h3>Selected major moons: orbital scale</h3>
+<div aria-label="Selected moon orbital distances" class="tbl" role="region" tabindex="0"><table><thead><tr><th>Parent</th><th>Moon</th><th>Mean orbital radius (km)</th><th>Orbital period</th><th>Notable feature</th></tr></thead><tbody>
+<tr><td>Earth</td><td>Moon</td><td>384,400</td><td>27.32 days</td><td>Large impact-origin satellite; synchronous rotation</td></tr>
+<tr><td>Mars</td><td>Phobos</td><td>9,376</td><td>7.65 hours</td><td>Very close, inward-evolving orbit</td></tr>
+<tr><td>Mars</td><td>Deimos</td><td>23,463</td><td>30.3 hours</td><td>Small outer moon</td></tr>
+<tr><td>Jupiter</td><td>Io</td><td>421,700</td><td>1.77 days</td><td>Volcanic; 1:2:4 resonance chain</td></tr>
+<tr><td>Jupiter</td><td>Europa</td><td>671,100</td><td>3.55 days</td><td>Subsurface ocean candidate</td></tr>
+<tr><td>Jupiter</td><td>Ganymede</td><td>1,070,400</td><td>7.15 days</td><td>Largest moon</td></tr>
+<tr><td>Jupiter</td><td>Callisto</td><td>1,882,700</td><td>16.69 days</td><td>Ancient cratered surface</td></tr>
+<tr><td>Saturn</td><td>Enceladus</td><td>238,000</td><td>1.37 days</td><td>Active water-rich plumes</td></tr>
+<tr><td>Saturn</td><td>Titan</td><td>1,221,900</td><td>15.95 days</td><td>Dense atmosphere and hydrocarbon seas</td></tr>
+<tr><td>Neptune</td><td>Triton</td><td>354,800</td><td>5.88 days</td><td>Retrograde orbit</td></tr>
+</tbody></table></div>
+<h3>Why satellite orbits do not all lie in the ecliptic</h3>
+<p>The ecliptic is the reference plane of Earth’s orbit around the Sun. A moon is primarily governed by its planet’s gravity, rotation and formation history, so its regular orbit tends to align with the planet’s equator or a local Laplace plane—not necessarily with the ecliptic. The Moon is a notable case: its orbit is inclined by about 5.1° to the ecliptic. Triton is a major exception to the usual prograde regular-satellite pattern because it is retrograde.</p>
+<p class="source-links">Further reading: <a href="https://science.nasa.gov/solar-system/moons/facts/" rel="noopener" target="_blank">NASA: Moons — Facts</a> · <a href="https://science.nasa.gov/solar-system/moons/" rel="noopener" target="_blank">NASA: Moons of the Solar System</a>.</p>
+</section><section class="sec" id="mechanics">
+<p class="eyebrow">THE PHYSICS OF ORBITS</p>
+<h2>Orbital mechanics: from Kepler to Newton</h2>
+<h3>Kepler’s three laws</h3>
+<ol>
+<li><strong>Ellipses.</strong> In the two-body approximation, a bound orbit is an ellipse with the central body at one focus.</li>
+<li><strong>Equal areas.</strong> The line joining the bodies sweeps equal areas in equal times. A planet therefore moves faster near perihelion and slower near aphelion.</li>
+<li><strong>Harmonic law.</strong> For a small body orbiting a much more massive central body, the square of the orbital period is proportional to the cube of the semimajor axis: <span class="equation">P² = a³</span> when P is in years and a in AU around one solar mass.</li>
+</ol>
+<div class="fig"><svg aria-label="Elliptical orbit showing the Sun at one focus, perihelion and aphelion" role="img" viewbox="0 0 720 260"><ellipse cx="360" cy="130" fill="none" rx="260" ry="112" stroke="#4B83C5" stroke-width="3"></ellipse><line stroke="#9AA9BC" stroke-dasharray="5 5" x1="100" x2="620" y1="130" y2="130"></line><circle cx="455" cy="130" fill="#F6B73C" r="15" stroke="#D58B14" stroke-width="2"></circle><circle cx="100" cy="130" fill="#345" r="5"></circle><circle cx="620" cy="130" fill="#345" r="5"></circle><text fill="currentColor" font-size="15" text-anchor="middle" x="455" y="102">Central body (focus)</text><text fill="currentColor" font-size="14" text-anchor="middle" x="100" y="160">Aphelion</text><text fill="currentColor" font-size="14" text-anchor="middle" x="620" y="160">Perihelion</text><text fill="currentColor" font-size="13" text-anchor="middle" x="360" y="235">Schematic ellipse — not to scale</text></svg><p class="caption">An ellipse has two foci. The central body occupies one focus; the geometric centre is not generally the location of the Sun.</p></div>
+<h3>Newton’s form of Kepler’s third law</h3>
+<p>For two bodies with masses M and m, semimajor axis a and orbital period P:</p>
+<p class="equation">P² = 4π²a³ / [G(M + m)]</p>
+<p>This is exact for an isolated two-body system in Newtonian gravity. Real Solar System orbits are perturbed by other planets, non-spherical mass distributions, tides and relativistic effects. For high-precision positions, use a numerical ephemeris rather than this simple formula.</p>
+<h3>What changes an orbit?</h3>
+<ul><li><strong>Gravitational perturbations:</strong> planets exchange angular momentum and slowly alter orbital elements.</li><li><strong>Resonances:</strong> repeated gravitational alignments can amplify or organize orbital changes.</li><li><strong>Tides:</strong> internal dissipation transfers rotational and orbital energy and angular momentum.</li><li><strong>Non-gravitational forces:</strong> radiation pressure and outgassing matter for small bodies and spacecraft.</li></ul>
+<p class="source-links">Reference: <a href="https://ssd.jpl.nasa.gov/?planet_pos" rel="noopener" target="_blank">JPL approximate planetary positions</a> · <a href="https://ssd.jpl.nasa.gov/horizons/" rel="noopener" target="_blank">JPL Horizons</a>.</p>
+</section><section class="sec" id="barycenter">
+<div class="sec-head">
+<div class="eyebrow">Frame 1 · The Solar System</div>
+<h2>Everything orbits a moving center</h2>
+<p>The Sun holds 99.86% of the system's mass, but it does not sit at the center of mass. The barycenter shifts with the configuration of Jupiter and Saturn and never stays still.</p>
+</div>
+<div class="cols two">
+<div class="prose">
+<dl class="facts">
+<dt>Sun + Jupiter</dt><dd>The pair's barycenter lies about <code>1.07 R☉</code> from the Sun's center, just above the visible surface.</dd>
+<dt>Whole system</dt><dd>The offset ranges from nearly zero to <code>≈ 2.2 R☉</code> (≈ 1.5 million km) when Jupiter and Saturn align in certain ways.</dd>
+<dt>Sun's reflex speed</dt><dd>≈ <code>12.5 m/s</code> from Jupiter alone, with a period of <code>11.86 years</code>. The same signal is sought in exoplanet systems.</dd>
+<dt>Why it matters</dt><dd>The Solar System barycenter is the origin of the Barycentric Celestial Reference System (BCRS); the International Celestial Reference System (ICRS) specifies the orientation of its coordinate axes. JPL ephemerides use barycentric reference frames for precise Solar System dynamics.</dd>
+</dl>
+<p>Scale: <code>R☉ = 695,700 km ≈ 0.00465 AU</code>.</p>
+
+</div>
+<figure class="fig">
+<svg aria-label="Sun to scale, Sun–Jupiter barycenter just outside the surface, and the maximum system offset at 2.2 solar radii" role="img" viewbox="0 0 640 270">
+<defs>
+<radialgradient cx="40%" cy="40%" id="sunGrad">
+<stop offset="0%" stop-color="#FFF3D6"></stop>
+<stop offset="70%" stop-color="#FFD166"></stop>
+<stop offset="100%" stop-color="#E58A1F"></stop>
+</radialgradient>
+</defs>
+<circle cx="180" cy="110" fill="url(#sunGrad)" r="90" stroke="#E58A1F" stroke-width="2"></circle>
+<circle cx="180" cy="110" fill="#B45309" r="3"></circle>
+<text class="s-t s-m" text-anchor="middle" x="180" y="40">Sun, to scale</text>
+<line stroke="#9AA9BD" stroke-dasharray="3 4" x1="180" x2="378" y1="110" y2="110"></line>
+<circle cx="276" cy="110" fill="#0A57B8" r="5"></circle>
+<text class="s-t s-b" x="296" y="78">Sun–Jupiter barycenter</text>
+<text class="s-t s-m" x="296" y="94">1.07 R☉, just above the surface</text>
+<circle cx="378" cy="110" fill="#8C2F4B" r="5"></circle>
+<text class="s-t s-b" x="398" y="146">Maximum offset, all planets</text>
+<text class="s-t s-m" x="398" y="162">≈ 2.2 R☉ ≈ 1.5 million km</text>
+<line stroke="#0A57B8" stroke-linecap="round" stroke-opacity=".28" stroke-width="6" x1="180" x2="378" y1="225" y2="225"></line>
+<line stroke="#42536B" x1="180" x2="180" y1="215" y2="235"></line>
+<line stroke="#42536B" x1="270" x2="270" y1="215" y2="235"></line>
+<line stroke="#42536B" x1="360" x2="360" y1="215" y2="235"></line>
+<text class="s-t s-mono" text-anchor="middle" x="180" y="254">0</text>
+<text class="s-t s-mono" text-anchor="middle" x="270" y="254">1 R☉</text>
+<text class="s-t s-mono" text-anchor="middle" x="360" y="254">2 R☉</text>
+<text class="s-t s-m" x="400" y="229">system barycenter range</text>
+</svg>
+<figcaption>Distance from the Sun's center in solar radii. The shaded band marks where the system barycenter can lie.</figcaption>
+</figure>
+</div>
+<details>
+<summary>Open: planets — masses, distances, eccentricities, and orbital speeds</summary>
+<div class="details-body">
+<div class="tbl"><table>
+<thead><tr><th>Body</th><th>Mass (Earth = 1)</th><th>Mass (kg)</th><th>Mean distance</th><th>Period</th><th>Ecc.</th><th>Orbital speed</th></tr></thead>
+<tbody>
+<tr><td>Sun</td><td class="n">333,000</td><td class="n">1.989×10³⁰</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Mercury</td><td class="n">0.055</td><td class="n">3.30×10²³</td><td class="n">0.387 AU</td><td class="n">87.97 d</td><td class="n">0.206</td><td class="n">47.4 km/s</td></tr>
+<tr><td>Venus</td><td class="n">0.815</td><td class="n">4.87×10²⁴</td><td class="n">0.723 AU</td><td class="n">224.7 d</td><td class="n">0.007</td><td class="n">35.0 km/s</td></tr>
+<tr><td>Earth</td><td class="n">1</td><td class="n">5.97×10²⁴</td><td class="n">1.000 AU</td><td class="n">365.25 d</td><td class="n">0.017</td><td class="n">29.8 km/s</td></tr>
+<tr><td>Mars</td><td class="n">0.107</td><td class="n">6.42×10²³</td><td class="n">1.524 AU</td><td class="n">687 d</td><td class="n">0.093</td><td class="n">24.1 km/s</td></tr>
+<tr><td>Jupiter</td><td class="n">318</td><td class="n">1.90×10²⁷</td><td class="n">5.203 AU</td><td class="n">11.86 yr</td><td class="n">0.048</td><td class="n">13.1 km/s</td></tr>
+<tr><td>Saturn</td><td class="n">95.2</td><td class="n">5.68×10²⁶</td><td class="n">9.537 AU</td><td class="n">29.46 yr</td><td class="n">0.054</td><td class="n">9.7 km/s</td></tr>
+<tr><td>Uranus</td><td class="n">14.5</td><td class="n">8.68×10²⁵</td><td class="n">19.19 AU</td><td class="n">84.01 yr</td><td class="n">0.047</td><td class="n">6.8 km/s</td></tr>
+<tr><td>Neptune</td><td class="n">17.1</td><td class="n">1.02×10²⁶</td><td class="n">30.07 AU</td><td class="n">164.8 yr</td><td class="n">0.009</td><td class="n">5.4 km/s</td></tr>
+</tbody>
+</table></div>
+<p class="cap">1 AU = 149,597,870.7 km. Distances are mean semi-major axes.</p>
+</div>
+</details>
+<details>
+<summary>Open: major satellites — masses and mean distances from their primaries</summary>
+<div class="details-body">
+<div class="tbl"><table>
+<thead><tr><th>Satellite</th><th>Primary</th><th>Mass (Earth = 1)</th><th>Mean distance from primary</th></tr></thead>
+<tbody>
+<tr><td>Moon</td><td>Earth</td><td class="n">0.0123</td><td class="n">384,400 km</td></tr>
+<tr><td>Io</td><td>Jupiter</td><td class="n">0.015</td><td class="n">422,000 km</td></tr>
+<tr><td>Europa</td><td>Jupiter</td><td class="n">0.008</td><td class="n">671,000 km</td></tr>
+<tr><td>Ganymede</td><td>Jupiter</td><td class="n">0.025</td><td class="n">1,070,000 km</td></tr>
+<tr><td>Callisto</td><td>Jupiter</td><td class="n">0.018</td><td class="n">1,883,000 km</td></tr>
+<tr><td>Titan</td><td>Saturn</td><td class="n">0.0225</td><td class="n">1,222,000 km</td></tr>
+<tr><td>Triton</td><td>Neptune</td><td class="n">0.0036</td><td class="n">355,000 km</td></tr>
+</tbody>
+</table></div>
+</div>
+</details>
+<div class="watch-h">Watch and read</div>
+<div class="watch">
+<a class="vcard" href="https://www.sciencealert.com/mesmerising-animations-show-our-entire-solar-system-doesn-t-exactly-orbit-the-sun" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M5 3l16 9-16 9z"></path></svg></span>
+<span><span class="vt">The Sun's loops around the barycenter</span><span class="vs">ANIMATION · SCIENCEALERT</span><span class="vd">James O'Donoghue's animation of the Sun, Jupiter and Saturn pulling against each other. The Sun's motion is exaggerated.</span></span>
+</a>
+<a class="vcard page" href="https://spaceplace.nasa.gov/barycenter/en" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">What is a barycenter?</span><span class="vs">EXPLAINER · NASA SPACE PLACE</span><span class="vd">Seesaw pictures and a Sun–Jupiter illustration in plain language.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Barycenter_(astronomy)" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Barycenter (astronomy)</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">The math, with a table of Solar System examples.</span></span>
+</a>
+</div>
+</section><section class="sec" id="energy">
+<div class="sec-head">
+<div class="eyebrow">Energy · Absorption and emission</div>
+<h2>How much energy each body receives and emits</h2>
+<p>Effective temperature is the temperature of a blackbody that would emit as much as the body absorbs. The actual surface temperature is higher if a greenhouse effect operates, and lower if albedo is high.</p>
+</div>
+<div class="cols two flip" style="margin-bottom:24px">
+<figure class="fig">
+<svg aria-label="Earth's radiation budget: incoming, reflected, and outgoing energy" role="img" viewbox="0 0 720 420">
+<defs>
+<lineargradient id="sunRay" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#FFD166"></stop>
+<stop offset="1" stop-color="#FFB44D"></stop>
+</lineargradient>
+<lineargradient cx="40%" cy="40%" id="earthGrad">
+<stop offset="0%" stop-color="#7EC8E3"></stop>
+<stop offset="50%" stop-color="#4A90C2"></stop>
+<stop offset="100%" stop-color="#2E6B99"></stop>
+</lineargradient>
+<radialgradient cx="50%" cy="50%" id="atmGrad">
+<stop offset="70%" stop-color="#E8F4FF" stop-opacity="0"></stop>
+<stop offset="100%" stop-color="#E8F4FF" stop-opacity="0.5"></stop>
+</radialgradient>
+<marker id="arrY" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="5"><path d="M0 0L10 5L0 10z" fill="#E0A020"></path></marker>
+<marker id="arrR" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="5"><path d="M0 0L10 5L0 10z" fill="#E85D3E"></path></marker>
+<marker id="arrB" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="5"><path d="M0 0L10 5L0 10z" fill="#3B82C4"></path></marker>
+</defs>
+<circle cx="70" cy="210" fill="url(#sunRay)" r="38" stroke="#E58A1F" stroke-width="2"></circle>
+<text class="s-t s-b" text-anchor="middle" x="70" y="270">Sun</text>
+<circle cx="460" cy="210" fill="url(#atmGrad)" r="118"></circle>
+<circle cx="460" cy="210" fill="none" r="118" stroke="#B8D8F0" stroke-dasharray="2 4" stroke-width="1"></circle>
+<circle cx="460" cy="210" fill="url(#earthGrad)" r="90" stroke="#1F5FA5" stroke-width="1.5"></circle>
+<ellipse cx="430" cy="180" fill="#5AA05A" opacity=".65" rx="22" ry="14"></ellipse>
+<ellipse cx="495" cy="240" fill="#5AA05A" opacity=".55" rx="18" ry="11"></ellipse>
+<ellipse cx="460" cy="270" fill="#FFFFFF" opacity=".85" rx="10" ry="7"></ellipse>
+<ellipse cx="420" cy="130" fill="#FFFFFF" opacity=".8" rx="14" ry="7"></ellipse>
+<text class="s-t s-b" fill="#fff" text-anchor="middle" x="460" y="216">Earth</text>
+<line marker-end="url(#arrY)" stroke="url(#sunRay)" stroke-width="5" x1="112" x2="340" y1="210" y2="210"></line>
+<text class="s-t s-b" style="fill:#8A5A00" text-anchor="middle" x="225" y="198">Incoming: 340 W/m²</text>
+<text class="s-t s-m" style="fill:#8A5A00" text-anchor="middle" x="225" y="182">(1361/4, spherical average)</text>
+<line marker-end="url(#arrY)" stroke="#E0A020" stroke-dasharray="6 4" stroke-width="3.5" x1="360" x2="150" y1="180" y2="80"></line>
+<text class="s-t s-b" style="fill:#8A5A00" text-anchor="middle" x="255" y="120">Reflected: 100 W/m²</text>
+<text class="s-t s-m" style="fill:#8A5A00" text-anchor="middle" x="255" y="104">(albedo ≈ 0.30)</text>
+<line marker-end="url(#arrR)" stroke="#E85D3E" stroke-width="4" x1="460" x2="460" y1="120" y2="20"></line>
+<text class="s-t s-b" x="470" y="52">Outgoing IR: 240 W/m²</text>
+<line marker-end="url(#arrR)" stroke="#E85D3E" stroke-width="4" x1="370" x2="405" y1="235" y2="235"></line>
+<text class="s-t" style="fill:#9B2A1F" text-anchor="middle" x="390" y="288">Surface: 160 W/m²</text>
+<path d="M 340 235 Q 300 235, 330 200" fill="none" marker-end="url(#arrB)" stroke="#3B82C4" stroke-width="3.5"></path>
+<text class="s-t" style="fill:#1F5FA5" text-anchor="middle" x="260" y="252">Atmosphere: 80 W/m²</text>
+<line stroke="#D8E0EB" x1="60" x2="660" y1="380" y2="380"></line>
+<text class="s-t s-b" text-anchor="middle" x="360" y="404">Absorbed by the system: 240 W/m² (≈ 71%) · Reflected to space: 100 W/m²</text>
+</svg>
+<figcaption>Annual mean radiation budget of Earth. Of the 340 W/m² incoming solar radiation, the surface absorbs about 160, the atmosphere about 80, and 100 is reflected back to space. In equilibrium, the same amount leaves as infrared — but at present the balance is positive (see the note beside this figure).</figcaption>
+</figure>
+<div class="prose">
+<dl class="facts">
+<dt>Solar constant</dt><dd><code>1361 W/m²</code> at Earth's orbit (TSI from satellite data)</dd>
+<dt>Mean flux over the sphere</dt><dd><code>1361 / 4 ≈ 340 W/m²</code></dd>
+<dt>Earth's Bond albedo</dt><dd>≈ <code>0.30</code>, so about <code>100 W/m²</code> is reflected back</dd>
+<dt>Absorbed by the system</dt><dd>≈ <code>240 W/m²</code>, of which <code>160</code> by the surface and <code>80</code> by the atmosphere</dd>
+<dt>Effective temperature</dt><dd><code>T_eff ≈ 255 K</code> (−18 °C)</dd>
+<dt>Actual mean T</dt><dd><code>≈ 288 K</code> (+15 °C); the greenhouse effect adds <code>+33 K</code></dd>
+</dl>
+<div class="warnbox"><b>The balance is broken.</b> In 2025 Earth's energy imbalance reached <code>1.24 W/m²</code>: the system receives more than it emits. The rate of increase over 2001–2025 is <code>0.30 ± 0.1 W/m²</code> per decade. About <code>91%</code> of the excess goes into the ocean, <code>5%</code> into land, <code>3%</code> into the cryosphere, and <code>1%</code> into the atmosphere.</div>
+</div>
+</div>
+<h3 style="margin-top:28px;font-size:18px">Temperature comparison: effective vs. actual</h3>
+<div class="energy-chart">
+<h3>Equilibrium T from albedo (light, in front) and actual surface T (red, behind), K</h3>
+<div class="ebar-row"><span class="en">Mercury</span><div class="ebar-track"><div class="ebar-fill act" style="width:95.5%"></div><div class="ebar-fill eff" style="width:60.3%"></div></div><span class="ebar-val">442 / 700</span></div>
+<div class="ebar-row"><span class="en">Venus</span><div class="ebar-track"><div class="ebar-fill act" style="width:100.0%"></div><div class="ebar-fill eff" style="width:31.4%"></div></div><span class="ebar-val">230 / 733</span></div>
+<div class="ebar-row"><span class="en">Earth</span><div class="ebar-track"><div class="ebar-fill act" style="width:39.3%"></div><div class="ebar-fill eff" style="width:34.8%"></div></div><span class="ebar-val">255 / 288</span></div>
+<div class="ebar-row"><span class="en">Mars</span><div class="ebar-track"><div class="ebar-fill act" style="width:29.3%"></div><div class="ebar-fill eff" style="width:29.5%"></div></div><span class="ebar-val">216 / 215</span></div>
+<div class="ebar-row"><span class="en">Jupiter</span><div class="ebar-track"><div class="ebar-fill act" style="width:22.5%"></div><div class="ebar-fill eff" style="width:15.0%"></div></div><span class="ebar-val">110 / 165</span></div>
+<div class="ebar-row"><span class="en">Saturn</span><div class="ebar-track"><div class="ebar-fill act" style="width:18.4%"></div><div class="ebar-fill eff" style="width:11.1%"></div></div><span class="ebar-val">81 / 135</span></div>
+<div class="ebar-row"><span class="en">Uranus</span><div class="ebar-track"><div class="ebar-fill act" style="width:10.4%"></div><div class="ebar-fill eff" style="width:7.9%"></div></div><span class="ebar-val">58 / 76</span></div>
+<div class="ebar-row"><span class="en">Neptune</span><div class="ebar-track"><div class="ebar-fill act" style="width:9.8%"></div><div class="ebar-fill eff" style="width:6.3%"></div></div><span class="ebar-val">46 / 72</span></div>
+<p class="cap" style="margin-top:14px">Scale: 0–733 K, same scale for both bars. For gas giants, “actual T” refers to the 1-bar level, not a solid surface; for Mercury, actual T is the dayside.</p>
+</div>
+<h3 style="margin-top:28px;font-size:18px">Full table: fluxes, albedo, and temperatures</h3>
+<div class="tbl"><table>
+<thead><tr><th>Body</th><th>Solar flux (W/m²)</th><th>Bond albedo</th><th>T<sub>eq</sub> (from albedo)</th><th>Actual T</th><th>Extra energy source</th></tr></thead>
+<tbody>
+<tr><td>Mercury</td><td class="n">≈ 9126</td><td class="n">0.06</td><td class="n">442 K</td><td class="n">100–725 K</td><td class="n">—</td></tr>
+<tr><td>Venus</td><td class="n">≈ 2610</td><td class="n">0.77</td><td class="n">230 K</td><td class="n">733 K</td><td class="n">greenhouse, ≈ +500 K</td></tr>
+<tr><td>Earth</td><td class="n">1361</td><td class="n">0.30</td><td class="n">255 K</td><td class="n">288 K</td><td class="n">greenhouse, +33 K</td></tr>
+<tr><td>Mars</td><td class="n">≈ 590</td><td class="n">0.17</td><td class="n">216 K</td><td class="n">210–220 K</td><td class="n">weak, ≈ 0</td></tr>
+<tr><td>Jupiter</td><td class="n">≈ 50</td><td class="n">0.50</td><td class="n">110 K</td><td class="n">165 K (1 bar)</td><td class="n">internal, ≈ 7.5 W/m²</td></tr>
+<tr><td>Saturn</td><td class="n">≈ 14.8</td><td class="n">0.34</td><td class="n">81 K</td><td class="n">135 K (1 bar)</td><td class="n">internal heating</td></tr>
+<tr><td>Uranus</td><td class="n">≈ 3.7</td><td class="n">0.30</td><td class="n">58 K</td><td class="n">76 K (1 bar)</td><td class="n">very weak internal</td></tr>
+<tr><td>Neptune</td><td class="n">≈ 1.5</td><td class="n">0.29</td><td class="n">46 K</td><td class="n">72 K (1 bar)</td><td class="n">internal heating</td></tr>
+</tbody>
+</table></div>
+<p class="cap">Solar flux at orbit = <code>1361 / a²</code> W/m². T<sub>eq</sub> is the equilibrium temperature set by absorbed sunlight only. Giant planets that radiate internal heat have a higher measured effective temperature (Jupiter ≈ 125 K, Saturn ≈ 95 K, as in the first table).</p>
+<details>
+<summary>Open: why gas giants glow from within</summary>
+<div class="details-body">
+<p>Jupiter emits roughly twice what it receives from the Sun. Measured flux: <code>14.10 ± 0.03 W/m²</code> outgoing heat versus <code>6.61 ± 0.16 W/m²</code> absorbed sunlight. The difference <code>≈ 7.49 W/m²</code> is the internal heat flow that powers deep convection and atmospheric dynamics.</p>
+<p>Saturn also emits more than it absorbs; the source is gravitational energy released by differentiation and helium “rain-out”. Uranus is the exception: its internal flux is very small (<code>&lt; 42 mW/m²</code>), and the reason remains debated — perhaps it is not in thermal equilibrium.</p>
+</div>
+</details>
+<h3 style="margin-top:28px;font-size:18px">Satellites: energy with and without an atmosphere</h3>
+<div class="tbl"><table>
+<thead><tr><th>Satellite</th><th>Primary</th><th>Albedo</th><th>T<sub>eq</sub> (solar)</th><th>Actual T</th><th>Extra energy source</th></tr></thead>
+<tbody>
+<tr><td>Moon</td><td>Earth</td><td class="n">0.11</td><td class="n">271 K</td><td class="n">100–390 K</td><td>none, no atmosphere</td></tr>
+<tr><td>Europa</td><td>Jupiter</td><td class="n">0.64</td><td class="n">95 K</td><td class="n">≈ 103 K</td><td>tidal heating, <code>≈ 8 K</code></td></tr>
+<tr><td>Titan</td><td>Saturn</td><td class="n">0.21</td><td class="n">85 K</td><td class="n">≈ 93 K</td><td>greenhouse, <code>≈ 8 K</code></td></tr>
+<tr><td>Io</td><td>Jupiter</td><td class="n">0.63</td><td class="n">≈ 95 K</td><td class="n">≈ 110 K</td><td>extreme tidal heating</td></tr>
+<tr><td>Callisto</td><td>Jupiter</td><td class="n">0.22</td><td class="n">≈ 115 K</td><td class="n">≈ 120–160 K</td><td>weak internal heat</td></tr>
+</tbody>
+</table></div>
+<h3 style="margin-top:28px;font-size:18px">Earth: where the solar energy actually goes</h3>
+<div class="tbl"><table>
+<thead><tr><th>Component</th><th>Flux (W/m²)</th><th>Fraction of incoming</th><th>Comment</th></tr></thead>
+<tbody>
+<tr><td>Incoming solar radiation (TOA)</td><td class="n">≈ 340</td><td class="n">100%</td><td><code>1361/4</code> spherical average</td></tr>
+<tr><td>Reflected by clouds and atmosphere</td><td class="n">≈ 77</td><td class="n">≈ 23%</td><td>albedo ≈ 0.30</td></tr>
+<tr><td>Reflected by surface</td><td class="n">≈ 23</td><td class="n">≈ 7%</td><td>snow, ice, deserts</td></tr>
+<tr><td><strong>Absorbed by atmosphere</strong></td><td class="n"><strong>≈ 80</strong></td><td class="n"><strong>≈ 24%</strong></td><td>water vapor, ozone, aerosols</td></tr>
+<tr><td><strong>Absorbed by surface</strong></td><td class="n"><strong>≈ 160</strong></td><td class="n"><strong>≈ 47%</strong></td><td>main heating of ocean and land</td></tr>
+<tr><td><strong>Total absorbed by system</strong></td><td class="n"><strong>≈ 240</strong></td><td class="n"><strong>≈ 71%</strong></td><td><code>340 − 100</code> reflected</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><b>Northern Hemisphere is darkening faster.</b> Over 24 years of CERES satellite data, the difference in absorbed solar radiation between the Northern and Southern Hemispheres has reached <code>0.34 W/m²</code> per decade. In the northern subtropics (<code>20–42°</code>) the increase is <code>0.51 W/m²</code> per decade. Causes: reduced aerosol pollution over China, the US and Europe, shrinking snow and ice cover, and unexpectedly weak cloud compensation.</div>
+<details>
+<summary>Open: the Sun's spectrum and absorption bands in planetary atmospheres</summary>
+<div class="details-body">
+<p><strong>The Sun</strong> radiates almost as a blackbody at <code>5772 K</code>, peaking near <code>500 nm</code> (green), and the sum of all colors is white. On this continuum are superimposed Fraunhofer absorption lines from hydrogen, helium, and metals in the cooler outer layers.</p>
+<p><strong>Earth</strong> loses energy to space mainly in the infrared <code>5–50 µm</code>. The <code>8–13 µm</code> window lets some heat escape; <code>H₂O</code>, <code>CO₂</code>, <code>O₃</code>, and <code>CH₄</code> bands block the rest. Without the greenhouse effect, the mean T would be about <code>255 K</code>; with it, <code>288 K</code>.</p>
+<p><strong>Venus</strong> has a thick CO₂ atmosphere at <code>92 bar</code>: almost all thermal radiation is absorbed, and the surface reaches <code>733 K</code>.</p>
+<p><strong>Mars</strong> has a thin CO₂ atmosphere (<code>0.006 bar</code>) and a weak greenhouse effect (<code>≈ 5 K</code>).</p>
+<p><strong>Gas giants</strong> show <code>H₂</code> and <code>He</code> continuum with <code>CH₄</code> and <code>NH₃</code> absorption bands. Jupiter and Saturn add a noticeable internal IR component to reflected sunlight.</p>
+</div>
+</details>
+<div class="watch-h">Watch and read</div>
+<div class="watch">
+<a class="vcard page" href="https://ceres.larc.nasa.gov/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">NASA CERES</span><span class="vs">DATA · NASA LANGLEY</span><span class="vd">Satellite measurements of Earth's radiation budget and energy imbalance.</span></span>
+</a>
+<a class="vcard page" href="https://climate.nasa.gov/vital-signs/global-temperature/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Global Temperature</span><span class="vs">DATA · NASA CLIMATE</span><span class="vd">The measured temperature record and its relation to the energy balance.</span></span>
+</a>
+<a class="vcard page" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">NASA Planetary Fact Sheets</span><span class="vs">REFERENCE · NASA NSSDCA</span><span class="vd">Canonical values for solar flux, albedo and temperatures of every planet.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Earth%27s_energy_budget" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Earth's energy budget</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Breakdown of incoming, absorbed and outgoing radiation.</span></span>
+</a>
+</div>
+</section><section class="sec" id="lagrange">
+<div class="sec-head">
+<div class="eyebrow">A tool for the Sun–Earth system</div>
+<h2>Five Lagrange points</h2>
+<p>In the restricted three-body problem, five positions allow a small body to keep a fixed place relative to a Sun–Earth pair. Euler found the three collinear points in 1767; Lagrange found the two triangular ones in 1772.</p>
+</div>
+<div class="cols two flip">
+<figure class="fig">
+<svg aria-label="Sun–Earth Lagrange points L1–L5" role="img" viewbox="0 0 560 460">
+<circle cx="250" cy="230" fill="none" r="200" stroke="#9AA9BD" stroke-dasharray="5 6"></circle>
+<line stroke="#C5D2E3" x1="250" x2="350" y1="230" y2="56.8"></line>
+<line stroke="#C5D2E3" x1="350" x2="450" y1="56.8" y2="230"></line>
+<line stroke="#C5D2E3" x1="250" x2="350" y1="230" y2="403.2"></line>
+<line stroke="#C5D2E3" x1="350" x2="450" y1="403.2" y2="230"></line>
+<line stroke="#C5D2E3" x1="40" x2="500" y1="230" y2="230"></line>
+<circle cx="250" cy="230" fill="#FFB44D" r="26" stroke="#D4690A" stroke-width="2"></circle>
+<text class="s-t s-b" text-anchor="middle" x="250" y="235">Sun</text>
+<circle cx="450" cy="230" fill="#5AA0E0" r="11" stroke="#1F5FA5" stroke-width="1.5"></circle>
+<text class="s-t s-b" text-anchor="middle" x="450" y="268">Earth</text>
+<circle cx="418" cy="230" fill="#C23B2E" r="5.5"></circle>
+<text class="s-t s-b" style="fill:#9B2A1F" text-anchor="middle" x="414" y="210">L1</text>
+<text class="s-t s-m" text-anchor="middle" x="406" y="288">SOHO</text>
+<circle cx="484" cy="230" fill="#C23B2E" r="5.5"></circle>
+<text class="s-t s-b" style="fill:#9B2A1F" text-anchor="middle" x="492" y="210">L2</text>
+<text class="s-t s-m" text-anchor="middle" x="500" y="288">Webb</text>
+<circle cx="50" cy="230" fill="#C23B2E" r="5.5"></circle>
+<text class="s-t s-b" style="fill:#9B2A1F" text-anchor="middle" x="50" y="210">L3</text>
+<circle cx="350" cy="56.8" fill="#1E8A4C" r="7"></circle>
+<text class="s-t s-b" style="fill:#176B3A" text-anchor="middle" x="350" y="38">L4 · leading, +60°</text>
+<circle cx="350" cy="403.2" fill="#1E8A4C" r="7"></circle>
+<text class="s-t s-b" style="fill:#176B3A" text-anchor="middle" x="350" y="432">L5 · trailing, −60°</text>
+<text class="s-t s-m" x="20" y="454">L1 and L2 are drawn about 16× too far from Earth. The real distance is ≈ 1.5 million km.</text>
+</svg>
+<figcaption>Rotating frame with the Sun and Earth fixed. L4 and L5 form equilateral triangles with the Sun and Earth.</figcaption>
+<div class="legend"><span><i style="background:#C23B2E"></i>Unstable (saddle): L1, L2, L3</span><span><i style="background:#1E8A4C"></i>Stable for small mass ratio: L4, L5</span></div>
+</figure>
+<div class="prose">
+<ul>
+<li><strong>L1</strong> — between Earth and Sun, about <code>1.5 million km</code> sunward. SOHO observes the Sun from there.</li>
+<li><strong>L2</strong> — the same distance beyond Earth, away from the Sun. Webb and Euclid operate there; previously Planck and Gaia.</li>
+<li><strong>L3</strong> — on the far side of the Sun, hidden from Earth.</li>
+<li><strong>L4 and L5</strong> — the Trojan points, <code>±60°</code> from the planet.</li>
+</ul>
+<h3>Webb at L2</h3>
+<p>Webb launched on <code>25 December 2021</code>. It does not rest at L2. It flies a large, tilted halo orbit around the empty point, once every six months, with the distance from L2 varying from about <code>250,000</code> to <code>830,000 km</code>. Small thruster burns every few weeks keep it there, because the point is unstable.</p>
+<p>All of this geometry moves with the Sun through the Galaxy. None of it changes the Lagrange-point dynamics, which depend only on the two bodies.</p>
+</div>
+</div>
+<div class="watch-h">Watch and read</div>
+<div class="watch">
+<a class="vcard" href="https://svs.gsfc.nasa.gov/13553" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M5 3l16 9-16 9z"></path></svg></span>
+<span><span class="vt">James Webb Space Telescope orbit</span><span class="vs">ANIMATION · NASA GODDARD SVS</span><span class="vd">The halo orbit seen from above the Sun's north pole and from Earth.</span></span>
+</a>
+<a class="vcard" href="https://svs.gsfc.nasa.gov/13375" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M5 3l16 9-16 9z"></path></svg></span>
+<span><span class="vt">The James Webb Space Telescope at L2</span><span class="vs">VIDEO · NASA GODDARD SVS</span><span class="vd">Short explainer of why Webb flies to this point.</span></span>
+</a>
+<a class="vcard page" href="https://science.nasa.gov/asset/webb/james-webb-space-telescope-orbit/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Webb's orbit, NASA graphic</span><span class="vs">IMAGE · NASA</span><span class="vd">Halo orbit diagram with the 250,000–830,000 km range.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Lagrange_point" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Lagrange point</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Derivation, stability and a list of missions.</span></span>
+</a>
+</div>
+</section><section class="sec" id="trojans">
+<div class="sec-head">
+<div class="eyebrow">Orbits around L4 and L5</div>
+<h2>Trojan, tadpole, and horseshoe orbits</h2>
+<p>Trojans share a planet's orbit and librate around L4 or L5. They are locked in a 1:1 resonance with the planet, so their mean distance from the Sun matches the planet's.</p>
+</div>
+<div class="pair">
+<figure class="fig">
+<div class="t">Tadpole orbit around L4</div>
+<svg aria-label="Tadpole orbit around L4" role="img" viewbox="0 0 600 480">
+<circle cx="300" cy="240" fill="none" r="200" stroke="#9AA9BD" stroke-dasharray="5 6"></circle>
+<path d="M 508.6 164.1 A 222 222 0 0 0 261.5 21.4 L 269.1 64.7 A 178 178 0 0 1 467.3 179.1 Z" fill="#1E8A4C" fill-opacity=".18" stroke="#1E8A4C" stroke-linejoin="round" stroke-width="2.5"></path>
+<circle cx="300" cy="240" fill="#FFB44D" r="20" stroke="#D4690A" stroke-width="2"></circle>
+<text class="s-t s-b" style="font-size:20px" text-anchor="middle" x="300" y="290">Sun</text>
+<circle cx="500" cy="240" fill="#5AA0E0" r="9" stroke="#1F5FA5" stroke-width="1.5"></circle>
+<text class="s-t s-b" style="font-size:20px" text-anchor="middle" x="500" y="274">Planet</text>
+<circle cx="400" cy="67" fill="#1E8A4C" r="6"></circle>
+<text class="s-t s-b" style="font-size:20px;fill:#176B3A" x="414" y="62">L4</text>
+<circle cx="400" cy="413" fill="#1E8A4C" r="6"></circle>
+<text class="s-t s-b" style="font-size:20px;fill:#176B3A" x="414" y="420">L5</text>
+<circle cx="100" cy="240" fill="#C23B2E" r="6"></circle>
+<text class="s-t s-b" style="font-size:20px;fill:#9B2A1F" text-anchor="middle" x="100" y="224">L3</text>
+</svg>
+<figcaption>The body oscillates around a single point only.</figcaption>
+</figure>
+<figure class="fig">
+<div class="t">Horseshoe orbit</div>
+<svg aria-label="Horseshoe orbit enclosing L3, L4, and L5" role="img" viewbox="0 0 600 480">
+<circle cx="300" cy="240" fill="none" r="200" stroke="#9AA9BD" stroke-dasharray="5 6"></circle>
+<path d="M 488.8 131 A 218 218 0 1 0 488.8 349 L 457.6 331 A 182 182 0 1 1 457.6 149 Z" fill="#D4690A" fill-opacity=".14" stroke="#D4690A" stroke-linejoin="round" stroke-width="2.5"></path>
+<circle cx="300" cy="240" fill="#FFB44D" r="20" stroke="#D4690A" stroke-width="2"></circle>
+<text class="s-t s-b" style="font-size:20px" text-anchor="middle" x="300" y="290">Sun</text>
+<circle cx="500" cy="240" fill="#5AA0E0" r="9" stroke="#1F5FA5" stroke-width="1.5"></circle>
+<text class="s-t s-b" style="font-size:20px" text-anchor="middle" x="500" y="274">Planet</text>
+<circle cx="400" cy="67" fill="#1E8A4C" r="6"></circle>
+<text class="s-t s-b" style="font-size:20px;fill:#176B3A" x="414" y="62">L4</text>
+<circle cx="400" cy="413" fill="#1E8A4C" r="6"></circle>
+<text class="s-t s-b" style="font-size:20px;fill:#176B3A" x="414" y="420">L5</text>
+<circle cx="100" cy="240" fill="#C23B2E" r="6"></circle>
+<text class="s-t s-b" style="font-size:20px;fill:#9B2A1F" text-anchor="middle" x="100" y="224">L3</text>
+</svg>
+<figcaption>The body circles L4, L3, and L5 together, never passing the planet. Two orbits at slightly different radii make the closed shape.</figcaption>
+</figure>
+</div>
+<div class="cols two" style="margin-top:28px">
+<div class="prose">
+<h3>Orbit types</h3>
+<ul>
+<li><strong>Tadpole:</strong> oscillation around L4 or L5. Typical for most Jupiter Trojans.</li>
+<li><strong>Horseshoe:</strong> a large loop enclosing L3, L4, and L5. Some Earth co-orbitals follow it, as do Saturn's moons Janus and Epimetheus, which swap orbits about every four years.</li>
+<li><strong>Quasi-satellite:</strong> appears to orbit the planet itself while staying in 1:1 resonance. Usually temporary.</li>
+</ul>
+<h3>Key dynamics</h3>
+<ul>
+<li>L4 and L5 are linearly stable when <code>m_star / m_planet</code> exceeds about <code>24.96</code> (the Routh criterion, <code>μ ≲ 0.0385</code>). For the Sun–Jupiter ratio, ≈ <code>1047</code>.</li>
+<li>Motion near L4 or L5 combines a short epicyclic oscillation with a slow libration of its center.</li>
+<li>Jupiter Trojans typically librate with periods near <code>150 years</code> and amplitudes up to <code>80–90°</code>.</li>
+<li>Stability erodes through secular resonances, Jupiter–Saturn near-resonance effects and, for small bodies, Yarkovsky drift.</li>
+</ul>
+</div>
+<div class="prose">
+<h3>Who has Trojans</h3>
+<div class="tbl"><table>
+<thead><tr><th>Planet</th><th>Known Trojans</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Jupiter</td><td><code>15,283</code> (2025): <code>9,691</code> in L4, <code>5,592</code> in L5</td><td>L4 swarm is larger and spectrally more diverse; mean albedos of L4 and L5 are very close — <code>7.86%</code> and <code>7.35%</code>.</td></tr>
+<tr><td>Neptune</td><td>A few dozen</td><td>Can last billions of years. Inclinations up to about 30°.</td></tr>
+<tr><td>Mars</td><td>A few</td><td>For example, <code>5261 Eureka</code> at L5.</td></tr>
+<tr><td>Earth</td><td><code>2</code></td><td><code>2010 TK7</code> and <code>2020 XL5</code>, both at L4, plus temporary horseshoe co-orbitals.</td></tr>
+<tr><td>Venus, Uranus</td><td>Transient only</td><td>No long-term stable examples known.</td></tr>
+<tr><td>Saturn</td><td>None known</td><td>Jupiter's pull makes its Trojan region unstable.</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><b>Lucy.</b> Launched <code>16 October 2021</code>. By October 2026 it reached the L4 region after traveling over <code>2.2 billion miles</code> — a first. First flyby: <code>Eurybates</code>, <code>11 August 2027</code>; then <code>Polymele</code> (September 2027), <code>Leucus</code> (April 2028), <code>Orus</code> (November 2028), and the <code>Patroclus / Menoetius</code> pair (March 2033).</div>
+</div>
+</div>
+<div class="watch-h">Watch and read</div>
+<div class="watch">
+<a class="vcard" href="https://svs.gsfc.nasa.gov/4719/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M5 3l16 9-16 9z"></path></svg></span>
+<span><span class="vt">Lucy mission trajectory</span><span class="vs">ANIMATION · NASA GODDARD SVS</span><span class="vd">The whole mission in a Jupiter-rotating frame, the same view used in the diagrams above.</span></span>
+</a>
+<a class="vcard" href="https://svs.gsfc.nasa.gov/13948" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M5 3l16 9-16 9z"></path></svg></span>
+<span><span class="vt">Designing Lucy's path to the Trojan asteroids</span><span class="vs">VIDEO · NASA GODDARD SVS</span><span class="vd">How a twelve-year route reaches both Trojan swarms.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Jupiter_trojan" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Jupiter trojan</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Population, naming and origin theories.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Horseshoe_orbit" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Horseshoe orbit</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Janus and Epimetheus, Earth co-orbitals and the geometry.</span></span>
+</a>
+</div>
+</section><section class="sec" id="apex">
+<div class="sec-head">
+<div class="eyebrow">Frame 2 · The solar neighborhood</div>
+<h2>The Sun among nearby stars</h2>
+<p>Relative to the average motion of local stars, the Sun moves toward the solar apex. Stars ahead appear to diverge, stars behind converge — a consequence of the Sun's own motion.</p>
+</div>
+<div class="cols two">
+<div class="prose">
+<dl class="facts">
+<dt>Direction</dt><dd>Constellation Hercules, near the border with Lyra, <code>RA ≈ 18 h</code>, <code>Dec ≈ +30°</code>. Vega lies nearby on the sky only in projection.</dd>
+<dt>Speed vs. LSR</dt><dd>≈ <code>17.3 km/s</code> from updated Gaia kinematics (2025); the classic <code>19.4 km/s</code> is the historical “standard solar motion”.</dd>
+<dt>U, V, W</dt><dd><code>(+11.69, +10.16, +7.67) km/s</code> in Galactic rectangular coordinates.</dd>
+<dt>Antapex</dt><dd>The opposite point in Puppis / Columba.</dd>
+<dt>Discovered</dt><dd>William Herschel, 1783, from stellar proper motions. He put the apex near λ Herculis.</dd>
+<dt>Local Cloud</dt><dd>Relative to the nearby interstellar cloud the speed is higher — about <code>26 km/s</code>; this is the flow encountered by spacecraft at the heliosphere boundary.</dd>
+</dl>
+<div class="warnbox"><b>Do not confuse.</b> The Sun is not heading “toward Vega”. The apex merely projects near Vega on the sky; Vega is not the physical destination.</div>
+</div>
+<figure class="fig">
+<svg aria-label="Components of the Sun's motion relative to the LSR" role="img" viewbox="0 0 420 290">
+<line stroke="#9AA9BD" stroke-dasharray="3 4" x1="90" x2="223.2" y1="230" y2="230"></line>
+<line stroke="#9AA9BD" stroke-dasharray="3 4" x1="223.2" x2="296.6" y1="230" y2="156.6"></line>
+<line stroke="#9AA9BD" stroke-dasharray="3 4" x1="296.6" x2="296.6" y1="156.6" y2="69.6"></line>
+<line stroke="#9AA9BD" stroke-dasharray="3 4" x1="90" x2="90" y1="230" y2="143"></line>
+<line stroke="#9AA9BD" stroke-dasharray="1 5" x1="90" x2="296.6" y1="143" y2="69.6"></line>
+<defs>
+<marker id="ah" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5"><path d="M0 0L9 4.5L0 9z" fill="#0A57B8"></path></marker>
+<marker id="ah2" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5"><path d="M0 0L9 4.5L0 9z" fill="#42536B"></path></marker>
+</defs>
+<line marker-end="url(#ah)" stroke="#0A57B8" stroke-width="3.5" x1="90" x2="296.6" y1="230" y2="69.6"></line>
+<line marker-end="url(#ah2)" stroke="#42536B" stroke-width="2" x1="90" x2="216" y1="230" y2="230"></line>
+<line marker-end="url(#ah2)" stroke="#42536B" stroke-width="2" x1="223.2" x2="291" y1="230" y2="162"></line>
+<line marker-end="url(#ah2)" stroke="#42536B" stroke-width="2" x1="296.6" x2="296.6" y1="156.6" y2="76"></line>
+<circle cx="90" cy="230" fill="#FFB44D" r="9" stroke="#D4690A" stroke-width="1.5"></circle>
+<text class="s-t s-b" text-anchor="middle" x="90" y="258">Sun</text>
+<text class="s-t" text-anchor="middle" x="156" y="250">U = +11.69 (toward Galactic center)</text>
+<text class="s-t" dx="-70" dy="-4" text-anchor="start" transform="rotate(-45 278 206)" x="278" y="206">V = +10.16 (rotation)</text>
+<text class="s-t" x="306" y="118">W = +7.67</text>
+<text class="s-t s-m" x="306" y="134">toward north Galactic pole</text>
+<text class="s-t s-big" style="fill:#0A57B8" transform="rotate(-24 128 120)" x="128" y="120">≈ 17.3 km/s</text>
+</svg>
+<figcaption>Components of the Sun's velocity relative to the LSR. Total: √(11.69² + 10.16² + 7.67²) ≈ 17.3 km/s.</figcaption>
+</figure>
+</div>
+<div class="watch-h">Watch and read</div>
+<div class="watch">
+<a class="vcard" href="https://www.youtube.com/watch?v=hNGC8qDEntM" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M5 3l16 9-16 9z"></path></svg></span>
+<span><span class="vt">Gaia's stellar motion for the next 1.6 million years</span><span class="vs">VIDEO · ESA · 0:45</span><span class="vd">Star trails that drift to one side of the sky. ESA notes the drift comes from the Sun's own motion.</span></span>
+</a>
+<a class="vcard" href="https://www.youtube.com/watch?v=87lgSRVUSxM" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M5 3l16 9-16 9z"></path></svg></span>
+<span><span class="vt">The motion of two million stars</span><span class="vs">VIDEO · ESA / GAIA</span><span class="vd">Five million years of sky in a few minutes. The Galactic plane slowly shifts sideways.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Solar_apex" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Solar apex</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Sky map of apex and antapex, plus the history of the measurement.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Local_standard_of_rest" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Local Standard of Rest</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">How the LSR is defined and why published values differ.</span></span>
+</a>
+</div>
+</section><section class="sec" id="galaxy">
+<div class="sec-head">
+<div class="eyebrow">Frame 3 · The Galaxy</div>
+<h2>One lap around the Galaxy</h2>
+<p>The entire Solar System rides the rotation of the Milky Way's disk on a nearly circular orbit about 8.2 kpc from the center. One lap takes ~230 million years; the Sun has completed about 20.</p>
+</div>
+<div class="cols two flip">
+<figure class="fig">
+<svg aria-label="Top view of the Milky Way with the Sun's orbit" role="img" viewbox="0 0 520 440">
+<circle cx="260" cy="220" fill="#EAF2FB" r="200" stroke="#BCD0E8"></circle>
+<circle cx="260" cy="220" fill="none" r="133" stroke="#D3E1F2" stroke-dasharray="2 5"></circle>
+<circle cx="260" cy="220" fill="none" r="67" stroke="#D3E1F2" stroke-dasharray="2 5"></circle>
+<ellipse cx="260" cy="220" fill="#FFD9A0" rx="38" ry="14" stroke="#E58A1F" transform="rotate(-25 260 220)"></ellipse>
+<circle cx="260" cy="220" fill="#B45309" r="4"></circle>
+<text class="s-t s-m" x="272" y="200">Galactic center</text>
+<circle cx="260" cy="220" fill="none" r="109" stroke="#0A57B8" stroke-dasharray="6 5" stroke-width="1.5"></circle>
+<line stroke="#9AA9BD" stroke-dasharray="3 4" x1="260" x2="260" y1="224" y2="322"></line>
+<circle cx="260" cy="329" fill="#FFB44D" r="8" stroke="#D4690A" stroke-width="1.5"></circle>
+<defs><marker id="ag" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="5"><path d="M0 0L10 5L0 10z" fill="#0A57B8"></path></marker></defs>
+<line marker-end="url(#ag)" stroke="#0A57B8" stroke-width="3" x1="252" x2="176" y1="329" y2="329"></line>
+<text class="s-t s-b" style="fill:#0A57B8" text-anchor="middle" x="176" y="355">≈ 240 km/s</text>
+<text class="s-t" text-anchor="middle" x="176" y="372">toward Cygnus (l = 90°)</text>
+<text class="s-t s-b" x="272" y="352">Sun</text>
+<text class="s-t s-m" x="266" y="278">8.2 kpc ≈ 27,000 ly</text>
+<text class="s-t s-m" x="436" y="140">disk radius ≈ 15 kpc</text>
+<text class="s-t s-m" x="30" y="416">View from the north Galactic pole. Rotation is clockwise. Schematic, not an arm map.</text>
+</svg>
+<figcaption>The Sun at the bottom of its orbit, moving left. From the Sun, that direction is Galactic longitude 90°, in Cygnus.</figcaption>
+</figure>
+<div class="prose">
+<dl class="facts">
+<dt>Distance to center</dt><dd><code>≈ 8.1–8.3 kpc</code> (≈ 26,000–27,000 ly)</dd>
+<dt>Circular speed</dt><dd>LSR ≈ <code>220–240 km/s</code>; modern values cluster near <code>231–236 km/s</code>.</dd>
+<dt>Sun's speed</dt><dd>≈ <code>240–250 km/s</code> relative to the Galactic center</dd>
+<dt>Galactic year</dt><dd>≈ <code>225–250 million years</code></dd>
+<dt>Acceleration</dt><dd>Gaia measured the pull toward the Galactic center via quasar drift: ≈ <code>0.23 nm/s²</code>.</dd>
+<dt>Tilt</dt><dd>The ecliptic is inclined about <code>60°</code> to the Galactic plane.</dd>
+</dl>
+</div>
+</div>
+<h3 style="margin-top:28px;font-size:18px">Bobbing through the plane</h3>
+<div class="cols two">
+<div class="prose">
+<p>The Sun also oscillates vertically across the disk with a period of roughly <code>60–70 million years</code>, which is about three to four bobs per lap. The excursion is on the order of <code>100 parsecs</code>, small against the disk's <code>15 kpc</code> radius. Published periods and amplitudes depend on the mass model used.</p>
+</div>
+<figure class="fig">
+<svg aria-label="Edge-on sketch of the Sun's vertical oscillation" role="img" viewbox="0 0 520 150">
+<line stroke="#9AA9BD" stroke-dasharray="3 4" x1="20" x2="500" y1="75" y2="75"></line>
+<path d="M20 75 C 55 20, 90 20, 125 75 S 195 130, 230 75 S 300 20, 335 75 S 405 130, 440 75" fill="none" stroke="#0A57B8" stroke-width="2.5"></path>
+<text class="s-t s-m" text-anchor="end" x="500" y="68">Galactic plane</text>
+<text class="s-t" x="20" y="144">One Galactic year ≈ 230 Myr, about 3.5 vertical cycles. Amplitude exaggerated.</text>
+</svg>
+</figure>
+</div>
+<div class="watch-h">Watch and explore</div>
+<div class="watch">
+<a class="vcard page" href="https://www.cosmos.esa.int/web/gaia" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Orbits of the nearby stars around the galaxy</span><span class="vs">MISSION PAGE · ESA / GAIA</span><span class="vd">Gaia's catalogue of stellar positions and motions, the data behind orbit animations of nearby stars.</span></span>
+</a>
+<a class="vcard page" href="https://www.esa.int/Science_Exploration/Space_Science/Gaia" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Fly between Gaia stars</span><span class="vs">MISSION PAGE · ESA</span><span class="vd">Overview of the Gaia mission and its three-dimensional map of the Milky Way.</span></span>
+</a>
+<a class="vcard page" href="https://apod.nasa.gov/apod/ap240804.html" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">APOD: Gaia, Here Comes the Sun</span><span class="vs">VIDEO PAGE · NASA APOD</span><span class="vd">A 3D flight through Gaia star data that ends at the Sun and Earth.</span></span>
+</a>
+<a class="vcard page" href="https://zah.uni-heidelberg.de/gaia/outreach/gaiasky" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Gaia Sky</span><span class="vs">FREE SOFTWARE · HEIDELBERG</span><span class="vd">Desktop 3D explorer for Gaia stellar motions and the Sun's neighborhood.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Galactic_year" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Galactic year</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Why quoted periods range from 225 to 250 million years.</span></span>
+</a>
+</div>
+</section><section class="sec" id="cmb">
+<div class="sec-head">
+<div class="eyebrow">Frame 4 · The Universe</div>
+<h2>Motion through the microwave background</h2>
+<p>The cosmic microwave background is nearly identical in all directions. Our motion creates a Doppler dipole: the sky ahead is slightly hotter, behind slightly cooler. The dipole is about <code>0.1%</code> of the background temperature.</p>
+</div>
+<div class="cols two flip">
+<figure class="fig">
+<svg aria-label="Schematic all-sky map showing the dipole" role="img" viewbox="0 0 640 330">
+<defs>
+<clippath id="sky"><ellipse cx="320" cy="165" rx="290" ry="140"></ellipse></clippath>
+<radialgradient id="hot"><stop offset="0" stop-color="#E4562B" stop-opacity=".85"></stop><stop offset="1" stop-color="#E4562B" stop-opacity="0"></stop></radialgradient>
+<radialgradient id="cold"><stop offset="0" stop-color="#2F72B8" stop-opacity=".85"></stop><stop offset="1" stop-color="#2F72B8" stop-opacity="0"></stop></radialgradient>
+</defs>
+<ellipse cx="320" cy="165" fill="#F3EFE9" rx="290" ry="140"></ellipse>
+<g clip-path="url(#sky)">
+<circle cx="475" cy="90" fill="url(#hot)" r="190"></circle>
+<circle cx="185" cy="240" fill="url(#cold)" r="190"></circle>
+<line stroke="#5B6B80" stroke-dasharray="4 5" x1="30" x2="610" y1="165" y2="165"></line>
+<line stroke="#5B6B80" stroke-dasharray="1 5" x1="320" x2="320" y1="25" y2="305"></line>
+</g>
+<ellipse cx="320" cy="165" fill="none" rx="290" ry="140" stroke="#9AA9BD" stroke-width="1.5"></ellipse>
+<circle cx="475" cy="90" fill="#fff" r="5" stroke="#8C2F1A" stroke-width="2"></circle>
+<circle cx="185" cy="240" fill="#fff" r="5" stroke="#1F4F86" stroke-width="2"></circle>
+<text class="s-t s-b" style="fill:#7A2410" x="488" y="64">Hot: (264.0°, +48.3°)</text>
+<text class="s-t s-m" style="fill:#7A2410" x="488" y="80">Crater / Leo region</text>
+<text class="s-t s-b" style="fill:#173F6E" text-anchor="end" x="172" y="276">Cold: (84.0°, −48.3°)</text>
+<text class="s-t s-m" x="326" y="180">Galactic center, l = 0°</text>
+<text class="s-t s-m" x="34" y="159">Galactic plane</text>
+</svg>
+<figcaption>Schematic all-sky map in Galactic coordinates (l increases to the left). Contrast is greatly exaggerated: the real dipole is <code>±3.36 mK</code> on <code>2.7255 K</code>.</figcaption>
+</figure>
+<div class="prose">
+<dl class="facts">
+<dt>Sun vs. CMB</dt><dd><code>369.82 ± 0.11 km/s</code> (Planck 2018)</dd>
+<dt>Direction</dt><dd><code>(l, b) = (264.021°, +48.253°)</code>, near <code>RA 11 h 12 m</code>, <code>Dec −7°</code></dd>
+<dt>Dipole</dt><dd>≈ <code>3.36 mK</code> on <code>2.7255 K</code></dd>
+<dt>Local Group</dt><dd><code>620 ± 15 km/s</code> toward <code>(l, b) ≈ (271.9°, +29.6°)</code> from Planck; independent reconstructions give <code>616 ± 29 km/s</code> at <code>(272°, +27°)</code> — good agreement.</dd>
+</dl>
+<div class="callout"><b>Independent check.</b> Planck-2018 higher multipoles (modulation and aberration, BipoSH) confirm the amplitude and direction at <code>4.5–5σ</code>, meaning the dipole and its modulation-aberration fingerprint share a common origin.</div>
+</div>
+</div>
+<details>
+<summary>Open: dipole history and the open quasar-dipole tension</summary>
+<div class="details-body">
+<ul>
+<li><strong>1969:</strong> Edward Conklin reports the first hint of the dipole.</li>
+<li><strong>1971:</strong> Paul Henry makes the next measurement.</li>
+<li><strong>1976–77:</strong> Corey &amp; Wilkinson, then Smoot, Gorenstein &amp; Muller, measure it confidently.</li>
+<li><strong>1990s:</strong> COBE confirms with high precision; WMAP and Planck refine.</li>
+</ul>
+<p><strong>Open question.</strong> The quasar dipole from <code>CatWISE2020</code> appears larger than the kinematic CMB dipole at <code>369 km/s</code> predicts. A 2026 Bayesian analysis strongly prefers the canonical value over the higher quasar-dipole value. This could indicate either a sample systematic or new physics — the question remains open.</p>
+<div class="warnbox"><b>Not an “absolute rest frame”.</b> The CMB frame is a preferred cosmological frame, in which the dipole vanishes, but not an absolute one. The tension between the kinematic CMB dipole and the galaxy-count dipole remains an active area of study.</div>
+</div>
+</details>
+<div class="watch-h">Watch and read</div>
+<div class="watch">
+<a class="vcard page" href="https://www.esa.int/Science_Exploration/Space_Science/Planck" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Mapping the CMB with Planck</span><span class="vs">MISSION PAGE · ESA</span><span class="vd">How Planck at L2 scanned the sky to build its CMB maps.</span></span>
+</a>
+<a class="vcard page" href="https://science.nasa.gov/image-article/apod-2022-april-3-cmb-dipole-speeding-through-the-universe/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">CMB Dipole: Speeding Through the Universe</span><span class="vs">IMAGE ESSAY · NASA APOD</span><span class="vd">COBE's all-sky dipole, and how Earth, Sun, Galaxy and Local Group speeds stack up.</span></span>
+</a>
+<a class="vcard page" href="https://arxiv.org/abs/1807.06205" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Planck 2018 results. I. Overview</span><span class="vs">PAPER · ARXIV</span><span class="vd">Source of the 369.82 km/s dipole velocity and its direction.</span></span>
+</a>
+<a class="vcard page" href="https://lambda.gsfc.nasa.gov/" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">NASA LAMBDA</span><span class="vs">DATA ARCHIVE · NASA</span><span class="vd">Full CMB data products from COBE, WMAP and Planck.</span></span>
+</a>
+</div>
+</section><section class="sec" id="skyviewer">
+<div class="sec-head">
+<div class="eyebrow">Interactive · Observations from Earth</div>
+<h2>The sky at any moment of the year</h2>
+<p>The panel is a teaching aid: it plots the Sun, Moon, eight planets and a selected set of bright stars above the horizon for a chosen location on Earth. Change the date, UTC time and coordinates to see how the sky changes through the day and year. The starting coordinates are approximately those of Vilnius; you can change them for any location.</p>
+</div>
+<div class="sky-controls">
+<label>Date <input id="skyDate" type="date" value="2026-11-15"/></label>
+<label>Time (UTC) <input id="skyTime" max="24" min="0" step="0.1" type="range" value="20"/></label>
+<span class="mono" id="skyTimeLabel">20:00 UTC</span>
+<label>Latitude <input id="skyLat" max="70" min="-60" step="0.1" type="range" value="54.7"/></label>
+<span class="mono" id="skyLatLabel">54.7° N</span>
+<label>Longitude <input id="skyLon" max="180" min="-180" step="0.1" type="range" value="25.3"/></label>
+<span class="mono" id="skyLonLabel">25.3° E</span>
+</div>
+<div class="sky-wrap">
+<canvas aria-label="Interactive sky map" height="460" id="skyCanvas" width="900"></canvas>
+<div class="sky-legend">
+<span><i style="background:#FFD166"></i> Sun</span>
+<span><i style="background:#A0D8FF"></i> Planets (Mercury–Neptune)</span>
+<span><i style="background:#E8E0D0"></i> Moon</span>
+<span><i style="background:#FFFFFF;border:1px solid #9AA9BD"></i> Stars</span>
+<span><i style="background:#7EC8E3"></i> Constellation lines</span>
+</div>
+</div>
+<p class="cap">Projection: full azimuth (0–360°) and altitude (−90° to +90°). The chart is schematic: symbol sizes and brightness are not to scale; the star list is a selected set, not a complete catalogue. Planet positions use simplified Keplerian elements and a low-order lunar model. They are suitable for learning the geometry, not for telescope pointing or predicting occultations. Use JPL Horizons or a planetarium such as Stellarium for observing-grade positions.</p>
+</section><section class="sec" id="pleiades">
+<div class="sec-head">
+<div class="eyebrow">The Pleiades · The Moon · Traditional calendars</div>
+<h2>When the Moon meets the Seven Sisters</h2>
+<p>The Pleiades (M45) are a young open cluster in Taurus, about 444 light-years away, containing more than 1,000 confirmed members in a volume about 8 light-years across. They are the most culturally significant star group in human history: their heliacal rising and setting, and their close encounters with the Moon, have marked seasons and new years across cultures for millennia.</p>
+</div><div class="seasonal-lab" id="moon-pleiades-lab"><div class="lab-head"><div class="eyebrow">Interactive seasonal model</div><h3>Follow the Moon through the year</h3><p>Choose a date to see the approximate lunar phase, the Moon’s changing position along its monthly path near the Pleiades, and the seasonal observing context for the Northern Hemisphere. The diagram is a learning model, not a prediction of an occultation.</p></div><div class="lab-controls">
+<label for="mpDate">Date</label><input id="mpDate" type="date" value="2026-11-15"/>
+<label>Day step <input id="mpDayStep" type="range" min="1" max="7" step="1" value="1"/></label>
+<span class="mono" id="mpDayStepLabel">1 d</span>
+<label>Speed <input id="mpSpeed" type="range" min="0" max="30" step="1" value="5"/></label>
+<span class="mono" id="mpSpeedLabel">5×</span>
+<button type="button" id="mpPlay" style="padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--accent);color:#fff;font-weight:600;cursor:pointer">Play</button>
+<button type="button" id="mpPrev" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer">− day</button>
+<button type="button" id="mpNext" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer">+ day</button>
+<label for="mpMonth">Month</label><input id="mpMonth" max="11" min="0" step="1" type="range" value="10"/><output id="mpMonthName">November</output>
+</div><div class="lab-grid"><div class="moon-card"><svg aria-label="Illustration of the Moon phase" id="moonPhaseSvg" role="img" viewbox="0 0 220 220"><defs><clippath id="moonClip"><circle cx="110" cy="105" r="70"></circle></clippath></defs><rect width="220" height="220" fill="#0A1020"/><circle cx="110" cy="105" fill="#1a2332" r="70" stroke="#6b7c8f" stroke-width="2"></circle><path clip-path="url(#moonClip)" d="" fill="#f4df9a" id="moonLit"></path><text id="moonPhaseTag" x="110" y="200" text-anchor="middle" fill="#9fb3cc" font-size="13" font-family="IBM Plex Mono,monospace">—</text></svg><b id="phaseName">Waning crescent</b><span id="illumination">Illuminated fraction: —</span></div><div class="track-card"><svg aria-label="Schematic monthly path of the Moon relative to the Pleiades" id="seasonTrack" role="img" viewbox="0 0 620 260"><rect fill="#081426" height="258" rx="12" width="618" x="1" y="1"></rect><g fill="#fff"><circle cx="310" cy="118" r="3"></circle><circle cx="289" cy="98" r="2.5"></circle><circle cx="332" cy="96" r="2.5"></circle><circle cx="276" cy="126" r="2"></circle><circle cx="345" cy="130" r="2"></circle><circle cx="300" cy="143" r="2"></circle><circle cx="324" cy="145" r="2"></circle></g><text fill="#fff" font-size="14" x="365" y="112">Pleiades · M45</text><text fill="#9fb3cc" font-size="11" x="365" y="132">Taurus · near the ecliptic</text><path d="M55 205 Q165 30 310 175 T565 205" fill="none" stroke="#7ec8e3" stroke-dasharray="7 6" stroke-width="2"></path><path d="" fill="#f4df9a" id="moonMarker" stroke="#fff" stroke-width="2"></path><text fill="#c7d5e6" font-size="11" x="26" y="238">Schematic monthly track · not to angular scale</text></svg><div class="track-legend"><span><i class="dot-plei"></i>Pleiades</span><span><i class="dot-moon"></i>Moon on selected date</span><span id="seasonNote">Northern Hemisphere: evening visibility improves in autumn.</span></div></div></div><p class="small-note" id="mpExplanation">The Moon completes a phase cycle in about 29.53 days. Its position relative to the stars shifts by about 13° per day on average; the exact path and any close approach depend on date and location.</p></div>
+<div class="cols two">
+<div class="prose">
+<h3>Occultations by the Moon: a six-year window</h3>
+<p>The Moon's orbit is inclined <code>5.1°</code> to the ecliptic, and the Pleiades lie about <code>4°–4.5°</code> north of the ecliptic plane. The Moon can only pass in front of the cluster when the northern part of its orbit brings it close enough. Because the lunar orbital plane precesses westward, occultation series last about six years, then the Moon passes south of the cluster for roughly <code>12–13 years</code> (the full node cycle is 18.6 years).</p>
+<dl class="facts">
+<dt>Current series</dt><dd><code>5 September 2023 – 7 July 2029</code>. The Moon occults part of the Pleiades roughly once every lunar month somewhere on Earth.</dd>
+<dt>Next series</dt><dd>Not until <code>2042</code>, after a gap of about 13 years.</dd>
+<dt>Best months</dt><dd>September through April; the cluster is high in the evening sky in northern winter, making occultations easier to observe.</dd>
+<dt>What you see</dt><dd>During a passage, several bright Pleiads may disappear and reappear over a couple of hours — Alcyone (2.9 mag), Electra, Merope, and others depending on the Moon's phase.</dd>
+<dt>Cluster itself</dt><dd>Distance ≈ <code>444 ly</code>. Age ≈ <code>100 million years</code>. The nine brightest members carry the names of the Seven Sisters of Greek myth plus their parents Atlas and Pleione.</dd>
+</dl>
+<div class="callout"><b>Why it matters for calendars.</b> The monthly Moon–Pleiades conjunction is not just a spectacle. For many cultures it was the <em>metronome</em> of the year: the Moon acted as a pointer, and the Pleiades provided the seasonal anchor.</div>
+</div>
+<figure class="fig">
+<svg aria-label="Schematic of the Pleiades cluster and the Moon's path with a six-year occultation window" role="img" viewbox="0 0 480 360">
+<rect fill="#050B18" height="360" rx="10" width="480" x="0" y="0"></rect>
+<g fill="#FFFFFF">
+<circle cx="240" cy="150" r="5"></circle>
+<circle cx="210" cy="180" r="4"></circle>
+<circle cx="270" cy="175" r="4"></circle>
+<circle cx="195" cy="145" r="3.5"></circle>
+<circle cx="285" cy="145" r="3.5"></circle>
+<circle cx="225" cy="120" r="3"></circle>
+<circle cx="255" cy="120" r="3"></circle>
+<circle cx="180" cy="200" r="3"></circle>
+</g>
+<text fill="#FFFFFF" font-family="Inter" font-size="12" x="320" y="150">Pleiades (M45)</text>
+<text fill="#8FA3BD" font-family="IBM Plex Mono" font-size="10" x="320" y="166">Taurus, ~444 ly</text>
+<path d="M 60 260 Q 240 80 420 260" fill="none" stroke="#7EC8E3" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<path d="M 60 320 Q 240 200 420 320" fill="none" stroke="#4A6A8A" stroke-dasharray="2 4" stroke-width="1.5"></path>
+<text fill="#7EC8E3" font-family="IBM Plex Mono" font-size="11" x="60" y="276">northern branch: can occult</text>
+<text fill="#4A6A8A" font-family="IBM Plex Mono" font-size="11" x="60" y="336">southern branch: passes south of cluster</text>
+<circle cx="240" cy="170" fill="#E8E0D0" r="16" stroke="#B8A888" stroke-width="1"></circle>
+<circle cx="247" cy="166" fill="#D0C8B8" r="4"></circle>
+<circle cx="235" cy="176" fill="#D0C8B8" r="3"></circle>
+<text fill="#E8E0D0" font-family="Inter" font-size="11" text-anchor="middle" x="240" y="205">Moon</text>
+<text fill="#FFFFFF" font-family="Space Grotesk" font-size="14" font-weight="600" text-anchor="middle" x="240" y="320">Occultation window: 2023–2029, then ~2042</text>
+<text fill="#8FA3BD" font-family="IBM Plex Mono" font-size="10" text-anchor="middle" x="240" y="340">Precession of the lunar orbit (18.6-year cycle) opens a ~6-year window</text>
+</svg>
+<figcaption>Schematic: the Moon's northern orbital branch can cross the Pleiades during a six-year series; the southern branch misses the cluster for roughly 12–13 years.</figcaption>
+</figure>
+</div>
+<h3 style="margin-top:32px;font-size:18px">Calendars written in the Pleiades</h3>
+<div class="cols two">
+<div class="prose">
+<h4>Māori: Matariki and the New Year</h4>
+<p>In Aotearoa New Zealand, the Pleiades are called <strong>Matariki</strong>. Their heliacal rising — first appearance in the dawn sky — occurs in mid-winter, around late May to early July, and marks the Māori New Year (<em>Te Mātahi o te Tau</em>). Matariki is a lunar calendar: the year is divided into lunar months, and the rising of the cluster resets the count. Different <em>iwi</em> (tribes) celebrate at slightly different times — some at first dawn visibility, others after the full moon or the next new moon.</p>
+<p>Matariki is not one star but a cluster of nine in some traditions: Matariki herself, Waitī, Waitā, Tupuānuku, Tupuārangi, Waipunarangi, Ururangi, Pōhutukawa, and Hiwa-i-te-rangi — each linked to a domain of life, from fresh water to the winds, from remembrance to aspirations. Since 2022 it has been a public holiday in New Zealand.</p>
+<h4>Aboriginal Australia: six seasons and the dingo</h4>
+<p>Across Australia, the heliacal rising of the Pleiades is recognised as a seasonal marker. In some traditions, the cluster's dawn appearance in late autumn signals the start of the dingo breeding season; in others, its acronychal setting (last evening visibility) in late October–November coincides with the return of migratory birds. Many Aboriginal groups in northern Australia use six-season calendars, with star risings and settings serving as the transitions. The cluster is often called the Seven Sisters in these traditions as well.</p>
+<h4>Polynesia and the wider Pacific</h4>
+<p>In Tahiti the year was divided into two seasons, “Pleiades above” and “Pleiades below”, defined by the cluster's evening visibility. The first began when the Pleiades appeared near the horizon at dusk; the second when they became invisible at sunset. In Hawaii the cluster is <strong>Makali‘i</strong>; in Tonga <strong>Mataliki</strong>; in the Marquesas <strong>Mata‘iki</strong> — all variants of the same root. The Hawaiian year was regulated by the rising of Makali‘i at sunset, and the month of Matariki began around the 20th of December in some Polynesian systems.</p>
+<h4>Turkic and Central Asian lunar-Pleiades calendar</h4>
+<p>Among many Turkic and Mongolian peoples, a <strong>lunar-Pleiades calendar</strong> (<em>aynan khonyechany</em> in Khakas) was used for pastoral timing. The month was measured by the Moon's conjunction with the Pleiades (<em>Ülker</em>), which occurs roughly every 28 days from October to April. In January the conjunction falls on the ninth day of the new moon, in February on the seventh, in March on the fifth, and in April on the third — after which the Pleiades no longer rise in the evening. The nature of the conjunction was read as a omen: if the Moon <em>covered</em> the Pleiades, a cold year followed; if it passed nearby, a good harvest.</p>
+<h4>Ancient Greece and the sailing season</h4>
+<p>Hesiod, in <em>Works and Days</em>, advised farmers to plough and reap by the rising and setting of the Pleiades. The heliacal rising of the cluster in May heralded the start of the sailing season and the farming year; its cosmical setting in autumn marked the end. The Athenian heliacal rising fell around 19 May in the Julian calendar, and the cluster was watched in Egypt as well, where its risings were tied to the equinoctial sun. In Roman times the cluster's morning setting in early November was called the <em>Vergiliae</em> and marked the season of storms.</p>
+</div>
+<figure class="fig">
+<svg aria-label="Cultural year-wheel showing when different traditions mark the Pleiades" role="img" viewbox="0 0 480 480">
+<defs>
+<radialgradient cx="50%" cy="50%" id="wheelGrad">
+<stop offset="0%" stop-color="#F8FAFD"></stop>
+<stop offset="100%" stop-color="#EAF2FB"></stop>
+</radialgradient>
+</defs>
+<circle cx="240" cy="240" fill="url(#wheelGrad)" r="200" stroke="#C5D2E3" stroke-width="1"></circle>
+<circle cx="240" cy="240" fill="none" r="160" stroke="#D8E0EB" stroke-dasharray="2 3" stroke-width="1"></circle>
+<circle cx="240" cy="240" fill="#FFFFFF" r="60" stroke="#C5D2E3"></circle>
+<!-- Month ticks (Jan at top, going clockwise) -->
+<g fill="#42536B" font-family="IBM Plex Mono" font-size="10">
+<text text-anchor="middle" x="240" y="42">Jan</text>
+<text text-anchor="middle" x="340" y="62">Feb</text>
+<text text-anchor="middle" x="418" y="140">Mar</text>
+<text text-anchor="middle" x="440" y="244">Apr</text>
+<text text-anchor="middle" x="418" y="348">May</text>
+<text text-anchor="middle" x="340" y="426">Jun</text>
+<text text-anchor="middle" x="240" y="446">Jul</text>
+<text text-anchor="middle" x="140" y="426">Aug</text>
+<text text-anchor="middle" x="62" y="348">Sep</text>
+<text text-anchor="middle" x="40" y="244">Oct</text>
+<text text-anchor="middle" x="62" y="140">Nov</text>
+<text text-anchor="middle" x="140" y="62">Dec</text>
+</g>
+<!-- Pleiades visibility arc: evening visibility Oct-Apr -->
+<path d="M 240 40 A 200 200 0 0 1 240 440" fill="none" stroke="#FFD166" stroke-opacity=".35" stroke-width="14"></path>
+<path d="M 240 40 A 200 200 0 0 1 240 440" fill="none" stroke="#D4690A" stroke-dasharray="4 4" stroke-width="2"></path>
+<!-- Markers -->
+<g font-family="Inter" font-size="11">
+<!-- Māori Matariki: late May - early July, dawn rising (bottom of wheel) -->
+<circle cx="240" cy="410" fill="#1E8A4C" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#176B3A" font-weight="600" x="255" y="414">Māori Matariki</text>
+<text fill="#42536B" font-size="10" x="255" y="428">dawn rising, New Year</text>
+<!-- Greek heliacal rising: mid-May, evening start -->
+<circle cx="330" cy="385" fill="#0A57B8" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#073F86" font-weight="600" x="342" y="382">Greek sailing begins</text>
+<text fill="#42536B" font-size="10" x="342" y="396">heliacal rising, ~19 May</text>
+<!-- Aboriginal dingo season: late autumn (April-May in south) -->
+<circle cx="140" cy="385" fill="#8A5A00" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#8A5A00" font-weight="600" text-anchor="end" x="130" y="382">Aboriginal dingo season</text>
+<text fill="#42536B" font-size="10" text-anchor="end" x="130" y="396">dawn appearance</text>
+<!-- Polynesian Matariki month: around Dec 20 -->
+<circle cx="330" cy="95" fill="#0E7C7B" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#0E5E5D" font-weight="600" x="342" y="92">Hawaiian Makali‘i</text>
+<text fill="#42536B" font-size="10" x="342" y="106">year begins ~20 Dec</text>
+<!-- Turkic Ülker: Oct-Apr evening conjunctions -->
+<circle cx="120" cy="95" fill="#8C2F4B" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#8C2F4B" font-weight="600" text-anchor="end" x="108" y="92">Turkic Ülker month</text>
+<text fill="#42536B" font-size="10" text-anchor="end" x="108" y="106">monthly Moon conjunctions</text>
+<!-- Greek sailing ends: cosmical setting, Oct-Nov -->
+<circle cx="150" cy="145" fill="#0A57B8" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#073F86" font-weight="600" text-anchor="end" x="138" y="132">Greek sailing ends</text>
+<text fill="#42536B" font-size="10" text-anchor="end" x="138" y="146">cosmical setting, ~Nov</text>
+</g>
+<text fill="#0F1B2D" font-family="Space Grotesk" font-size="15" font-weight="700" text-anchor="middle" x="240" y="230">Pleiades</text>
+<text fill="#66768C" font-family="IBM Plex Mono" font-size="10" text-anchor="middle" x="240" y="248">M45 · Taurus</text>
+<text fill="#42536B" font-family="Inter" font-size="10" text-anchor="middle" x="240" y="264">evening visibility: Oct–Apr</text>
+</svg>
+<figcaption>Cultural year-wheel. The golden arc marks evening visibility in the Northern Hemisphere (October–April). Markers show approximate dates used by different traditions to anchor their calendars.</figcaption>
+</figure>
+</div>
+<details>
+<summary>Open: monthly Pleiades–Moon conjunctions — why the date shifts each year</summary>
+<div class="details-body">
+<p>The Moon returns to the same right ascension relative to the Pleiades every <strong>sidereal month</strong> (≈ 27.3 days), but the <em>observable</em> conjunction — when the Moon passes close enough to be seen occulting stars — depends on the lunar orbital phase. The six-year occultation series (2023–2029) is a resonance between the precession of the lunar nodes (18.6 years) and the node crossing the Pleiades. During a series, occultations occur roughly once a month, but the exact dates and visible stars differ by location and lunar phase.</p>
+<p>For observers, the best months are those when the Pleiades are high in the evening sky and the Moon is a thin crescent or gibbous — typically <strong>September through April</strong> in the Northern Hemisphere. The cluster's declination is about +24°, so it is circumpolar from high northern latitudes and visible low in the south.</p>
+<p>Since the cluster's members span about 2° of sky, the Moon (angular diameter ~0.5°) can cover only a fraction of them at a time. The brightest star Alcyone (η Tauri, 2.9 mag) is often the star that observers watch disappear and reappear — an unmistakable signature of a Pleiades occultation.</p>
+</div>
+</details>
+<div class="watch-h">Watch and read</div>
+<div class="watch">
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Pleiades" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Pleiades</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Cluster membership, distance, cultural significance across cultures.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Matariki" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Matariki</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Māori New Year, its timing, and the nine stars of the cluster.</span></span>
+</a>
+<a class="vcard page" href="https://en.wikipedia.org/wiki/Occultation" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Occultation</span><span class="vs">REFERENCE · WIKIPEDIA</span><span class="vd">Geometry, predictions, and past Pleiades occultation series.</span></span>
+</a>
+<a class="vcard page" href="https://www.timeanddate.com/astronomy/pleiades.html" rel="noopener" target="_blank">
+<span class="vplay"><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path></svg></span>
+<span><span class="vt">Pleiades: the Seven Sisters</span><span class="vs">EXPLAINER · TIMEANDDATE</span><span class="vd">Visibility, best viewing times, Moon conjunctions this year.</span></span>
+</a>
+</div>
+</section><section class="sec" id="stars">
+<div class="sec-head">
+<div class="eyebrow">Stars &amp; sky patterns</div>
+<h2>Stars and constellations</h2>
+<p>Stars are distant suns. From Earth they appear fixed on the celestial sphere on human timescales, yet Gaia measures their proper motions and distances with high precision. Constellations are cultural patterns of bright stars, not physical groups (except for a few true clusters such as the Pleiades).</p>
+</div>
+<div class="cols two">
+<div class="prose">
+<h3>What a star is</h3>
+<ul>
+<li>Self-gravitating ball of plasma powered by nuclear fusion in the core (for main-sequence stars, hydrogen → helium).</li>
+<li>The Sun is a G2 V main-sequence star: effective temperature ≈ 5772 K, luminosity ≈ 3.83 × 10<sup>26</sup> W.</li>
+<li>Stellar classification uses spectral types O B A F G K M (hot → cool) and luminosity classes (I–V).</li>
+<li>Brightness as seen from Earth is the apparent magnitude; absolute magnitude is the brightness at 10 pc.</li>
+</ul>
+<h3>Proper motion and the solar apex</h3>
+<p>Nearby stars drift across the sky relative to more distant background. The average motion of nearby stars shows the Sun moving toward the solar apex (roughly toward the constellation Hercules / Lyra). Gaia animations of tens of thousands of nearby stars over 10<sup>5</sup>–10<sup>6</sup> years make this motion visible.</p>
+<h3>Open clusters vs constellations</h3>
+<ul>
+<li><strong>Open cluster</strong> (e.g. Pleiades, Hyades): physically related stars born together, same age and motion.</li>
+<li><strong>Constellation</strong>: arbitrary line pattern on the sky used for navigation and culture (88 modern IAU constellations).</li>
+<li>Many bright stars in a constellation lie at very different distances and are unrelated.</li>
+</ul>
+</div>
+<div class="prose">
+<h3>Selected bright stars (approximate)</h3>
+<div class="tbl">
+<table>
+<thead><tr><th>Star</th><th>Constellation</th><th>Dist. (ly)</th><th>Type</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Sirius</td><td>Canis Major</td><td>8.6</td><td>A1 V</td><td>Brightest in night sky</td></tr>
+<tr><td>Canopus</td><td>Carina</td><td>~310</td><td>A9 II</td><td>2nd brightest</td></tr>
+<tr><td>α Centauri</td><td>Centaurus</td><td>4.37</td><td>G2 V + K1 V</td><td>Nearest system</td></tr>
+<tr><td>Arcturus</td><td>Boötes</td><td>36.7</td><td>K1.5 III</td><td>Bright orange giant</td></tr>
+<tr><td>Vega</td><td>Lyra</td><td>25.0</td><td>A0 V</td><td>Near solar apex direction</td></tr>
+<tr><td>Capella</td><td>Auriga</td><td>42.9</td><td>G-type giants</td><td>Northern bright star</td></tr>
+<tr><td>Rigel</td><td>Orion</td><td>~860</td><td>B8 Ia</td><td>Blue supergiant</td></tr>
+<tr><td>Betelgeuse</td><td>Orion</td><td>~550</td><td>M1–2 Ia</td><td>Red supergiant</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cap">Distances and types are approximate; consult Gaia or SIMBAD for current values.</p>
+<h3>Useful links</h3>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=hNGC8qDEntM" rel="noopener" target="_blank">Gaia: stellar motion next 1.6 Myr</a> (ESA)</li>
+<li><a href="https://www.youtube.com/watch?v=87lgSRVUSxM" rel="noopener" target="_blank">Motion of two million stars</a> (ESA)</li>
+<li><a href="https://zah.uni-heidelberg.de/gaia/outreach/gaiasky" rel="noopener" target="_blank">Gaia Sky</a> — interactive 3D explorer</li>
+<li><a href="https://stellarium.org/" rel="noopener" target="_blank">Stellarium</a> — planetarium software</li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_brightest_stars" rel="noopener" target="_blank">List of brightest stars</a></li>
+</ul>
+</div>
+</div>
+</section><section class="sec" id="resources">
+<div class="sec-head">
+<div class="eyebrow">Explore further</div>
+<h2>Tools and sources</h2>
+</div>
+<div class="cols two">
+<div class="prose">
+<h3>Interactive tools and data</h3>
+<ul class="links">
+<li><a href="https://eyes.nasa.gov/apps/solar-system/" rel="noopener" target="_blank">NASA Eyes on the Solar System</a></li>
+<li><a href="https://ssd.jpl.nasa.gov/horizons/" rel="noopener" target="_blank">JPL Horizons</a> — professional ephemeris positions and velocities</li>
+<li><a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html" rel="noopener" target="_blank">JPL Small-Body Database</a></li>
+<li><a href="https://www.cosmos.esa.int/web/gaia" rel="noopener" target="_blank">ESA Gaia</a></li>
+<li><a href="https://zah.uni-heidelberg.de/gaia/outreach/gaiasky" rel="noopener" target="_blank">Gaia Sky</a> — free 3D explorer</li>
+<li><a href="https://lambda.gsfc.nasa.gov/" rel="noopener" target="_blank">NASA LAMBDA</a> — CMB data archive</li>
+<li><a href="https://lucy.swri.edu/" rel="noopener" target="_blank">Lucy mission site</a></li>
+<li><a href="https://stellarium.org/" rel="noopener" target="_blank">Stellarium</a> — full planetarium</li>
+<li><a href="https://ceres.larc.nasa.gov/" rel="noopener" target="_blank">NASA CERES</a> — Earth's radiation budget</li>
+</ul>
+</div>
+<div class="prose">
+<h3>Reference articles and papers</h3>
+<ul class="links">
+<li><a href="https://en.wikipedia.org/wiki/Solar_System" rel="noopener" target="_blank">Solar System</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Orbital_speed" rel="noopener" target="_blank">Orbital speed</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Barycenter_(astronomy)" rel="noopener" target="_blank">Barycenter (astronomy)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Solar_apex" rel="noopener" target="_blank">Solar apex</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Local_standard_of_rest" rel="noopener" target="_blank">Local Standard of Rest</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cosmic_microwave_background" rel="noopener" target="_blank">Cosmic microwave background</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lagrange_point" rel="noopener" target="_blank">Lagrange point</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Trojan_(celestial_body)" rel="noopener" target="_blank">Trojan (astronomy)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pleiades" rel="noopener" target="_blank">Pleiades</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Matariki" rel="noopener" target="_blank">Matariki</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Earth%27s_energy_budget" rel="noopener" target="_blank">Earth's energy budget</a></li>
+<li><a href="https://arxiv.org/abs/1807.06205" rel="noopener" target="_blank">Planck 2018 results. I. Overview</a></li>
+<li><a href="https://arxiv.org/abs/2106.07666" rel="noopener" target="_blank">Bayesian estimation of local motion from Planck-2018 (BipoSH)</a></li>
+<li><a href="https://academic.oup.com/mnras/article/542/1/52/8215197" rel="noopener" target="_blank">Gaia kinematics of the local ISM (2025)</a></li>
+<li><a href="https://www.aanda.org/articles/aa/full_html/2025/09/aa55999-25/aa55999-25.html" rel="noopener" target="_blank">Spectrophotometry of Jupiter Trojans (2025)</a></li>
+<li><a href="https://science.nasa.gov/blogs/lucy/2026/10/28/nasas-lucy-reaches-trojan-asteroid-region-5-years-after-launch/" rel="noopener" target="_blank">NASA: Lucy reaches the Trojan region (2026)</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="sec" id="sky-align">
+<div class="sec-head">
+<div class="eyebrow">From Earth</div>
+<h2>Planets, Moon and stars in the sky</h2>
+<p>Geocentric view of the Sun, Moon and planets against bright stars and the Pleiades. Change date and run time to see conjunctions, the Moon crossing the Pleiades region, and the geometry of solar and lunar eclipses (teaching model, not a prediction ephemeris).</p>
+</div>
+
+<div class="sky-controls" style="flex-wrap:wrap;gap:12px 18px">
+  <label>Date <input id="alignDate" type="date" value="2026-11-15"/></label>
+  <label>Speed <input id="alignSpeed" type="range" min="0" max="60" step="1" value="12"/></label>
+  <span class="mono" id="alignSpeedLabel">12×</span>
+  <button type="button" id="alignPlay" style="padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--accent);color:#fff;font-weight:600;cursor:pointer">Play</button>
+  <button type="button" id="alignReset" style="padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer">Reset</button>
+</div>
+
+<div class="sky-wrap">
+<canvas id="alignCanvas" width="900" height="420" style="width:100%;height:auto;display:block;background:#070B16;border-radius:10px"></canvas>
+</div>
+
+<div class="cols two" style="margin-top:14px">
+<div class="prose">
+<h3>What you are seeing</h3>
+<ul>
+<li>Horizontal axis ≈ ecliptic longitude (0°–360°).</li>
+<li>Vertical axis ≈ latitude relative to the ecliptic (degrees).</li>
+<li>The Moon moves ~13° per day; planets drift more slowly.</li>
+<li>When the Moon passes near the plotted Pleiades marker, a close approach or occultation can occur in the real sky (exact events need a full ephemeris).</li>
+</ul>
+</div>
+<div class="prose">
+<h3>Eclipses (geometry)</h3>
+<ul>
+<li><strong>Solar eclipse:</strong> New Moon near a lunar node, Moon between Earth and Sun — the Moon’s disk covers the Sun as seen from Earth.</li>
+<li><strong>Lunar eclipse:</strong> Full Moon near a node, Earth between Sun and Moon — the Moon enters Earth’s shadow.</li>
+<li>Nodes are the two points where the Moon’s orbit crosses the ecliptic; they precess with an 18.6-year cycle.</li>
+<li>This panel marks approximate new/full Moon and highlights when Sun and Moon share a similar longitude (eclipse season geometry).</li>
+</ul>
+</div>
+</div>
+<p class="cap">Teaching illustration only. For real occultations and eclipse predictions use JPL Horizons, NASA eclipse pages or Stellarium.</p>
+</section>
+
+<section class="sec" id="orbit-lab">
+<div class="sec-head">
+<div class="eyebrow">Interactive lab</div>
+<h2>Planetary orbits in time</h2>
+<p>Simple Keplerian model of the eight planets and the Moon’s path around Earth. Change the date, run time forward or backward, and adjust speed. Not a full ephemeris — teaching geometry only.</p>
+</div>
+
+<div class="sky-controls" style="flex-wrap:wrap;gap:12px 18px">
+  <label>Date <input id="orbDate" type="date" value="2026-11-15"/></label>
+  <label>Speed <input id="orbSpeed" type="range" min="0" max="40" step="1" value="8"/></label>
+  <span class="mono" id="orbSpeedLabel">8×</span>
+  <button type="button" id="orbPlay" style="padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--accent);color:#fff;font-weight:600;cursor:pointer">Play</button>
+  <button type="button" id="orbReset" style="padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer">Reset</button>
+  <label><input id="orbShowMoon" type="checkbox" checked/> Moon</label>
+  <label><input id="orbTopView" type="checkbox" checked/> Top view</label>
+</div>
+
+<div class="sky-wrap">
+<canvas id="orbCanvas" width="900" height="520" style="width:100%;height:auto;display:block;background:#0B1424;border-radius:10px"></canvas>
+</div>
+<p class="cap">Heliocentric view. Distances are not to scale for the outer planets (compressed so all fit). Moon orbit around Earth is enlarged for visibility. Ellipses use mean elements; no perturbations.</p>
+</section>
+
+<section class="sec" id="data-tools">
+<p class="eyebrow">INTERACTIVE WORKBENCH</p>
+<h2>Calculators and data export</h2>
+<p>These tools use idealized Newtonian formulas. They are intended for learning and order-of-magnitude checks, not spacecraft navigation or precision ephemerides.</p>
+<div class="grid two">
+<div class="panel">
+<h3>Kepler period calculator</h3>
+<p>For an object orbiting the Sun, enter the semimajor axis in AU.</p>
+<label for="semiMajor">Semimajor axis (AU)</label><input id="semiMajor" min="0.000001" step="any" type="number" value="1.0"/>
+<label for="centralMass">Central mass (solar masses)</label><input id="centralMass" min="0.000001" step="any" type="number" value="1.0"/>
+<button id="calcKepler" type="button">Calculate period</button>
+<p aria-live="polite" class="result" id="keplerResult">Period: 1.0000 years</p>
+<p class="small-note">Uses P = √(a³/M), with P in years, a in AU and M in solar masses. The orbiting body’s mass is assumed negligible.</p>
+</div>
+<div class="panel">
+<h3>Circular orbit around a planet</h3>
+<p>Enter the central mass and orbital radius measured from the planet’s centre.</p>
+<label for="massKg">Central mass (kg)</label><input id="massKg" min="1" step="any" type="number" value="5.9722e24"/>
+<label for="radiusKm">Orbital radius (km)</label><input id="radiusKm" min="1" step="any" type="number" value="7000"/>
+<button id="calcSatellite" type="button">Calculate orbit</button>
+<p aria-live="polite" class="result" id="satelliteResult">Enter values and calculate.</p>
+<p class="small-note">Assumes a circular orbit around a spherical, non-rotating body; atmospheric drag and third-body effects are ignored.</p>
+</div>
+</div>
+<div class="panel export-panel"><h3>Download the planetary table</h3><p>Export the eight-planet table above as a comma-separated values (CSV) file. The exported file contains the rounded values displayed on this page.</p><button id="downloadPlanetCsv" type="button">Download planet data (CSV)</button><span aria-live="polite" class="small-note" id="csvStatus"></span></div>
+<div class="callout"><strong>Data quality rule.</strong> Every numerical dataset should carry a source, units, reference frame, epoch (where relevant), and retrieval or revision date. Do not mix instantaneous positions from an ephemeris with long-term mean orbital elements without labeling the difference.</div>
+</section>
+<!-- BARYCENTER -->
+
+<!-- BODIES -->
+
+<!-- ORBITAL PLANES -->
+
+<!-- SKY VIEWER -->
+
+<!-- PLEIADES -->
+
+<!-- APEX -->
+
+<!-- GALAXY -->
+
+<!-- CMB -->
+
+<!-- ENERGY -->
+
+<!-- LAGRANGE -->
+
+<!-- TROJANS -->
+
+<!-- RESOURCES -->
+
+
+
+<footer>
+  Sources: NASA planetary and Sun fact sheets, JPL ephemerides, ESA Gaia, Planck Collaboration 2018, NASA Goddard SVS, CERES, and publications from 2024–2026 cited in the text. Speeds are mean or best-estimate values; instantaneous velocities vary. Speculative interpretations are clearly marked. Last revised: 15 November 2026.
+<p>Expanded reference tables and calculators added 15 November 2026. Numerical data are rounded; consult the linked NASA/JPL primary references for current values and precision work.</p></footer>
+</main>
+</div>
+<script>
+// @ts-nocheck
+
+(function(){
+  const canvas=document.getElementById('skyCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  const dateEl=document.getElementById('skyDate'), timeEl=document.getElementById('skyTime');
+  const timeLabel=document.getElementById('skyTimeLabel');
+  const latEl=document.getElementById('skyLat'), latLabel=document.getElementById('skyLatLabel');
+  const lonEl=document.getElementById('skyLon'), lonLabel=document.getElementById('skyLonLabel');
+
+  const DEG=Math.PI/180;
+
+  // Low-order, coplanar teaching model. It is intentionally not an observing ephemeris.
+  const planets=[
+    {name:'Mercury',a:0.387,e:0.2056,L0:252.25,n:4.09235,w:77.46,color:'#C9B8A0'},
+    {name:'Venus',a:0.723,e:0.0068,L0:181.98,n:1.60213,w:131.6,color:'#F5E6A3'},
+    {name:'Mars',a:1.524,e:0.0934,L0:355.43,n:0.52403,w:336.04,color:'#E88B5C'},
+    {name:'Jupiter',a:5.203,e:0.0484,L0:34.35,n:0.08309,w:14.33,color:'#E8C89A'},
+    {name:'Saturn',a:9.537,e:0.0542,L0:50.08,n:0.03346,w:93.06,color:'#EAD9B0'},
+    {name:'Uranus',a:19.19,e:0.0473,L0:314.20,n:0.01177,w:172.43,color:'#8BD6D2'},
+    {name:'Neptune',a:30.07,e:0.0086,L0:304.22,n:0.00602,w:46.68,color:'#6D91E8'}
+  ];
+
+  const stars=[
+    [101.29,-16.72,-1.46,'Sirius'],[95.99,-52.70,-0.72,'Canopus'],[219.90,-60.83,-0.27,'α Cen'],
+    [213.92,19.18,-0.05,'Arcturus'],[279.23,38.78,0.03,'Vega'],[78.63,-8.20,0.13,'Rigel'],
+    [88.79,7.41,0.42,'Betelgeuse'],[24.43,-57.24,0.34,'Achernar'],[68.98,16.51,0.87,'Aldebaran'],
+    [247.35,-26.43,0.96,'Antares'],[201.30,-11.16,0.98,'Spica'],[152.09,11.97,1.35,'Regulus'],
+    [114.83,5.22,0.34,'Procyon'],[104.66,-28.97,1.50,'Adhara'],[297.70,8.87,0.77,'Altair'],[310.36,45.28,1.25,'Deneb'],
+    [186.65,-63.10,0.61,'Acrux'],[84.05,-1.20,1.69,'Alnilam'],
+    [85.19,-1.94,1.74,'Alnitak'],[83.00,-0.30,2.23,'Mintaka'],[263.40,-37.10,1.86,'Shaula'],
+    [276.04,-34.38,1.85,'Kaus Australis'],[283.82,-26.30,1.79,'Nunki'],[322.89,-5.57,2.91,'Sadalsuud'],
+    [2.10,29.09,2.06,'Alpheratz'],[17.43,35.62,2.05,'Mirach'],
+    [30.97,42.33,2.10,'Almach'],[31.79,23.46,2.00,'Hamal'],[51.08,49.86,1.79,'Mirfak'],
+    [165.93,61.75,1.79,'Dubhe'],[165.46,56.38,2.37,'Merak'],[178.46,53.69,2.44,'Phecda'],
+    [183.86,57.03,3.31,'Megrez'],[193.51,55.96,1.77,'Alioth'],[200.98,54.93,2.23,'Mizar'],
+    [206.89,49.31,1.86,'Alkaid'],
+    [81.28,6.35,1.64,'Bellatrix'],[86.94,-9.67,2.06,'Saiph'],
+    [56.75,24.12,1.0,'Pleiades']
+  ];
+
+  const starIndex={};
+  stars.forEach((s,i)=>starIndex[s[3]]=i);
+  const constellations=[
+    ['Dubhe','Merak','Phecda','Megrez','Alioth','Mizar','Alkaid'],
+    ['Betelgeuse','Bellatrix'],
+    ['Betelgeuse','Alnitak','Saiph'],['Bellatrix','Mintaka','Rigel'],['Alnitak','Alnilam','Mintaka'],
+    ['Alpheratz','Mirach','Almach']
+  ];
+
+  function getJD(date){return date.getTime()/86400000+2440587.5;}
+  function getGMST(jd){const d=jd-2451545.0; return ((280.46061837+360.98564736629*d)%360+360)%360;}
+
+  function getSunEcliptic(jd){
+    const n=jd-2451545.0;
+    const L=(280.460+0.9856474*n)%360;
+    const g=((357.528+0.9856003*n)%360)*DEG;
+    return (L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*DEG;
+  }
+
+  function getSunEquatorial(jd){
+    const lam=getSunEcliptic(jd);
+    const eps=23.439*DEG;
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam));
+    const dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+    return {ra:(ra/DEG+360)%360, dec:dec/DEG};
+  }
+
+  function getEarthHelio(jd){
+    const lam=getSunEcliptic(jd);
+    return {x:-Math.cos(lam), y:-Math.sin(lam)};
+  }
+
+  function getPlanetHelio(p,jd){
+    const n=jd-2451545.0;
+    const L=(p.L0+p.n*n)*DEG;
+    const w=p.w*DEG;
+    let M=L-w;
+    let E=M;
+    for(let i=0;i<6;i++){E=E-(E-p.e*Math.sin(E)-M)/(1-p.e*Math.cos(E));}
+    const nu=2*Math.atan2(Math.sqrt(1+p.e)*Math.sin(E/2),Math.sqrt(1-p.e)*Math.cos(E/2));
+    const r=p.a*(1-p.e*Math.cos(E));
+    return {x:r*Math.cos(nu+w), y:r*Math.sin(nu+w)};
+  }
+
+  function getPlanetGeocentric(p,jd){
+    const earth=getEarthHelio(jd);
+    const planet=getPlanetHelio(p,jd);
+    const x=planet.x-earth.x, y=planet.y-earth.y;
+    const lam=Math.atan2(y,x);
+    const eps=23.439*DEG;
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam));
+    const dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+    return {ra:(ra/DEG+360)%360, dec:dec/DEG};
+  }
+
+  function getMoonEquatorial(jd){
+    const d=jd-2451545.0;
+    const L=(218.316+13.176396*d)*DEG;
+    const M=(134.963+13.064993*d)*DEG;
+    const F=(93.272+13.229350*d)*DEG;
+    const lam=L+6.289*DEG*Math.sin(M);
+    const beta=5.128*DEG*Math.sin(F);
+    const eps=23.439*DEG;
+    const ra=Math.atan2(Math.sin(lam)*Math.cos(eps)-Math.tan(beta)*Math.sin(eps),Math.cos(lam));
+    const dec=Math.asin(Math.sin(beta)*Math.cos(eps)+Math.cos(beta)*Math.sin(eps)*Math.sin(lam));
+    return {ra:(ra/DEG+360)%360, dec:dec/DEG};
+  }
+
+  function toScreen(ra,dec,lat,lst){
+    const ha=(lst-ra)*DEG;
+    const phi=lat*DEG;
+    const d=dec*DEG;
+    const alt=Math.asin(Math.sin(phi)*Math.sin(d)+Math.cos(phi)*Math.cos(d)*Math.cos(ha));
+    const az=Math.atan2(-Math.sin(ha)*Math.cos(d),Math.cos(phi)*Math.sin(d)-Math.sin(phi)*Math.cos(d)*Math.cos(ha));
+    const azDeg=(az/DEG+360)%360;
+    return {x:(azDeg/360)*W, y:H-((alt/DEG)+90)/180*H, alt:alt/DEG, az:azDeg};
+  }
+
+  function drawBackground(){
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#050B18'); g.addColorStop(0.6,'#0B1424'); g.addColorStop(1,'#1A2942');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    for(let i=0;i<200;i++){
+      const x=(i*137.5+13)%W, y=(i*73.3+7)%H;
+      const a=0.15+((i*7)%10)/40;
+      ctx.fillStyle='rgba(255,255,255,'+a+')';
+      ctx.fillRect(x,y,1,1);
+    }
+    const horY=H/2;
+    ctx.strokeStyle='rgba(126,200,227,.6)'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(0,horY); ctx.lineTo(W,horY); ctx.stroke();
+    ctx.fillStyle='rgba(30,60,90,.35)'; ctx.fillRect(0,horY,W,H-horY);
+    ctx.font='bold 13px IBM Plex Mono, monospace';
+    ctx.fillStyle='rgba(200,220,240,.85)';
+    ctx.textAlign='center';
+    ctx.fillText('N',0,horY-10); ctx.fillText('N',W,horY-10);
+    ctx.textAlign='center'; ctx.fillText('E',W/4,horY-10); ctx.fillText('S',W/2,horY-10); ctx.fillText('W',3*W/4,horY-10);
+    ctx.textAlign='left';
+    ctx.font='11px IBM Plex Mono, monospace';
+    ctx.fillStyle='rgba(180,200,220,.55)';
+    ctx.fillText('HORIZON',12,horY-10);
+  }
+
+  function draw(){
+    const date=new Date(dateEl.value+'T00:00:00Z');
+    const hour=parseFloat(timeEl.value);
+    date.setUTCHours(Math.floor(hour),Math.round((hour%1)*60),0,0);
+    const jd=getJD(date);
+    const gmst=getGMST(jd);
+    const lon=parseFloat(lonEl.value);
+    const lat=parseFloat(latEl.value);
+    const lst=(gmst+lon)%360;
+    if(lst<0) lst+=360;
+
+    drawBackground();
+
+    ctx.strokeStyle='rgba(126,200,227,.35)'; ctx.lineWidth=1;
+    constellations.forEach(con=>{
+      ctx.beginPath();
+      let started=false, lastX=0;
+      con.forEach(name=>{
+        const idx=starIndex[name];
+        if(idx===undefined) return;
+        const s=stars[idx];
+        const sp=toScreen(s[0],s[1],lat,lst);
+        if(sp.alt<-3){started=false; return;}
+        if(started && Math.abs(sp.x-lastX)>W/2){ctx.moveTo(sp.x,sp.y);}
+        else if(!started){ctx.moveTo(sp.x,sp.y); started=true;}
+        else ctx.lineTo(sp.x,sp.y);
+        lastX=sp.x;
+      });
+      ctx.stroke();
+    });
+
+    stars.forEach(s=>{
+      const sp=toScreen(s[0],s[1],lat,lst);
+      if(sp.alt<-3) return;
+      const r=Math.max(1.2,3.5-s[2]*0.7);
+      ctx.beginPath(); ctx.arc(sp.x,sp.y,r,0,7);
+      ctx.fillStyle='#FFFFFF'; ctx.fill();
+      if(s[2]<1.0){
+        ctx.font='10px Inter, sans-serif';
+        ctx.fillStyle='rgba(220,230,245,.7)';
+        ctx.fillText(s[3],sp.x+6,sp.y+3);
+      }
+    });
+
+    const moon=getMoonEquatorial(jd);
+    const msp=toScreen(moon.ra,moon.dec,lat,lst);
+    if(msp.alt>-3){
+      ctx.beginPath(); ctx.arc(msp.x,msp.y,5,0,7);
+      ctx.fillStyle='#E8E0D0'; ctx.fill();
+      ctx.font='10px IBM Plex Mono, monospace';
+      ctx.fillStyle='rgba(230,225,210,.85)';
+      ctx.fillText('Moon',msp.x+8,msp.y+3);
+    }
+
+    planets.forEach(p=>{
+      const pp=getPlanetGeocentric(p,jd);
+      const sp=toScreen(pp.ra,pp.dec,lat,lst);
+      if(sp.alt<-3) return;
+      ctx.beginPath(); ctx.arc(sp.x,sp.y,4,0,7);
+      ctx.fillStyle=p.color; ctx.fill();
+      ctx.font='10px IBM Plex Mono, monospace';
+      ctx.fillStyle='rgba(220,230,245,.9)';
+      ctx.fillText(p.name,sp.x+7,sp.y+3);
+    });
+
+    const sun=getSunEquatorial(jd);
+    const sp=toScreen(sun.ra,sun.dec,lat,lst);
+    if(sp.alt>-3){
+      const grd=ctx.createRadialGradient(sp.x,sp.y,0,sp.x,sp.y,18);
+      grd.addColorStop(0,'rgba(255,209,102,.7)');
+      grd.addColorStop(1,'rgba(255,209,102,0)');
+      ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(sp.x,sp.y,18,0,7); ctx.fill();
+      ctx.beginPath(); ctx.arc(sp.x,sp.y,7,0,7);
+      ctx.fillStyle='#FFD166'; ctx.fill();
+      ctx.font='bold 11px IBM Plex Mono, monospace';
+      ctx.fillStyle='#FFD166';
+      ctx.fillText('Sun',sp.x+11,sp.y+4);
+    }
+
+    timeLabel.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.round((hour%1)*60)).padStart(2,'0')+' UTC';
+    latLabel.textContent=Math.abs(lat)+'° '+(lat>=0?'N':'S');
+    lonLabel.textContent=Math.abs(lon)+'° '+(lon>=0?'E':'W');
+  }
+
+  [dateEl,timeEl,latEl,lonEl].forEach(el=>el.addEventListener('input',draw));
+  draw();
+})();
+
+
+// Reference calculators and CSV export. All values are local to this document.
+(function(){
+ const byId=id=>document.getElementById(id);
+ const fmt=(n,d=4)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+ const k=byId('calcKepler');
+ if(k) k.addEventListener('click',()=>{
+  const a=Number(byId('semiMajor').value), m=Number(byId('centralMass').value), out=byId('keplerResult');
+  if(!(a>0&&m>0&&Number.isFinite(a)&&Number.isFinite(m))){out.textContent='Enter positive finite values for both fields.';return;}
+  const p=Math.sqrt((a*a*a)/m); out.textContent=`Orbital period: ${fmt(p,6)} years (${fmt(p*365.256,3)} days)`;
+ });
+ const sc=byId('calcSatellite');
+ if(sc) sc.addEventListener('click',()=>{
+  const mass=Number(byId('massKg').value), r=Number(byId('radiusKm').value)*1000, out=byId('satelliteResult'), G=6.67430e-11;
+  if(!(mass>0&&r>0&&Number.isFinite(mass)&&Number.isFinite(r))){out.textContent='Enter positive finite values for both fields.';return;}
+  const mu=G*mass, period=2*Math.PI*Math.sqrt(r*r*r/mu), speed=Math.sqrt(mu/r);
+  out.textContent=`Period: ${fmt(period/3600,3)} h · Speed: ${fmt(speed/1000,3)} km/s`;
+ });
+ const dl=byId('downloadPlanetCsv');
+ if(dl) dl.addEventListener('click',()=>{
+  const table=byId('planetDataTable'); if(!table)return;
+  const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>'"'+td.textContent.trim().replace(/"/g,'""')+'"').join(','));
+  const blob=new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url;a.download='solar-system-planetary-data.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const status=byId('csvStatus');if(status)status.textContent=' CSV file prepared.';
+ });
+})();
+
+// Seasonal Moon–Pleiades learning model. Phase is computed from a standard synodic-month approximation.
+(function(){
+ const dateEl=document.getElementById('mpDate'), monthEl=document.getElementById('mpMonth'), monthName=document.getElementById('mpMonthName');
+ if(!dateEl||!monthEl)return;
+ const names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const epoch=Date.UTC(2000,0,6,18,14), synodic=29.530588853, day=86400000;
+
+ function litPath(cx,cy,R,phase,illum){
+  const waxing=phase<.5, crescent=illum<.5;
+  const rx=Math.abs(1-2*illum)*R;
+  const limb=waxing?1:0;
+  const term=waxing?(crescent?0:1):(crescent?1:0);
+  return `M ${cx} ${cy-R} A ${R} ${R} 0 0 ${limb} ${cx} ${cy+R} A ${rx.toFixed(2)} ${R} 0 0 ${term} ${cx} ${cy-R} Z`;
+ }
+ function update(date){
+  const d=new Date(date+'T12:00:00Z'); if(isNaN(d))return;
+  const age=((d.getTime()-epoch)/day%synodic+synodic)%synodic, phase=age/synodic;
+  const illum=(1-Math.cos(2*Math.PI*phase))/2;
+  let label=phase<.03||phase>.97?'New Moon':phase<.22?'Waxing crescent':phase<.28?'First quarter':phase<.47?'Waxing gibbous':phase<.53?'Full Moon':phase<.72?'Waning gibbous':phase<.78?'Last quarter':'Waning crescent';
+  document.getElementById('phaseName').textContent=label;
+  const tag=document.getElementById('moonPhaseTag'); if(tag) tag.textContent=label;
+  document.getElementById('illumination').textContent='Illuminated fraction: '+Math.round(illum*100)+'% · lunar age '+age.toFixed(1)+' days';
+  // Draw a simple illuminated-limb terminator. The sign reverses after full moon.
+  const path=document.getElementById('moonLit');
+  path.setAttribute('d',litPath(110,105,70,phase,illum));
+  const m=d.getUTCMonth(); monthEl.value=m; monthName.textContent=names[m];
+  const angle=2*Math.PI*(age/synodic), xx=310+235*Math.cos(angle-Math.PI/2), yy=125+72*Math.sin(angle-Math.PI/2);
+  (function(){
+    const mk=document.getElementById('moonMarker');
+    mk.setAttribute('d', litPath(xx,yy,12,phase,illum));
+    mk.setAttribute('fill','#f4df9a'); mk.setAttribute('stroke','#9eacbd'); mk.setAttribute('stroke-width','1');
+  })();
+  let note=m>=8||m<=3?'Northern Hemisphere: the Pleiades are generally well placed for evening observation.':m>=4&&m<=6?'Northern Hemisphere: the cluster is near the Sun and is difficult or impossible to see in evening twilight.':'Northern Hemisphere: the cluster returns to the evening sky; visibility improves toward autumn.';
+  document.getElementById('seasonNote').textContent=note;
+  document.getElementById('mpExplanation').textContent='The Moon completes a phase cycle in about 29.53 days. On average it shifts about 13° eastward per day against the stars. This schematic shows phase and monthly progression only; it does not calculate the true topocentric Moon–Pleiades separation or predict occultations.';
+ }
+ dateEl.addEventListener('change',()=>update(dateEl.value));
+ monthEl.addEventListener('input',()=>{const d=new Date(dateEl.value+'T12:00:00Z');const day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(Number(monthEl.value));const dim=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,dim));dateEl.value=d.toISOString().slice(0,10);update(dateEl.value)});
+ update(dateEl.value);
+})();
+</script>
+<script>
+// @ts-nocheck
+
+
+// Planetary orbit lab — Keplerian teaching model
+(function(){
+  const canvas=document.getElementById('orbCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  const dateEl=document.getElementById('orbDate');
+  const speedEl=document.getElementById('orbSpeed');
+  const speedLabel=document.getElementById('orbSpeedLabel');
+  const playBtn=document.getElementById('orbPlay');
+  const resetBtn=document.getElementById('orbReset');
+  const moonChk=document.getElementById('orbShowMoon');
+  const topChk=document.getElementById('orbTopView');
+
+  const DEG=Math.PI/180;
+  // a in AU, n in deg/day, L0 mean longitude at J2000, w perihelion, e eccentricity, color, size px
+  const planets=[
+    {name:'Mercury',a:0.387,e:0.2056,L0:252.25,n:4.09235,w:77.46,color:'#C9B8A0',r:3},
+    {name:'Venus',a:0.723,e:0.0068,L0:181.98,n:1.60213,w:131.6,color:'#F5E6A3',r:5},
+    {name:'Earth',a:1.000,e:0.0167,L0:100.46,n:0.98561,w:102.94,color:'#6BB3E8',r:5.5},
+    {name:'Mars',a:1.524,e:0.0934,L0:355.43,n:0.52403,w:336.04,color:'#E88B5C',r:4},
+    {name:'Jupiter',a:5.203,e:0.0484,L0:34.35,n:0.08309,w:14.33,color:'#E8C89A',r:9},
+    {name:'Saturn',a:9.537,e:0.0542,L0:50.08,n:0.03346,w:93.06,color:'#EAD9B0',r:8},
+    {name:'Uranus',a:19.19,e:0.0473,L0:314.20,n:0.01177,w:172.43,color:'#8BD6D2',r:6},
+    {name:'Neptune',a:30.07,e:0.0086,L0:304.22,n:0.00602,w:46.68,color:'#6D91E8',r:6}
+  ];
+
+  // Visual scale: compress outer orbits so all fit
+  function scaleA(a){
+    if(a<=2) return a*55;
+    if(a<=10) return 110+(a-2)*18;
+    return 254+(a-10)*6.5;
+  }
+
+  function jdFromDate(d){return d.getTime()/86400000+2440587.5;}
+  function planetPos(p,jd){
+    const n=jd-2451545.0;
+    const L=(p.L0+p.n*n)*DEG;
+    const w=p.w*DEG;
+    let M=L-w;
+    let E=M;
+    for(let i=0;i<8;i++) E=E-(E-p.e*Math.sin(E)-M)/(1-p.e*Math.cos(E));
+    const nu=2*Math.atan2(Math.sqrt(1+p.e)*Math.sin(E/2),Math.sqrt(1-p.e)*Math.cos(E/2));
+    const r=p.a*(1-p.e*Math.cos(E));
+    const x=r*Math.cos(nu+w), y=r*Math.sin(nu+w);
+    return {x,y,r};
+  }
+  // Moon around Earth: simplified mean motion ~13.176 deg/day
+  function moonRel(jd){
+    const d=jd-2451545.0;
+    const ang=(218.316+13.176396*d)*DEG;
+    const dist=0.12; // enlarged visual AU
+    return {x:dist*Math.cos(ang), y:dist*Math.sin(ang)};
+  }
+
+  let playing=false, jd=jdFromDate(new Date(dateEl.value+'T12:00:00Z')), raf=null, lastT=0;
+
+  function draw(){
+    ctx.fillStyle='#0B1424'; ctx.fillRect(0,0,W,H);
+    const cx=W/2, cy=H/2;
+    const tilt=topChk.checked?0:0.35;
+
+    // grid
+    ctx.strokeStyle='rgba(80,110,150,.15)'; ctx.lineWidth=1;
+    for(let i=-4;i<=4;i++){
+      ctx.beginPath(); ctx.moveTo(0,cy+i*40); ctx.lineTo(W,cy+i*40); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx+i*50,0); ctx.lineTo(cx+i*50,H); ctx.stroke();
+    }
+
+    // Sun
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,18);
+    g.addColorStop(0,'#FFE08A'); g.addColorStop(1,'rgba(255,180,40,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,18,0,7); ctx.fill();
+    ctx.fillStyle='#FFD166'; ctx.beginPath(); ctx.arc(cx,cy,8,0,7); ctx.fill();
+
+    // orbits + planets
+    planets.forEach(p=>{
+      // orbit ellipse (approx circle in visual scale)
+      ctx.strokeStyle='rgba(140,170,210,.25)'; ctx.lineWidth=1;
+      ctx.beginPath();
+      for(let t=0;t<=64;t++){
+        const ang=t/64*Math.PI*2;
+        const rr=scaleA(p.a*(1-p.e*p.e)/(1+p.e*Math.cos(ang)));
+        const x=cx+rr*Math.cos(ang+p.w*DEG);
+        const y=cy+rr*Math.sin(ang+p.w*DEG)*(1-tilt);
+        if(t===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.closePath(); ctx.stroke();
+
+      const pos=planetPos(p,jd);
+      const sr=scaleA(Math.sqrt(pos.x*pos.x+pos.y*pos.y));
+      const ang=Math.atan2(pos.y,pos.x);
+      const px=cx+sr*Math.cos(ang);
+      const py=cy+sr*Math.sin(ang)*(1-tilt);
+
+      ctx.beginPath(); ctx.arc(px,py,p.r,0,7);
+      ctx.fillStyle=p.color; ctx.fill();
+      ctx.font='11px IBM Plex Mono,monospace';
+      ctx.fillStyle='rgba(220,230,245,.9)';
+      ctx.fillText(p.name, px+p.r+3, py+3);
+
+      if(p.name==='Earth' && moonChk.checked){
+        const m=moonRel(jd);
+        const mx=px+m.x*55, my=py+m.y*55*(1-tilt);
+        // moon path
+        ctx.strokeStyle='rgba(200,200,220,.2)'; ctx.beginPath();
+        ctx.arc(px,py,0.12*55,0,7); ctx.stroke();
+        ctx.beginPath(); ctx.arc(mx,my,2.5,0,7);
+        ctx.fillStyle='#E8E0D0'; ctx.fill();
+        ctx.fillStyle='rgba(230,225,210,.75)';
+        ctx.fillText('Moon', mx+5, my+3);
+      }
+    });
+
+    // date label
+    const d=new Date((jd-2440587.5)*86400000);
+    ctx.font='13px IBM Plex Mono,monospace';
+    ctx.fillStyle='rgba(180,200,220,.85)';
+    ctx.fillText(d.toISOString().slice(0,10)+'  JD '+jd.toFixed(1), 14, 22);
+  }
+
+  function tick(t){
+    if(!playing){ lastT=t; return; }
+    const dt=(t-lastT)/1000; lastT=t;
+    const mult=Number(speedEl.value)||1;
+    jd+=dt*mult; // days per second * speed
+    dateEl.value=new Date((jd-2440587.5)*86400000).toISOString().slice(0,10);
+    draw();
+    raf=requestAnimationFrame(tick);
+  }
+
+  function setPlaying(on){
+    playing=on;
+    playBtn.textContent=on?'Pause':'Play';
+    if(on){ lastT=performance.now(); raf=requestAnimationFrame(tick); }
+    else if(raf) cancelAnimationFrame(raf);
+  }
+
+  dateEl.addEventListener('change',()=>{ jd=jdFromDate(new Date(dateEl.value+'T12:00:00Z')); draw(); });
+  speedEl.addEventListener('input',()=>{ speedLabel.textContent=speedEl.value+'×'; });
+  playBtn.addEventListener('click',()=>setPlaying(!playing));
+  resetBtn.addEventListener('click',()=>{ setPlaying(false); dateEl.value='2026-11-15'; jd=jdFromDate(new Date('2026-11-15T12:00:00Z')); draw(); });
+  moonChk.addEventListener('change',draw);
+  topChk.addEventListener('change',draw);
+  speedLabel.textContent=speedEl.value+'×';
+  draw();
+})();
+
+</script>
+<script>
+// @ts-nocheck
+
+
+// Geocentric sky-alignment lab: Moon, planets, Pleiades, eclipse geometry
+(function(){
+  const canvas=document.getElementById('alignCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  const dateEl=document.getElementById('alignDate');
+  const speedEl=document.getElementById('alignSpeed');
+  const speedLabel=document.getElementById('alignSpeedLabel');
+  const playBtn=document.getElementById('alignPlay');
+  const resetBtn=document.getElementById('alignReset');
+  const DEG=Math.PI/180;
+
+  // Heliocentric mean elements (teaching values); geocentric longitudes are derived from them.
+  const earthEl={a:1.0,e:0.0167,L0:100.46,n:0.98561,w:102.94};
+  const bodies=[
+    {name:'Sun', color:'#FFD166', r:10, lat:0},
+    {name:'Mercury', a:0.387,e:0.2056,L0:252.25,n:4.0923,w:77.46, color:'#C9B8A0', r:3, lat:0},
+    {name:'Venus', a:0.723,e:0.0068,L0:181.98,n:1.6021,w:131.6, color:'#F5E6A3', r:5, lat:0},
+    {name:'Mars', a:1.524,e:0.0934,L0:355.43,n:0.5240,w:336.04, color:'#E88B5C', r:4, lat:0},
+    {name:'Jupiter', a:5.203,e:0.0484,L0:34.35,n:0.0831,w:14.33, color:'#E8C89A', r:7, lat:0},
+    {name:'Saturn', a:9.537,e:0.0542,L0:50.08,n:0.0335,w:93.06, color:'#EAD9B0', r:6, lat:0}
+  ];
+  function helio(el,jd){
+    const d=jd-2451545.0, w=el.w*DEG;
+    const M=((el.L0+el.n*d)*DEG)-w;
+    let E=M;
+    for(let i=0;i<8;i++) E=E-(E-el.e*Math.sin(E)-M)/(1-el.e*Math.cos(E));
+    const nu=2*Math.atan2(Math.sqrt(1+el.e)*Math.sin(E/2),Math.sqrt(1-el.e)*Math.cos(E/2));
+    const r=el.a*(1-el.e*Math.cos(E));
+    return {x:r*Math.cos(nu+w), y:r*Math.sin(nu+w)};
+  }
+  // Pleiades approximate ecliptic longitude ~56.5°, lat ~4°
+  const pleiades={L:60.0, b:4.0};
+
+  function jdFromDate(d){return d.getTime()/86400000+2440587.5;}
+  function lon(body,jd){
+    const e=helio(earthEl,jd);
+    let L;
+    if(body.name==='Sun') L=Math.atan2(-e.y,-e.x);
+    else { const q=helio(body,jd); L=Math.atan2(q.y-e.y,q.x-e.x); }
+    return ((L/DEG)%360+360)%360;
+  }
+  // Moon: mean longitude + simple latitude oscillation (nodes)
+  function moonState(jd){
+    const d=jd-2451545.0;
+    const L=((218.316+13.176396*d)%360+360)%360;
+    const F=((93.272+13.229350*d)%360+360)%360; // arg of latitude
+    const b=5.1*Math.sin(F*DEG); // deg
+    return {L,b};
+  }
+  function phase(jd){
+    // age from a reference new moon
+    const syn=29.530588853;
+    const age=((jd-2451550.1)%syn+syn)%syn;
+    return age/syn; // 0=new, 0.5=full
+  }
+
+  let playing=false, jd=jdFromDate(new Date(dateEl.value+'T12:00:00Z')), raf=null, lastT=0;
+
+  function xOf(L){return (L/360)*W;}
+  function yOf(b){return H/2 - (b/12)*(H*0.42);} // ±12° visible band
+
+  function drawMoon(x,y,R,ph){
+    const illum=(1-Math.cos(2*Math.PI*ph))/2;
+    const k=Math.cos(2*Math.PI*ph); // 1 at new, -1 at full
+    ctx.beginPath(); ctx.arc(x,y,R,0,7); ctx.fillStyle='#2A3446'; ctx.fill();
+    ctx.save(); ctx.translate(x,y);
+    if(ph>=.5) ctx.scale(-1,1); // waning: lit limb on the left
+    const kk=ph<.5?k:Math.cos(2*Math.PI*(1-ph));
+    ctx.beginPath(); ctx.arc(0,0,R,-Math.PI/2,Math.PI/2,false);
+    const rx=Math.abs(kk)*R;
+    if(kk>=0) ctx.ellipse(0,0,rx,R,0,Math.PI/2,-Math.PI/2,true);
+    else ctx.ellipse(0,0,rx,R,0,Math.PI/2,3*Math.PI/2,false);
+    ctx.closePath(); ctx.fillStyle='#E8E0D0'; ctx.fill();
+    ctx.restore();
+  }
+
+  function draw(){
+    ctx.fillStyle='#070B16'; ctx.fillRect(0,0,W,H);
+    // ecliptic line
+    ctx.strokeStyle='rgba(120,160,200,.35)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(0,H/2); ctx.lineTo(W,H/2); ctx.stroke();
+    ctx.font='11px IBM Plex Mono,monospace';
+    ctx.fillStyle='rgba(150,180,210,.5)';
+    for(let L=0;L<360;L+=30){
+      const x=xOf(L);
+      ctx.fillText(L+'°', x+2, H/2+14);
+      ctx.beginPath(); ctx.moveTo(x,H/2-4); ctx.lineTo(x,H/2+4); ctx.stroke();
+    }
+    // star field
+    for(let i=0;i<120;i++){
+      const x=(i*97+11)%W, y=(i*53+7)%H;
+      ctx.fillStyle='rgba(255,255,255,'+(0.15+(i%8)/25)+')';
+      ctx.fillRect(x,y,1,1);
+    }
+    // Pleiades
+    const px=xOf(pleiades.L), py=yOf(pleiades.b);
+    ctx.fillStyle='rgba(180,200,255,.9)';
+    for(let k=0;k<7;k++){
+      const ang=k/7*Math.PI*2;
+      ctx.beginPath(); ctx.arc(px+Math.cos(ang)*6, py+Math.sin(ang)*4, 1.6, 0, 7); ctx.fill();
+    }
+    ctx.font='11px Inter,sans-serif';
+    ctx.fillStyle='rgba(180,200,255,.85)';
+    ctx.fillText('Pleiades', px+10, py-6);
+
+    // planets + sun
+    bodies.forEach(b=>{
+      const L=lon(b,jd);
+      const x=xOf(L), y=yOf(b.lat);
+      if(b.name==='Sun'){
+        const g=ctx.createRadialGradient(x,y,0,x,y,16);
+        g.addColorStop(0,'rgba(255,209,102,.75)'); g.addColorStop(1,'rgba(255,209,102,0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,16,0,7); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(x,y,b.r,0,7);
+      ctx.fillStyle=b.color; ctx.fill();
+      ctx.fillStyle='rgba(230,235,245,.9)';
+      ctx.font='11px IBM Plex Mono,monospace';
+      ctx.fillText(b.name, x+b.r+3, y+3);
+    });
+
+    // Moon
+    const m=moonState(jd);
+    const mx=xOf(m.L), my=yOf(m.b);
+    const ph=phase(jd);
+    drawMoon(mx,my,7,ph);
+    ctx.fillStyle='rgba(230,225,210,.9)';
+    ctx.font='11px IBM Plex Mono,monospace';
+    ctx.fillText('Moon', mx+10, my+3);
+
+    // eclipse geometry flags
+    const sunL=lon(bodies[0],jd);
+    let dL=Math.abs(((m.L-sunL+540)%360)-180); // elongation
+    const nearNode=Math.abs(m.b)<1.2;
+    let note='';
+    if(dL<8 && nearNode) note='≈ solar eclipse geometry (New Moon near node)';
+    else if(Math.abs(dL-180)<8 && nearNode) note='≈ lunar eclipse geometry (Full Moon near node)';
+    else if(Math.abs(((m.L-pleiades.L+540)%360)-180)<8 && Math.abs(m.b-pleiades.b)<3)
+      note='Moon near Pleiades region';
+
+    const d=new Date((jd-2440587.5)*86400000);
+    ctx.font='13px IBM Plex Mono,monospace';
+    ctx.fillStyle='rgba(180,200,220,.9)';
+    ctx.fillText(d.toISOString().slice(0,10)+'  phase '+(ph*29.53).toFixed(1)+' d', 12, 20);
+    if(note){
+      ctx.fillStyle='#7FB2EE';
+      ctx.fillText(note, 12, 38);
+    }
+  }
+
+  function tick(t){
+    if(!playing){ lastT=t; return; }
+    const dt=(t-lastT)/1000; lastT=t;
+    jd += dt*(Number(speedEl.value)||1);
+    dateEl.value=new Date((jd-2440587.5)*86400000).toISOString().slice(0,10);
+    draw();
+    raf=requestAnimationFrame(tick);
+  }
+  function setPlaying(on){
+    playing=on; playBtn.textContent=on?'Pause':'Play';
+    if(on){ lastT=performance.now(); raf=requestAnimationFrame(tick); }
+    else if(raf) cancelAnimationFrame(raf);
+  }
+  dateEl.addEventListener('change',()=>{ jd=jdFromDate(new Date(dateEl.value+'T12:00:00Z')); draw(); });
+  speedEl.addEventListener('input',()=>{ speedLabel.textContent=speedEl.value+'×'; });
+  playBtn.addEventListener('click',()=>setPlaying(!playing));
+  resetBtn.addEventListener('click',()=>{ setPlaying(false); dateEl.value='2026-11-15'; jd=jdFromDate(new Date('2026-11-15T12:00:00Z')); draw(); });
+  speedLabel.textContent=speedEl.value+'×';
+  draw();
+})();
+
+</script>
+
+<script>
+// @ts-nocheck
+
+
+// Extra: play + day step for Moon–Pleiades seasonal lab
+(function(){
+  const dateEl=document.getElementById('mpDate');
+  const playBtn=document.getElementById('mpPlay');
+  const prevBtn=document.getElementById('mpPrev');
+  const nextBtn=document.getElementById('mpNext');
+  const speedEl=document.getElementById('mpSpeed');
+  const speedLabel=document.getElementById('mpSpeedLabel');
+  const stepEl=document.getElementById('mpDayStep');
+  const stepLabel=document.getElementById('mpDayStepLabel');
+  if(!dateEl||!playBtn) return;
+  let playing=false, raf=null, lastT=0;
+  function shiftDays(n){
+    const d=new Date(dateEl.value+'T12:00:00Z');
+    if(isNaN(d)) return;
+    d.setUTCDate(d.getUTCDate()+n);
+    dateEl.value=d.toISOString().slice(0,10);
+    dateEl.dispatchEvent(new Event('change'));
+  }
+  function tick(t){
+    if(!playing){ lastT=t; return; }
+    const dt=(t-lastT)/1000; lastT=t;
+    const spd=Number(speedEl&&speedEl.value)||1;
+    // accumulate fractional days
+    tick._acc=(tick._acc||0)+dt*spd;
+    if(tick._acc>=1){
+      const whole=Math.floor(tick._acc);
+      tick._acc-=whole;
+      shiftDays(whole);
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click',()=>{
+    playing=!playing;
+    playBtn.textContent=playing?'Pause':'Play';
+    if(playing){ lastT=performance.now(); raf=requestAnimationFrame(tick); }
+    else if(raf) cancelAnimationFrame(raf);
+  });
+  if(prevBtn) prevBtn.addEventListener('click',()=>shiftDays(-(Number(stepEl&&stepEl.value)||1)));
+  if(nextBtn) nextBtn.addEventListener('click',()=>shiftDays(Number(stepEl&&stepEl.value)||1));
+  if(speedEl&&speedLabel) speedEl.addEventListener('input',()=>{ speedLabel.textContent=speedEl.value+'×'; });
+  if(stepEl&&stepLabel) stepEl.addEventListener('input',()=>{ stepLabel.textContent=stepEl.value+' d'; });
+})();
+
+</script>
+
+</body>
+</html>
