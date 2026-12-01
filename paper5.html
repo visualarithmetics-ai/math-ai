@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms, Numbers, and Infinity: The Mathematical Odyssey of 2024–2026</title>
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-card-inner: #f1f5f9;
+            --bg-accent-soft: #eff6ff;
+            --bg-teal-soft: #f0fdfa;
+            --text-main: #0f172a;
+            --text-body: #1e293b;
+            --text-muted: #475569;
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-teal: #0f766e;
+            --accent-amber: #b45309;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            font-size: 16.5px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 52px 28px 88px;
+        }
+
+        header.hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--accent);
+            border-radius: 18px;
+            padding: 44px 40px;
+            margin-bottom: 44px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background-color: var(--bg-accent-soft);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: 2.45rem;
+            line-height: 1.22;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .lead {
+            margin: 0;
+            font-size: 1.16rem;
+            color: var(--text-muted);
+        }
+
+        .toc-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px 30px;
+            margin-bottom: 46px;
+        }
+
+        .toc-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin: 0 0 14px;
+        }
+
+        .toc-list {
+            margin: 0;
+            padding-left: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 10px 28px;
+        }
+
+        .toc-list a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toc-list a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .chapter {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 38px 40px;
+            margin-bottom: 40px;
+        }
+
+        .chapter-meta {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            margin: 0 0 18px;
+            font-size: 1.7rem;
+            line-height: 1.28;
+            color: var(--text-main);
+        }
+
+        h3 {
+            margin: 28px 0 12px;
+            font-size: 1.24rem;
+            line-height: 1.35;
+            color: var(--text-main);
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-block {
+            background-color: var(--bg-page);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 22px;
+        }
+
+        .event-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-date {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .event-title {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .explain-box {
+            margin-top: 14px;
+            padding: 14px 18px;
+            background-color: var(--bg-teal-soft);
+            border: 1px solid #ccfbf1;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            color: #134e4a;
+        }
+
+        .explain-box strong {
+            color: #0f766e;
+        }
+
+        .links-bar {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .links-bar a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .links-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .callout {
+            background-color: var(--bg-accent-soft);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin: 26px 0;
+            color: var(--text-main);
+        }
+
+        .callout strong {
+            color: var(--accent);
+        }
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .topic-card {
+            background-color: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .topic-card h4 {
+            margin: 0 0 10px;
+            font-size: 1.12rem;
+            color: var(--accent);
+        }
+
+        .topic-card p {
+            font-size: 0.98rem;
+            color: var(--text-body);
+        }
+
+        .grand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .grand-card {
+            background-color: var(--bg-page);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent-teal);
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .grand-card.millennium {
+            border-top-color: var(--accent);
+        }
+
+        .grand-card.erdos {
+            border-top-color: var(--accent-amber);
+        }
+
+        .grand-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+
+        .grand-card p {
+            font-size: 0.96rem;
+            color: var(--text-body);
+            margin-bottom: 12px;
+        }
+
+        .open-table-wrap {
+            overflow-x: auto;
+            margin-top: 20px;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        table.open-problems-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+        }
+
+        table.open-problems-table th,
+        table.open-problems-table td {
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        table.open-problems-table th {
+            background-color: var(--bg-card-inner);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        table.open-problems-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .references-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 34px 38px;
+            margin-top: 40px;
+        }
+
+        .references-box h2 {
+            margin-top: 0;
+            font-size: 1.45rem;
+        }
+
+        .ref-list {
+            margin: 16px 0 0;
+            padding-left: 20px;
+        }
+
+        .ref-list li {
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+        }
+
+        .ref-list a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .ref-list a:hover {
+            text-decoration: underline;
+        }
+
+        .epilogue {
+            background-color: var(--bg-card-inner);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 36px 40px;
+            margin-top: 40px;
+        }
+
+        .epilogue h2 {
+            margin-top: 0;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 28px 16px 56px;
+            }
+            header.hero, .chapter, .epilogue, .references-box {
+                padding: 24px 20px;
+            }
+            h1 {
+                font-size: 1.85rem;
+            }
+            .grid-two, .toc-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <span class="eyebrow">Comprehensive Mathematical Chronicle • 2024–2026</span>
+            <h1>Algorithms, Numbers, and Infinity: How AI and Formal Proof Languages Transformed Mathematics</h1>
+            <p class="lead">
+                An expansive guide to the 2024–2026 mathematical wave: from Olympiad silver and evolutionary algorithm search to multi-million-line formalizations in Lean 4, Erdős problems, Hilbert's problems, Millennium Prize Problems in mathematics and physics, unsolved frontiers, and GitHub repositories.
+            </p>
+        </header>
+
+        <nav class="toc-box" aria-label="Table of Contents">
+            <p class="toc-title">Guide Navigation</p>
+            <ol class="toc-list">
+                <li><a href="#chapter-0">Chapter I. Foundations (2024–2025): Olympiads, FrontierMath &amp; AlphaEvolve</a></li>
+                <li><a href="#chapter-grand">Chapter II. Grand Challenges: Hilbert, Erdős, Millennium &amp; Unsolved Frontiers</a></li>
+                <li><a href="#chapter-1">Chapter III. Spring &amp; Summer 2026: Counterexamples &amp; Critical Line</a></li>
+                <li><a href="#chapter-2">Chapter IV. September 2026: Fermat in Lean, Fluid Blowup &amp; RSA-896</a></li>
+                <li><a href="#chapter-3">Chapter V. October 2026: 722 Papers, Poincaré &amp; Finite Simple Groups</a></li>
+                <li><a href="#chapter-4">Chapter VI. November 2026: Riemann, Complexity &amp; Quantum Lattices</a></li>
+                <li><a href="#chapter-refs">GitHub Repositories, Benchmarks &amp; Reference Sources</a></li>
+            </ol>
+        </nav>
+
+        <!-- CHAPTER I: FOUNDATIONS 2024-2025 -->
+        <section id="chapter-0" class="chapter">
+            <span class="chapter-meta">July 2024 — Early 2026</span>
+            <h2>Chapter I. Foundations of the Shift: From Guesswork to Machine-Checked Proof</h2>
+            <p>
+                For years, large language models struggled in rigorous mathematics because standard next-token prediction compounds subtle errors: a single plausible yet false deduction breaks an entire argument. Between 2024 and early 2026, three mutually reinforcing shifts changed that trajectory: <strong>reinforcement learning on verifiable rewards (RLVR)</strong>, <strong>test-time compute scaling</strong> (spending longer search budgets exploring branches and subgoals), and <strong>interactive theorem provers</strong> led by <strong>Lean 4</strong> and <strong>Mathlib</strong>.
+            </p>
+
+            <div class="event-block">
+                <span class="event-date">July 2024 • Neuro-Symbolic Proof Search</span>
+                <h3 class="event-title">AlphaProof and AlphaGeometry 2: Silver-Medal Level at IMO 2024</h3>
+                <p>
+                    Researchers at <strong>Google DeepMind</strong> introduced <em>AlphaProof</em> (reinforcement learning over formal Lean proofs) alongside <em>AlphaGeometry 2</em>. On the 2024 International Mathematical Olympiad (IMO), the system solved 4 out of 6 problems for 28 out of 42 points—reaching silver-medal standard just one point shy of gold.
+                </p>
+                <div class="explain-box">
+                    <strong>Why it mattered:</strong> Natural-language problem statements were translated into formal Lean specifications and searched with reinforcement learning against a strict type-checking kernel, proving that neural search could navigate non-trivial competition proofs down to foundational axioms.
+                </div>
+                <div class="links-bar">
+                    Source: <a href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener">AI achieves silver-medal standard solving IMO problems — Google DeepMind</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">November 2024 — January 2025 • Research-Level Benchmarking</span>
+                <h3 class="event-title">FrontierMath: Testing Models on Unseen Research Problems</h3>
+                <p>
+                    <strong>Epoch AI</strong>, working with more than 60 mathematicians (including <strong>Terence Tao</strong>, <strong>Timothy Gowers</strong>, and <strong>Richard Borcherds</strong>), released <em>FrontierMath</em>, a benchmark of research-level problems designed to resist memorization. Models scored under 2% initially, then climbed past 25% by early 2025 as test-time reasoning models (such as <em>OpenAI o3</em>) scaled inference compute.
+                </p>
+                <div class="links-bar">
+                    Preprint: <a href="https://arxiv.org/abs/2411.04872" target="_blank" rel="noopener">FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI (arXiv:2411.04872)</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">May 2025 • Evolutionary Algorithm Discovery</span>
+                <h3 class="event-title">AlphaEvolve: New Matrix Multiplication Schemes and Open Bounds</h3>
+                <p>
+                    <strong>Google DeepMind</strong> unveiled <em>AlphaEvolve</em>, an evolutionary coding agent pairing Gemini models with automated evaluators. Rather than only writing prose proofs, it evolves algorithms and explicit mathematical constructions.
+                </p>
+                <div class="explain-box">
+                    <strong>Concrete discoveries:</strong> AlphaEvolve discovered an algorithm multiplying 4 &times; 4 complex matrices using <strong>48 scalar multiplications</strong> (improving on Strassen's 1969 framework for complex matrices) and improved bounds across more than 50 open problems in analysis, geometry, and combinatorics, including the 11-dimensional kissing number problem.
+                </div>
+                <div class="links-bar">
+                    Publication &amp; Preprint: <a href="https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve Blog — Google DeepMind</a> • <a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">arXiv:2506.13131</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">July 2025 — Early 2026 • IMO Gold &amp; Lean 4 Provers</span>
+                <h3 class="event-title">Natural-Language Gold Performance and Expanding Lean 4 Tooling</h3>
+                <p>
+                    At IMO 2025, general reasoning models from <strong>OpenAI</strong> and <strong>Google DeepMind</strong> (<em>Gemini Deep Think</em>) reached gold-medal level (35/42 points, 5/6 problems) directly in natural language without manual formalization beforehand. Simultaneously, formal proof tooling expanded rapidly across <em>DeepSeek-Prover-V2</em>, Harmonic's <em>Aristotle</em>, <em>Google DeepMind's Formal Conjectures</em>, and collaborative Lean 4 repositories such as <em>PrimeNumberTheoremAnd</em>.
+                </p>
+                <div class="links-bar">
+                    Links: <a href="https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener">Gemini Deep Think IMO Gold</a> • <a href="https://arxiv.org/abs/2504.21801" target="_blank" rel="noopener">DeepSeek-Prover-V2 (arXiv:2504.21801)</a> • <a href="https://github.com/AlexKontorovich/PrimeNumberTheoremAnd" target="_blank" rel="noopener">PrimeNumberTheoremAnd on GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER II: GRAND CHALLENGES & UNSOLVED PROBLEMS -->
+        <section id="chapter-grand" class="chapter">
+            <span class="chapter-meta">Grand Problem Map &amp; Unsolved Frontiers</span>
+            <h2>Chapter II. Hilbert's Problems, Erdős Conjectures, Millennium Problems, and Unsolved Frontiers</h2>
+            <p>
+                Understanding the 2024–2026 surge requires mapping where claims intersect historic problem lists—and where major questions remain <strong>open, partially formalized, or awaiting independent human peer review</strong>.
+            </p>
+
+            <div class="grand-grid">
+                <div class="grand-card">
+                    <h3>Hilbert's 23 Problems (1900)</h3>
+                    <p>
+                        David Hilbert's 1900 Paris address set a century-long agenda across foundations, number theory, algebra, geometry, and mathematical physics.
+                    </p>
+                    <p>
+                        <strong>2026 intersection:</strong> <em>Hilbert's 10th problem</em> asked whether a general algorithm can decide solvability of Diophantine equations over &#8484; (resolved negatively by Yuri Matiyasevich in 1970). Determining whether &#8484; is Diophantine inside &#8474; via a polynomial equation over rational solutions was targeted in November 2026 by Elliot Glazer (with Claude and Astra) and then by Manjul Bhargava and Ashay Burungale (degree 4).
+                    </p>
+                    <div class="links-bar">
+                        <a href="https://en.wikipedia.org/wiki/Hilbert%27s_problems" target="_blank" rel="noopener">Hilbert's Problems Overview</a>
+                    </div>
+                </div>
+
+                <div class="grand-card erdos">
+                    <h3>Paul Erdős's Conjectures (1930s–1996)</h3>
+                    <p>
+                        Paul Erdős posed over a thousand problems—many easy to state yet notoriously subtle—across combinatorics, graph theory, geometry, and number theory.
+                    </p>
+                    <p>
+                        <strong>2026 intersection:</strong> Tracked in Thomas Bloom's <em>Erdős Problems</em> database and <em>formal-conjectures</em> on GitHub, problems ranged from the 1946 unit-distance conjecture (refuted on May 20, 2026 via an infinite family of planar point sets found by an OpenAI reasoning model) to the 1960 Erdős–Rado sunflower conjecture and formal Lean proofs of individual Erdős items.
+                    </p>
+                    <div class="links-bar">
+                        <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener">Erdős Problems Database</a> • <a href="https://github.com/google-deepmind/formal-conjectures" target="_blank" rel="noopener">formal-conjectures on GitHub</a>
+                    </div>
+                </div>
+
+                <div class="grand-card millennium">
+                    <h3>Millennium Prize Problems (Clay Institute, 2000)</h3>
+                    <p>
+                        Seven foundational problems in mathematics and theoretical physics, each carrying a $1,000,000 Clay Mathematics Institute prize.
+                    </p>
+                    <p>
+                        <strong>2026 touchpoints:</strong> <em>Riemann Hypothesis</em> (zeta zeros on Re(<em>s</em>) = 1/2), <em>Navier–Stokes</em> (smoothness/blowup in fluid dynamics), <em>Yang–Mills &amp; Mass Gap</em> (quantum gauge theory and mass gap in physics), <em>P vs NP</em> (via Valiant's algebraic counterpart <em>VP &ne; VNP</em>), and <em>Poincaré Conjecture</em> (previously solved by Grigori Perelman; formalized in Lean in autumn 2026).
+                    </p>
+                    <div class="links-bar">
+                        <a href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">Clay Mathematics Institute</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Unsolved &amp; Unsettled Frontiers Highlighted Across 2024–2026</h3>
+            <p>
+                Even amid rapid formalization and bold announcements, several core questions remain open or require independent verification before being accepted into standard mathematical canon:
+            </p>
+            <div class="open-table-wrap">
+                <table class="open-problems-table">
+                    <thead>
+                        <tr>
+                            <th>Problem / Frontier</th>
+                            <th>Domain</th>
+                            <th>Status &amp; Open Nuance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Riemann Hypothesis (RH) &amp; Clay Prize</strong></td>
+                            <td>Number Theory / Millennium</td>
+                            <td>Lean formalizations by Alpöge with Claude (17M lines, certified by Lean/Mathlib communities on Nov 21, 2026; shortened to ~76k lines by Anthropic on Nov 25; extended by Axiom to totally real and CM fields on Nov 29) lack a human-readable exposition and peer review, and the Clay prize remains unawarded.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Navier–Stokes Existence &amp; Smoothness</strong></td>
+                            <td>Fluid Dynamics / Millennium</td>
+                            <td>Announced results include finite-time blowup with a tailored forcing term (OpenAI, Sept 8), blowup without forcing (Buckmaster &amp; Alpöge with Claude, Nov 20, partly outside Lean), and post-blowup branching (Cao-Labora &amp; Chen with GPT-6 Astra / Claude Opus, Nov 28). Unforced global regularity/blowup remains under scrutiny pending independent review.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yang–Mills Existence &amp; Mass Gap</strong></td>
+                            <td>Quantum Field Theory / Millennium</td>
+                            <td>Oct 26 announcements by OpenAI around Yang–Mills were not published and do not settle the Millennium mass-gap problem.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>P vs NP &amp; Valiant's Hierarchy (VP vs VNP)</strong></td>
+                            <td>Computational Complexity / Millennium</td>
+                            <td><em>P vs NP</em> itself remains open. Algebraic claims for <em>VP &ne; VNP</em> (Nov 23) and separating <em>VF, VBP, VP, VNP</em> (Nov 24) have Lean components but await full independent human verification of problem statements and proofs.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jacobian Conjecture in Dimension 2 (&#8450;<sup>2</sup>)</strong></td>
+                            <td>Algebraic Geometry</td>
+                            <td>Refuted in &#8450;<sup>3</sup> on July 20, 2026 (Alpöge &amp; Claude Fable 5; checked in Isabelle), while the two-dimensional case &#8450;<sup>2</sup> remains open.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Practical Cryptographic Impact (RSA-2048, ECC, ML-KEM / ML-DSA)</strong></td>
+                            <td>Cryptography</td>
+                            <td>RSA-896 (270 digits) was factored via GPU-adapted GNFS compute (Sept 19), while RSA-2048 (617 digits) remains out of reach, and asymptotic/lattice papers (Nov 25–30) do not break practical post-quantum parameters according to cryptographers.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CHAPTER III: SPRING & SUMMER 2026 -->
+        <section id="chapter-1" class="chapter">
+            <span class="chapter-meta">May — August 2026</span>
+            <h2>Chapter III. Spring and Summer 2026: Counterexamples and the Critical Line</h2>
+            <p>
+                In spring and summer 2026, AI systems moved beyond competition problem-solving to construct new counterexamples and push analytic bounds in classical problems.
+            </p>
+
+            <div class="event-block">
+                <span class="event-date">May 20, 2026 • Combinatorial Geometry</span>
+                <h3 class="event-title">Erdős Unit-Distances Conjecture (1946) Refuted</h3>
+                <p>
+                    An <strong>OpenAI</strong> reasoning model constructed an infinite family of planar point configurations increasing the number of unit-distance pairs beyond the lattice-inspired expectation of Paul Erdős's 1946 question. External mathematicians—including <strong>Noga Alon</strong> and <strong>Thomas Bloom</strong>—reviewed the proof, though it was not formalized in Lean.
+                </p>
+                <div class="explain-box">
+                    <strong>Problem intuition:</strong> Given <em>n</em> points in the plane, how many pairs can be at distance exactly 1 from each other? Finding explicit point sets that beat classic arrangements shows how search over geometric/algebraic structures can uncover fresh counterexamples.
+                </div>
+                <div class="links-bar">
+                    Reference: <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener">Erdős Problems</a> • <a href="https://en.wikipedia.org/wiki/Unit_distance_graph" target="_blank" rel="noopener">Unit distance graph</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">July 20, 2026 • Algebraic Geometry</span>
+                <h3 class="event-title">Jacobian Conjecture Refuted in &#8450;<sup>3</sup></h3>
+                <p>
+                    <strong>Levent Alpöge</strong> (Anthropic) with <strong>Claude Fable 5</strong> found a polynomial map from &#8450;<sup>3</sup> to &#8450;<sup>3</sup> contradicting the 1939 Jacobian conjecture. Because a polynomial counterexample can be checked directly by algebra, <strong>Terence Tao</strong> provided a geometric explanation the next day, and the result was formalized in <strong>Isabelle</strong> (while dimension 2 remains open).
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://en.wikipedia.org/wiki/Jacobian_conjecture" target="_blank" rel="noopener">Jacobian conjecture</a> • <a href="https://isabelle.in.tum.de/" target="_blank" rel="noopener">Isabelle</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">August 2026 • Analytic Number Theory</span>
+                <h3 class="event-title">More Than Two-Thirds of Zeta Zeros on the Critical Line</h3>
+                <p>
+                    A research version of <strong>Claude</strong> found a proof that more than <strong>2/3</strong> of the non-trivial zeros of the Riemann zeta function have real part equal to 1/2—surpassing the prior ~41.7% human benchmark. <strong>Levent Alpöge</strong> and <strong>Ralph Furman</strong> verified the argument, which was formalized in <strong>Lean</strong>.
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">anthropics/formal-math (zeta23) on GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER IV: SEPTEMBER 2026 -->
+        <section id="chapter-2" class="chapter">
+            <span class="chapter-meta">September 2026</span>
+            <h2>Chapter IV. September 2026: Fermat in Lean, Fluid Blowup, and RSA-896</h2>
+            <p>
+                September marked a dramatic scaling of multi-agent proof engineering and GPU-accelerated computation.
+            </p>
+
+            <div class="event-block">
+                <span class="event-date">September 4 &amp; November 9, 2026 • Number Theory &amp; Lean</span>
+                <h3 class="event-title">Fermat's Last Theorem Verified in Lean</h3>
+                <p>
+                    Dozens of <strong>Claude</strong> agents guided by a researcher translated Andrew Wiles's (1995) proof of Fermat's Last Theorem into approximately <strong>13 million lines of Lean</strong> over about 11 days. <strong>Kevin Buzzard</strong>, who has led a Lean formalization project for Fermat's Last Theorem since 2024, confirmed it relies only on standard axioms. On November 9, Anthropic reported that roughly 1,000 <strong>Claude Fable 5.2</strong> agents reproduced the effort in 30 hours from a provided outline.
+                </p>
+                <div class="links-bar">
+                    Project: <a href="https://imperialcollegelondon.github.io/FLT/" target="_blank" rel="noopener">FLT in Lean 4 (Imperial College London)</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">September 8, 2026 • Fluid Dynamics</span>
+                <h3 class="event-title">Navier–Stokes Blowup with a Forcing Term</h3>
+                <p>
+                    <strong>OpenAI</strong> announced a finite-time velocity blowup construction for Navier–Stokes with a finely tuned external force, produced by roughly 10,000 agents over 88 hours and formalized in <strong>Lean</strong>, though specialists noted the external force was highly contrived.
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://www.claymath.org/millennium/navier-stokes-equation/" target="_blank" rel="noopener">Navier–Stokes — Clay Mathematics Institute</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">September 19, 2026 • Integer Factorization</span>
+                <h3 class="event-title">RSA-896 (270 Digits) Factored via GPU-Adapted GNFS</h3>
+                <p>
+                    Anthropic engineer <strong>Steve Weis</strong> with <strong>Claude</strong> adapted General Number Field Sieve (GNFS) software to GPUs and orchestrated roughly 30 CPU-years of compute over ten days to factor <strong>RSA-896</strong> (270 digits), a challenge posed in 1991. The underlying algorithm was not asymptotically new; rather, compute scale drove the factorization, while RSA-2048 (617 digits) remains beyond reach.
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://en.wikipedia.org/wiki/RSA_Factoring_Challenge" target="_blank" rel="noopener">RSA Factoring Challenge</a>
+                </div>
+            </div>
+
+            <div class="callout">
+                <strong>Fields Medalists' Statement (September 11, 2026):</strong> Twenty-five Fields medalists—including Terence Tao (shortly after the 2026 Fields Medals were awarded to Hong Wang, Yu Deng, Jacob Tsimerman, and John Pardon)—warned against treating machine verification as a substitute for human comprehension and mathematical transmission.
+            </div>
+        </section>
+
+        <!-- CHAPTER V: OCTOBER 2026 -->
+        <section id="chapter-3" class="chapter">
+            <span class="chapter-meta">October 2026</span>
+            <h2>Chapter V. October 2026: 722 Papers, Poincaré, and Finite Simple Groups</h2>
+            <p>
+                October brought large-scale Lean formalizations of landmark topology and group theory results alongside massive AI-generated manuscript dumps.
+            </p>
+
+            <div class="event-block">
+                <span class="event-date">Late September — October 9, 2026 • 3D Topology</span>
+                <h3 class="event-title">Poincaré Conjecture and Geometrization in Lean</h3>
+                <p>
+                    Two teams formalized Grigori Perelman's (2003) proof of the 3-sphere Poincaré conjecture: Peking University published ~2.8 million lines of <strong>Lean</strong> on October 6 (produced in just over two weeks using <strong>GPT-6-Astra</strong> and <strong>Claude Fable 5.1</strong> for ~$25,000), and <strong>Bennett Chow's</strong> group extended the effort on October 9 toward Thurston's geometrization conjecture.
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://www.claymath.org/millennium/poincare-conjecture/" target="_blank" rel="noopener">Poincaré Conjecture — Clay Mathematics Institute</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">October 6, 2026 • Manuscript Wave &amp; Fast Multiplication</span>
+                <h3 class="event-title">722 OpenAI Manuscripts on GitHub and Faster-Than-n log n Claims</h3>
+                <p>
+                    <strong>OpenAI</strong> posted 722 manuscripts on GitHub generated by an internal reasoning model (many with Lean proofs), covering topics such as the irrationality of Catalan's constant, an irrationality exponent of 2, 5-coloring the plane (Hadwiger–Nelson), zeta zero-free regions past 7/8, and a claim (item #109) to multiply <em>n</em>-digit integers faster than <em>n</em> log <em>n</em> (three unformalized manuscripts were withdrawn the next day due to a sign error).
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://en.wikipedia.org/wiki/Hadwiger%E2%80%93Nelson_problem" target="_blank" rel="noopener">Hadwiger–Nelson problem</a>
+                </div>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">October 2026 • Geometry, Physics &amp; Classification of Finite Simple Groups</span>
+                <h3 class="event-title">Tetrahedron Theorem, Kakeya, Yang–Mills, and Axiom's Lean Formalization</h3>
+                <p>
+                    In October, <strong>Dong Zhang</strong> with <strong>Claude</strong> published a one-page theorem that seven notable points of any tetrahedron lie on a sphere. On October 26, <strong>OpenAI</strong> announced results on the Kakeya conjecture in all dimensions, refuting the Exponential Time Hypothesis (ETH), and Yang–Mills theory (with the first two public in Lean; Yang–Mills unpublished and not resolving the mass gap). In late October, startup <strong>Axiom</strong> announced a Lean formalization of the classification of finite simple groups (~15,000 pages of classical proof) over 24 days with ~30 people and dozens of agents, uncovering dozens of minor errors in published papers without invalidating the theorem, though external reproduction remained pending.
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://www.claymath.org/millennium/yang-mills-the-mass-gap/" target="_blank" rel="noopener">Yang–Mills and the Mass Gap</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER VI: NOVEMBER 2026 -->
+        <section id="chapter-4" class="chapter">
+            <span class="chapter-meta">November 1 — 30, 2026</span>
+            <h2>Chapter VI. November 2026: Riemann, Complexity, and Quantum Lattices</h2>
+            <p>
+                November saw a dense sequence of announcements spanning Hilbert's 10th problem over &#8474;, quantum complexity, Navier–Stokes, Riemann, Valiant's hierarchy, and post-quantum lattice cryptography.
+            </p>
+
+            <div class="grid-two">
+                <div class="topic-card">
+                    <div>
+                        <h4>&#8484; Diophantine in &#8474; (Nov 5–12)</h4>
+                        <p>
+                            On November 5, <strong>Elliot Glazer</strong> with <strong>Claude</strong> and <strong>Astra</strong> announced a single polynomial equation characterizing integers in &#8474; over rational solutions; collaborative AI-assisted reductions followed, and on November 12 <strong>Manjul Bhargava</strong> and <strong>Ashay Burungale</strong> posted a shorter degree-4 proof on arXiv with Lean formalization underway.
+                        </p>
+                    </div>
+                    <div class="links-bar">
+                        <a href="https://en.wikipedia.org/wiki/Hilbert%27s_tenth_problem" target="_blank" rel="noopener">Hilbert's 10th Problem</a>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div>
+                        <h4>Aaronson–Ambainis &amp; k-Clique (Nov 6)</h4>
+                        <p>
+                            <strong>David Turturean</strong> (Physical Superintelligence) with a non-public Anthropic model produced a Lean-verified proof of the Aaronson–Ambainis conjecture (2009), deemed convincing by Scott Aaronson. That same day, <strong>Virginia Vassilevska Williams</strong> and <strong>Or Zamir</strong> with <strong>ChatGPT</strong> posted an arXiv preprint improving algorithms for large <em>k</em> in <em>k</em>-Clique.
+                        </p>
+                    </div>
+                    <div class="links-bar">
+                        <a href="https://en.wikipedia.org/wiki/Clique_problem" target="_blank" rel="noopener">k-Clique Problem</a>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div>
+                        <h4>Reinhardt (1934) &amp; Euler (1747) (Nov 9–12)</h4>
+                        <p>
+                            On November 9, <strong>The-Anh Vu-Le</strong> posted a proof of Reinhardt's 1934 conjecture (ChatGPT Pro + Lean code by Claude Opus 5.5), followed by proofs/notes from Lucas Schmutz, Fei Xue, and a 39-page synthesis by <strong>Thomas Hales</strong> (ChatGPT-6.2 Astra &amp; Claude Fable 5.2). On November 12, four authors posted an 8-page proof of Euler's 1747 conjecture generated with <strong>OpenAI Codex</strong>.
+                        </p>
+                    </div>
+                    <div class="links-bar">
+                        <a href="https://en.wikipedia.org/wiki/Smoothed_octagon" target="_blank" rel="noopener">Smoothed Octagon &amp; Reinhardt</a>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div>
+                        <h4>Sample Compression (Nov 18)</h4>
+                        <p>
+                            Nine Google researchers, including 1995 co-author <strong>Manfred Warmuth</strong>, posted a preprint proving the weak sample compression conjecture for VC-dimension <em>d</em> with size <em>O</em>(<em>d</em><sup>2</sup> log<sup>2</sup> <em>d</em>), found autonomously by <strong>Cogentic</strong> on <strong>Gemini 4 Carbon</strong> for ~$344 of compute and then refined by the authors.
+                        </p>
+                    </div>
+                    <div class="links-bar">
+                        <a href="https://en.wikipedia.org/wiki/Vapnik%E2%80%93Chervonenkis_dimension" target="_blank" rel="noopener">VC Dimension</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-block" style="margin-top: 24px;">
+                <span class="event-date">November 20–29, 2026 • Navier–Stokes &amp; Riemann Hypothesis</span>
+                <h3 class="event-title">Unforced Blowup, Post-Blowup Branching, and Lean Riemann Milestones</h3>
+                <p>
+                    On November 20, <strong>Tristan Buckmaster</strong> (NYU) and <strong>Levent Alpöge</strong> with <strong>Claude</strong> posted a finite-time blowup result for unforced Navier–Stokes (formalized in Lean with part of the calculation outside Lean), and on November 28 <strong>Gonzalo Cao-Labora</strong> and <strong>Ke Chen</strong> (with GPT-6 Astra and Claude Opus) examined infinitely many continuations after blowup with a chosen force. Meanwhile, on November 20–21, <strong>Levent Alpöge</strong> announced a 17-million-line Lean proof of the Riemann Hypothesis with <strong>Claude</strong> (certified by the Lean and Mathlib communities on November 21; shortened to ~76,000 lines by Anthropic on November 25; extended by <strong>Axiom</strong> on November 29 to totally real and CM fields admitting three prior theorems in Lean), while <strong>Alessandro Masullo</strong> posted a ~940-page human proof that encountered issues flagged the next day.
+                </p>
+            </div>
+
+            <div class="event-block">
+                <span class="event-date">November 20–30, 2026 • Complexity, Matrix Exponent &amp; Post-Quantum Lattices</span>
+                <h3 class="event-title">NL = UL, VP &ne; VNP, &omega; = 9/4, and Lattice Cryptography Papers</h3>
+                <p>
+                    Between November 20 and 23, preprints credited core ideas to OpenAI models across <em>NL = UL</em> (<strong>William Hoza</strong> with Astra), Tseitin formula resolution (<strong>Dmitry Itsykson</strong> and <strong>Petr Smirnov</strong> with Astra), deterministic linear-time minimum spanning tree (<strong>Sanjeev Khanna</strong>, <strong>Aaron Putterman</strong>, and <strong>Junkai Song</strong> with Astra), and cluster editing (<strong>Alexander Firbas</strong> and <strong>Manuel Sorge</strong> with GPT-6.1 Sol). On November 23, Anthropic posted a 70-page paper attributed to <strong>Claude</strong> claiming <em>VP &ne; VNP</em> (~73,000 lines of Lean, independently rechecked November 24), followed by OpenAI claims separating Valiant's hierarchy (<em>VF, VBP, VP, VNP</em>) and a November 24 batch including matrix multiplication exponent &omega; = 9/4 (Lean checked for division-free arithmetic), Smale's 9th problem, refuting polynomial Hirsch, Erdős–Rado sunflowers, integer multiplication in <em>n</em>&radic;(log <em>n</em>), and 3D Hadwiger covering with 8 copies (<strong>Aiger</strong>, <strong>Har-Peled</strong>, <strong>Žužić</strong> with Gemini 4 Carbon, 13,725 lines of Lean). On November 25–26, six <strong>Cogentic / Gemini 4</strong> papers and <strong>Kaarel Kaarelson</strong> (Claude Opus 5.5) covered factoring, discrete logarithms, and elliptic curves, while on November 30 <strong>Anthropic</strong> published four Lean-backed papers on a quantum quasi-polynomial algorithm for structured lattices including <strong>Module-LWE</strong> (underlying <strong>ML-KEM</strong> and <strong>ML-DSA</strong>), which 21 cryptographers noted poses no practical threat to current key sizes.
+                </p>
+                <div class="links-bar">
+                    Reference: <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">anthropics/formal-math on GitHub</a> • <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST PQC (ML-KEM / ML-DSA)</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- GITHUB & REFERENCES -->
+        <section id="chapter-refs" class="references-box">
+            <h2>GitHub Repositories, Benchmarks, and Reference Sources</h2>
+            <ul class="ref-list">
+                <li><strong>Google DeepMind — Formal Conjectures (Lean 4 + Mathlib):</strong> <a href="https://github.com/google-deepmind/formal-conjectures" target="_blank" rel="noopener">github.com/google-deepmind/formal-conjectures</a></li>
+                <li><strong>Anthropic — Formal Math (Lean 4 proofs &amp; papers):</strong> <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">github.com/anthropics/formal-math</a></li>
+                <li><strong>Lean 4 Mathlib Community Library:</strong> <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">github.com/leanprover-community/mathlib4</a></li>
+                <li><strong>PrimeNumberTheoremAnd (Alex Kontorovich, Terence Tao et al., Lean 4):</strong> <a href="https://github.com/AlexKontorovich/PrimeNumberTheoremAnd" target="_blank" rel="noopener">github.com/AlexKontorovich/PrimeNumberTheoremAnd</a></li>
+                <li><strong>Erdős Problems Lean 4 Formalizations (hongjin-he):</strong> <a href="https://github.com/hongjin-he/erdos-lean" target="_blank" rel="noopener">github.com/hongjin-he/erdos-lean</a></li>
+                <li><strong>Erdős Lean 4 Proof Search Repository (BruceLoveLee000):</strong> <a href="https://github.com/BruceLoveLee000/erdos-lean-proofs" target="_blank" rel="noopener">github.com/BruceLoveLee000/erdos-lean-proofs</a></li>
+                <li><strong>RH Prime Error Bound in Lean 4 (AIOvernight):</strong> <a href="https://github.com/AIOvernight/rh-prime-error" target="_blank" rel="noopener">github.com/AIOvernight/rh-prime-error</a></li>
+                <li><strong>Prime &amp; RH Lean 4 Formalizations &amp; Audit Notes (arterialist):</strong> <a href="https://github.com/arterialist/proofs" target="_blank" rel="noopener">github.com/arterialist/proofs</a></li>
+                <li><strong>FormalMATH Benchmark in Lean 4 (Sphere-AI-Lab):</strong> <a href="https://github.com/Sphere-AI-Lab/FormalMATH-Bench" target="_blank" rel="noopener">github.com/Sphere-AI-Lab/FormalMATH-Bench</a></li>
+                <li><strong>Fermat's Last Theorem in Lean 4 (Kevin Buzzard / Imperial):</strong> <a href="https://imperialcollegelondon.github.io/FLT/" target="_blank" rel="noopener">imperialcollegelondon.github.io/FLT</a></li>
+                <li><strong>Erdős Problems Open Problem Tracker (Thomas Bloom):</strong> <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener">erdosproblems.com</a></li>
+                <li><strong>Epoch AI — FrontierMath Benchmark:</strong> <a href="https://arxiv.org/abs/2411.04872" target="_blank" rel="noopener">arxiv.org/abs/2411.04872</a></li>
+                <li><strong>Google DeepMind — AlphaEvolve Paper:</strong> <a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">arxiv.org/abs/2506.13131</a></li>
+                <li><strong>DeepSeek-Prover-V2 Paper:</strong> <a href="https://arxiv.org/abs/2504.21801" target="_blank" rel="noopener">arxiv.org/abs/2504.21801</a></li>
+                <li><strong>Clay Mathematics Institute — Millennium Prize Problems:</strong> <a href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">claymath.org/millennium-problems</a></li>
+                <li><strong>Chronicle Source (Valentin Strach):</strong> <a href="https://progresser-en-maths.com/ia-et-mathematiques-2026/" target="_blank" rel="noopener">progresser-en-maths.com/ia-et-mathematiques-2026</a></li>
+            </ul>
+        </section>
+
+        <section class="epilogue">
+            <h2>Closing Perspective: Lower Barriers and Shared Verification</h2>
+            <p>
+                Across 2024–2026, participation expanded from major research labs and formal verification teams to independent contributors—including high-school student <strong>Cinna Davis</strong> posting roughly 150 solutions and counterexamples to research-paper conjectures with <strong>GPT-6.2 Astra</strong> in one week of November 2026, alongside OEIS and domain experiments.
+            </p>
+            <p>
+                As formal systems like Lean 4 scale up, separating kernel-checked formalizations, open conjectures, and human peer review remains essential so that faster discovery builds durable mathematical understanding.
+            </p>
+        </section>
+    </div>
+</body>
+</html>
