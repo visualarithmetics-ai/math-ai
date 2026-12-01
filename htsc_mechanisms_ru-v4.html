@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Механизмы высокотемпературной сверхпроводимости, обзоры, зарядовое упорядочение и расширенные модели Хаббарда</title>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --bg-accent-soft: #eff6ff;
+      --bg-insight: #f8fafc;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --text-soft: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #1e3a8a;
+      --accent-soft-border: #bfdbfe;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
+      --info-border: #bfdbfe;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 36px 24px 96px;
+    }
+    header.page-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 34px 38px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3.5vw, 37px);
+      line-height: 1.22;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      font-size: 16.5px;
+      max-width: 98ch;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .overview-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .overview-box .k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .overview-box .v {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .context-banner {
+      background: var(--bg-insight);
+      border: 1px solid var(--accent-soft-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    select, input[type="search"] {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    input[type="search"] {
+      min-width: 280px;
+    }
+    section.block {
+      margin-top: 48px;
+      scroll-margin-top: 24px;
+    }
+    .section-head {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--text-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      width: 100%;
+    }
+    .return-top {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 5px 11px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .return-top:hover {
+      background: var(--bg-subtle);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    article.mech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 32px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+      scroll-margin-top: 24px;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .status-active {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+    .status-partial {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+    .status-niche {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: var(--info-border);
+    }
+    article.mech-card h3 {
+      margin: 8px 0 12px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      line-height: 1.28;
+      font-weight: 600;
+    }
+    .orig-sub {
+      display: block;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    article.mech-card p {
+      margin: 0 0 12px;
+    }
+    .sub-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin: 14px 0 6px;
+    }
+    ul.clean-list {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    ul.clean-list li {
+      margin-bottom: 7px;
+    }
+    a.inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-soft-border);
+    }
+    a.inline-link:hover {
+      border-bottom-color: var(--accent);
+    }
+    .card-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .card-footer-nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    th, td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1.5px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .model-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    }
+    .model-box h3 {
+      margin: 18px 0 10px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .model-box h3:first-child {
+      margin-top: 0;
+    }
+    .eq-block {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      overflow-x: auto;
+      color: var(--text-main);
+    }
+    .note-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 16px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    }
+    .review-card h3 {
+      margin: 8px 0 8px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+    .review-card p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+    footer.page-footer {
+      margin-top: 52px;
+      padding: 24px 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    footer.page-footer ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    footer.page-footer li {
+      margin-bottom: 7px;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 18px 14px 64px; }
+      header.page-header, article.mech-card, .model-box, .review-card, footer.page-footer { padding: 20px 18px; }
+      input[type="search"] { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="top" class="page-header">
+      <div class="eyebrow">Теория конденсированного состояния · Механизмы спаривания, обзоры, зарядовое упорядочение и Хаббард</div>
+      <h1>Механизмы высокотемпературной сверхпроводимости: гипотезы, современный статус, связь с зарядово упорядоченными системами и расширенный гамильтониан Хаббарда</h1>
+      <p class="lead">
+        Расширенный отчёт по основным механизмам спаривания в высокотемпературной сверхпроводимости (ВТСП),
+        их актуальному положению, ключевым обзорным публикациям, связи сверхпроводимости с зарядово
+        упорядоченными фазами (CDW, зарядовое диспропорционирование, страйпы и переплетённые порядки) и
+        моделям со смешанной валентностью на базе расширенного гамильтониана Хаббарда.
+      </p>
+
+      <div class="overview-grid">
+        <div class="overview-box">
+          <div class="k">Временной горизонт</div>
+          <div class="v">От работ до 1987 года до 2026 года</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Главный вывод</div>
+          <div class="v">Единого механизма для всех ВТСП нет</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Зарядовые фазы</div>
+          <div class="v">Конкуренция, кооперация и кроссоверы</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Модельный фокус</div>
+          <div class="v">Расширенный Хаббард и смешанная валентность</div>
+        </div>
+      </div>
+
+      <div class="context-banner">
+        <strong>Исследовательский контекст (расширенный гамильтониан Хаббарда, смешанная валентность и зарядовое упорядочение):</strong>
+        В расширенных моделях Хаббарда для систем с несколькими валентными состояниями или сильным переносом
+        заряда междоузловое кулоновское отталкивание (<em>V</em>), электрон-фононная / решёточная связь
+        (<em>H<sub>e-ph</sub></em>), склонность к зарядовому диспропорционированию и спин-зарядовые флуктуации
+        напрямую связывают сверхпроводимость с зарядовым упорядочением (CDW), локальными искажениями решётки
+        (в том числе зондируемыми в ЯКР-спектроскопии) и пространственными зарядовыми модуляциями.
+      </div>
+
+      <div class="toolbar">
+        <nav class="nav-links" aria-label="Навигация по разделам">
+          <a href="#section-mechanisms">I. Механизмы</a>
+          <a href="#section-standing">II. Статус сегодня</a>
+          <a href="#section-charge-order">III. Зарядовое упорядочение</a>
+          <a href="#section-mixed-valence">IV. Смешанная валентность и Хаббард</a>
+          <a href="#section-reviews">V. Основные обзоры</a>
+          <a href="#section-references">VI. Публикации</a>
+        </nav>
+        <div class="controls">
+          <select id="statusFilter" aria-label="Фильтр механизмов по текущему статусу">
+            <option value="all">Все механизмы (8)</option>
+            <option value="active">Основные / активные сегодня</option>
+            <option value="partial">Частичные / спорные / со-факторы</option>
+            <option value="niche">Нишевые / кроссоверные / вспомогательные</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Поиск по механизму, обзору, заряду, модели..." />
+        </div>
+      </div>
+    </header>
+
+    <section id="section-mechanisms" class="block">
+      <div class="section-head">
+        <div>
+          <h2>I. Предложенные механизмы высокотемпературной сверхпроводимости</h2>
+          <p>Основные теоретические подходы до и после открытия купратных ВТСП в 1986–1987 гг. с кликабельными ссылками и библиографическими данными на языке оригинала.</p>
+        </div>
+        <a class="return-top" href="#top">↑ Наверх</a>
+      </div>
+      <div id="mechanismsContainer" class="cards-grid"></div>
+    </section>
+
+    <section id="section-standing" class="block">
+      <div class="section-head">
+        <div>
+          <h2>II. Какие механизмы остались на сегодняшний день?</h2>
+          <p>Сводка актуального статуса каждого подхода в современной физике конденсированного состояния по основным семействам сверхпроводников.</p>
+        </div>
+        <a class="return-top" href="#top">↑ Наверх</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Механизм / подход</th>
+              <th>Статус сегодня</th>
+              <th>Основной класс материалов</th>
+              <th>Роль и ключевое ограничение</th>
+            </tr>
+          </thead>
+          <tbody id="standingTableBody"></tbody>
+        </table>
+      </div>
+      <div class="card-footer-nav" style="margin-top:14px;">
+        <a href="#section-mechanisms">← К разд. I. Механизмы</a>
+        <a href="#top">↑ Наверх</a>
+        <a href="#section-charge-order">К разд. III. Зарядовое упорядочение →</a>
+      </div>
+    </section>
+
+    <section id="section-charge-order" class="block">
+      <div class="section-head">
+        <div>
+          <h2>III. Связь сверхпроводимости с зарядово упорядоченными системами</h2>
+          <p>Конкуренция, сосуществование, флуктуации и кооперативные сценарии между волнами зарядовой плотности (CDW) / зарядовым порядком и куперовским спариванием.</p>
+        </div>
+        <a class="return-top" href="#top">↑ Наверх</a>
+      </div>
+      <div class="model-box">
+        <h3>1. Конкуренция за состояния на поверхности Ферми и подавление сверхпроводимости</h3>
+        <p>
+          Классическая волна зарядовой плотности (CDW) формирует периодическую модуляцию электронной плотности и
+          сопровождается структурной деформацией решётки (пайерлсовский / коновский / зарядово-индуцированный
+          сценарий). При открытии щели или псевдощели на части поверхности Ферми зарядовое упорядочение
+          «съедает» электронную плотность состояний и конкурирует со сверхпроводимостью — особенно ярко это
+          проявляется в купратах вблизи допирования $p pprox 1/8$ (где наблюдается подавление $T_c$ и
+          формирование зарядовых / спиновых страйпов) и в слоистых дихалькогенидах переходных металлов.
+        </p>
+
+        <h3>2. Кооперация, флуктуации и квантовая критичность (QCP)</h3>
+        <p>
+          Когда зарядовый порядок подавляется допированием, давлением, химическим замещением или разупорядочением,
+          сверхпроводимость часто возникает или усиливается вблизи границы исчезновения зарядового упорядочения.
+          В таких областях обсуждаются два режима:
+        </p>
+        <ul class="clean-list">
+          <li><strong>Флуктуационное усиление:</strong> Мягкие зарядовые или решёточно-зарядовые флуктуации вблизи подавленного зарядового перехода или квантовой критической точки могут давать дополнительный канал спаривания или модулировать характерный масштаб взаимодействия.</li>
+          <li><strong>Переплетённые порядки (intertwined orders):</strong> Зарядовый порядок, спиновые модуляции (SDW / страйпы), нематичность и сверхпроводимость выступают не как изолированные «конкурирующие враги», а как связанные проявления одной и той же многопараметровой электронной системы, где внешние параметры сдвигают баланс между ними.</li>
+        </ul>
+
+        <h3>3. Зарядовое диспропорционирование и «отрицательное $U$» / локальные пары</h3>
+        <p>
+          В системах с переменной валентностью или сильным локальным / междоузловым взаимодействием тенденция к
+          зарядовому диспропорционированию (схематически перераспределению заряда между узлами или подрешётками)
+          тесно связана с идеей локального притяжения и биполяронного / кроссоверного спаривания. Если зарядовое
+          упорядочение закрепляется в статическую решётку (например, шахматную или страйповую фазу), образуется
+          изолятор или слабый металл; если же флуктуации остаются подвижными и не локализуются в статический
+          порядок, открывается путь к когерентному сверхпроводящему состоянию.
+        </p>
+
+        <h3>4. Экспериментальные зонды: рентгеновское рассеяние, ЯМР и ЯКР</h3>
+        <p>
+          Развитие резонансного и нерезонансного рентгеновского рассеяния, сканирующей туннельной микроскопии,
+          ЯМР и спектроскопии ядерного квадрупольного резонанса (ЯКР) позволило напрямую видеть пространственную
+          неоднородность заряда, модуляцию градиента электрического поля (ГЭП) и динамику зарядовых флуктуаций в
+          сверхпроводящих состояниях. Это напрямую перекликается с ранними работами по зарядовой и структурной
+          неустойчивости кристаллической решётки и её наблюдению методами ЯКР.
+        </p>
+
+        <div class="sub-label">Ключевые обзоры по связи сверхпроводимости и зарядового упорядочения</div>
+        <ul class="clean-list">
+          <li><a class="inline-link" href="https://www.nature.com/articles/nature14165" target="_blank" rel="noopener noreferrer">Keimer B., Kivelson S. A., Norman M. R., Uchida S., Zaanen J. “From quantum matter to high-temperature superconductivity in copper oxides”, Nature, vol. 518, no. 7538, pp. 179–186 (2015)</a></li>
+          <li><a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.87.457" target="_blank" rel="noopener noreferrer">Fradkin E., Kivelson S. A., Tranquada J. M. “Colloquium: Theory of intertwined orders in high temperature superconductors”, Reviews of Modern Physics, vol. 87, no. 2, pp. 457–482 (2015)</a></li>
+          <li><a class="inline-link" href="https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050705" target="_blank" rel="noopener noreferrer">Comin R., Damascelli A. “Resonant X-Ray Scattering Studies of Charge Order in Cuprates”, Annual Review of Condensed Matter Physics, vol. 7, pp. 369–405 (2016)</a></li>
+        </ul>
+
+        <div class="card-footer-nav">
+          <a href="#section-standing">← К разд. II. Статус сегодня</a>
+          <a href="#top">↑ Наверх</a>
+          <a href="#section-mixed-valence">К разд. IV. Смешанная валентность и Хаббард →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-mixed-valence" class="block">
+      <div class="section-head">
+        <div>
+          <h2>IV. Системы со смешанной валентностью и расширенный гамильтониан Хаббарда</h2>
+          <p>Связь представлений о смешанной валентности и зарядовых неустойчивостях с расширенной моделью Хаббарда, обзором Micnas, Ranninger, Robaszkiewicz (1990) и работами соавторов.</p>
+        </div>
+        <a class="return-top" href="#top">↑ Наверх</a>
+      </div>
+      <div class="model-box">
+        <h3>Почему важны смешанная валентность и расширенные члены Хаббарда</h3>
+        <p>
+          Минимальная однозонная модель Хаббарда учитывает внутриузельное кулоновское отталкивание (<em>U</em>) и
+          перескоки (<em>t</em>), приводя при половинном заполнении к моттовской локализации и
+          антиферромагнитному суперобмену (<em>J ~ 4t²/U</em>). Когда решётка содержит элементы в разных
+          валентных состояниях либо наблюдается сильная гибридизация <em>d</em>-орбиталей металла с состояниями
+          лигандов (кислорода, халькогенов, пниктогенов), перераспределение заряда уже не сводится к жёсткой
+          одноузельной заселённости.
+        </p>
+        <div class="eq-block">
+          H_ext = -∑_{&lt;i,j&gt;,σ} t_{ij} (c†_{iσ} c_{jσ} + h.c.) + U ∑_i n_{i↑} n_{i↓} + V ∑_{&lt;i,j&gt;} n_i n_j + H_{e-ph} + H_{multiband / CT}
+        </div>
+        <ul class="clean-list">
+          <li><strong>Конкуренция и кооперация зарядовых каналов:</strong> Междоузловое взаимодействие (<em>V</em>) и электрон-фононная связь (<em>H<sub>e-ph</sub></em>) способствуют волнам зарядовой плотности (CDW), валентным флуктуациям или зарядовому диспропорционированию (схематически 2M<sup>n+</sup> → M<sup>(n+1)+</sup> + M<sup>(n-1)+</sup> либо флуктуациям с переносом заряда), которые могут конкурировать со сверхпроводимостью или усиливать спаривание вблизи границ неустойчивости.</li>
+          <li><strong>Наследие работ до 1987 года и спектроскопия ЯКР:</strong> Исследования систем с переменной/смешанной валентностью, зарядовой и структурной неустойчивости кристаллической решётки (в том числе в связи с локальными искажениями, градиентом электрического поля и спектроскопией ЯКР) опирались на ту же физическую интуицию: при сопоставимых ширине зоны, корреляциях и энергиях узлов зарядовые степени свободы играют активную роль.</li>
+          <li><strong>Отклик в обзоре Micnas, Ranninger, Robaszkiewicz (1990) и последующие работы:</strong> Подход группы Ионова, Ионовой, Майлыбаева (Mailybaev), Манаковой и Сёмина к зарядовой и структурной неустойчивости в системах со смешанной валентностью был процитирован в фундаментальном обзоре Micnas, Ranninger, Robaszkiewicz в <em>Reviews of Modern Physics</em> (1990) (в библиографии обзора фамилия Mailybaev набрана с опечаткой как <em>Mailybaev</em>).</li>
+          <li><strong>Современные параллели (купраты, никелаты, висмутаты, муаровые структуры):</strong> В купратах трёхзонная модель Эмери с переносом заряда (<em>d–p</em>) выделяет роль кислородных лигандов; в слоистых и бесконечнослойных никелатах многоорбитальная физика <em>Ni-3d</em> и редкоземельных/междоузельных состояний сочетает корреляции и гибридизацию; в плоскозонных и муаровых системах расширенные взаимодействия (<em>U</em> и <em>V</em>) и квантовая геометрия определяют баланс между коррелированными изоляторами и сверхпроводимостью.</li>
+        </ul>
+        <div class="note-box">
+          <strong>Примечание по истории и библиографии цикла работ:</strong> Ранняя статья группы (С. П. Ионов, Г. В. Ионова, А. И. Майлыбаев, Л. А. Манакова, Г. К. Сёмин) вышла в 1981 году в журнале <em>«Известия АН СССР. Серия физическая»</em> (т. 45, с. 589; английский перевод в <em>Bulletin of the Academy of Sciences of the USSR. Physical Series</em>) и была процитирована в обзоре Micnas, Ranninger, Robaszkiewicz (<em>Rev. Mod. Phys.</em>, 1990) как <em>Ionov S. P., Ionova G. V., Mailybaev A. I., Manakova L. A., Semin G. K., 1981, Izv. Akad. Nauk SSSR 45, 589</em> (в списке литературы обзора RMP допущена опечатка <em>Mailybaev</em>). В последующие годы появились более поздние работы этого исследовательского направления (все соавторы этого цикла ушли из жизни).
+        </div>
+        <div class="sub-label">Публикации по теме (на языке оригинала)</div>
+        <ul class="clean-list">
+          <li><a class="inline-link" href="https://link.aps.org/doi/10.1103/RevModPhys.62.113" target="_blank" rel="noopener noreferrer">Micnas R., Ranninger J., Robaszkiewicz S. “Superconductivity in narrow-band systems with local nonretarded attractive interactions”, Reviews of Modern Physics, vol. 62, no. 1, pp. 113–171 (1990)</a></li>
+          <li><a class="inline-link" href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.58.2794" target="_blank" rel="noopener noreferrer">Emery V. J. “Theory of High-T<sub>c</sub> Superconductivity in Oxides”, Physical Review Letters, vol. 58, no. 26, pp. 2794–2797 (1987)</a></li>
+          <li><a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.78.17" target="_blank" rel="noopener noreferrer">Lee P. A., Nagaosa N., Wen X.-G. “Doping a Mott Insulator: Physics of High-Temperature Superconductivity”, Reviews of Modern Physics, vol. 78, no. 1, pp. 17–85 (2006)</a></li>
+          <li><a class="inline-link" href="https://www.nature.com/articles/s41586-019-1497-4" target="_blank" rel="noopener noreferrer">Li D. et al. “Superconductivity in an infinite-layer nickelate”, Nature, vol. 572, no. 7771, pp. 624–627 (2019)</a></li>
+          <li><a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.94.045004" target="_blank" rel="noopener noreferrer">Nomura Y., Arita R. “Superconductivity in nickelates”, Reviews of Modern Physics, vol. 94, no. 4, 045004 (2022)</a></li>
+        </ul>
+        <div class="card-footer-nav">
+          <a href="#section-charge-order">← К разд. III. Зарядовое упорядочение</a>
+          <a href="#top">↑ Наверх</a>
+          <a href="#section-reviews">К разд. V. Основные обзоры →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-reviews" class="block">
+      <div class="section-head">
+        <div>
+          <h2>V. Основные обзорные работы по механизмам, зарядовому порядку и новым семействам ВТСП</h2>
+          <p>Подборка ключевых классических и современных обзоров с прямыми ссылками для системного входа в тему.</p>
+        </div>
+        <a class="return-top" href="#top">↑ Наверх</a>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <span class="tag">Локальное спаривание и CDW (1990)</span>
+          <h3>Micnas, Ranninger, Robaszkiewicz — Reviews of Modern Physics (1990)</h3>
+          <p>Фундаментальный обзор по узкозонным системам с локальными взаимодействиями, зарядовому упорядочению, сверхпроводимости и их фазовым диаграммам.</p>
+          <a class="inline-link" href="https://link.aps.org/doi/10.1103/RevModPhys.62.113" target="_blank" rel="noopener noreferrer">Rev. Mod. Phys. 62, 113 (1990) →</a>
+        </div>
+
+        <div class="review-card">
+          <span class="tag">Переплетённые порядки (2015)</span>
+          <h3>Fradkin, Kivelson, Tranquada — Reviews of Modern Physics (2015)</h3>
+          <p>Систематический коллоквиум о взаимодействии сверхпроводимости с зарядовыми, спиновыми и нематическими порядками в купратах и родственных системах.</p>
+          <a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.87.457" target="_blank" rel="noopener noreferrer">Rev. Mod. Phys. 87, 457 (2015) →</a>
+        </div>
+
+        <div class="review-card">
+          <span class="tag">Спиновые флуктуации и корреляции (2012)</span>
+          <h3>Scalapino — Reviews of Modern Physics (2012)</h3>
+          <p>Классический обзор по нетрадиционному спариванию в коррелированных моделях и материалах (купраты, соединения железа, тяжёлые фермионы, органика).</p>
+          <a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.84.1383" target="_blank" rel="noopener noreferrer">Rev. Mod. Phys. 84, 1383 (2012) →</a>
+        </div>
+
+        <div class="review-card">
+          <span class="tag">Никелаты (2022)</span>
+          <h3>Nomura &amp; Arita — Reviews of Modern Physics (2022)</h3>
+          <p>Подробный обзор теории и эксперимента по сверхпроводимости в никелатах, её сопоставлению с купратами и многоорбитальным моделям.</p>
+          <a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.94.045004" target="_blank" rel="noopener noreferrer">Rev. Mod. Phys. 94, 045004 (2022) →</a>
+        </div>
+
+        <div class="review-card">
+          <span class="tag">Свежий обзор по никелатам (2025)</span>
+          <h3>Recent progress in nickelate superconductors — National Science Review (2025)</h3>
+          <p>Современный обзор прогресса в бесконечнослойных и многослойных (двух- и трёхслойных) никелатах, включая фазы под давлением и зарядово-спиновые волны.</p>
+          <a class="inline-link" href="https://academic.oup.com/nsr/article/12/10/nwaf373/8248521" target="_blank" rel="noopener noreferrer">Natl. Sci. Rev. 12, nwaf373 (2025) →</a>
+        </div>
+
+        <div class="review-card">
+          <span class="tag">Гидриды под высоким давлением (2024)</span>
+          <h3>M. I. Eremets — National Science Review (2024)</h3>
+          <p>Обзор современного состояния и перспектив высокотемпературной сверхпроводимости в водородных соединениях и гидридах.</p>
+          <a class="inline-link" href="https://academic.oup.com/nsr/article/11/7/nwae047/7613947" target="_blank" rel="noopener noreferrer">Natl. Sci. Rev. 11, nwae047 (2024) →</a>
+        </div>
+
+        <div class="review-card">
+          <span class="tag">Квантовая геометрия и плоские зоны (2022)</span>
+          <h3>Törmä, Peotta, Bernevig — Nature Reviews Physics (2022)</h3>
+          <p>Обзор роли квантовой метрики, топологии и плоских зон в сверхтекучести и сверхпроводимости многослойных и муаровых систем.</p>
+          <a class="inline-link" href="https://www.nature.com/articles/s42254-022-00466-y" target="_blank" rel="noopener noreferrer">Nat. Rev. Phys. 4, 528 (2022) →</a>
+        </div>
+
+        <div class="review-card">
+          <span class="tag">Рентгеновское рассеяние и зарядовый порядок (2016)</span>
+          <h3>Comin &amp; Damascelli — Annual Review of Condensed Matter Physics (2016)</h3>
+          <p>Обзор исследований зарядового упорядочения в купратах методами резонансного рентгеновского рассеяния и его связи со сверхпроводящим куполом.</p>
+          <a class="inline-link" href="https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050705" target="_blank" rel="noopener noreferrer">Annu. Rev. Condens. Matter Phys. 7, 369 (2016) →</a>
+        </div>
+      </div>
+      <div class="card-footer-nav" style="margin-top:18px;">
+        <a href="#section-mixed-valence">← К разд. IV. Смешанная валентность и Хаббард</a>
+        <a href="#top">↑ Наверх</a>
+        <a href="#section-references">К разд. VI. Публикации →</a>
+      </div>
+    </section>
+
+    <footer id="section-references" class="page-footer">
+      <div class="footer-top">
+        <strong>VI. Избранные публикации и ссылки (на языке оригинала)</strong>
+        <a class="return-top" href="#top">↑ Наверх</a>
+      </div>
+      <ul>
+        <li>Ionov S. P., Ionova G. V., Mailybaev A. I., Manakova L. A., Semin G. K. “Some theoretical aspects of charge and structural instability of crystal lattice and possibilities of its study in NQR spectroscopy” [«Известия АН СССР. Серия физическая» / Bulletin of the Academy of Sciences of the USSR. Physical Series], vol. 45, no. 3, p. 589 (1981) — <a class="inline-link" href="https://www.researchgate.net/publication/322807811_Some_theoretical_aspects_of_charge_and_structural_instability_of_crystal_lattice_and_possibilities_of_its_study_in_NQR_spectroscopy" target="_blank" rel="noopener noreferrer">ResearchGate record</a></li>
+        <li><a class="inline-link" href="https://link.aps.org/doi/10.1103/RevModPhys.62.113" target="_blank" rel="noopener noreferrer">Micnas R., Ranninger J., Robaszkiewicz S. “Superconductivity in narrow-band systems with local nonretarded attractive interactions”, Reviews of Modern Physics, vol. 62, no. 1, pp. 113–171 (1990)</a></li>
+        <li><a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.87.457" target="_blank" rel="noopener noreferrer">Fradkin E., Kivelson S. A., Tranquada J. M. “Colloquium: Theory of intertwined orders in high temperature superconductors”, Reviews of Modern Physics, vol. 87, no. 2, pp. 457–482 (2015)</a></li>
+        <li><a class="inline-link" href="https://www.nature.com/articles/nature14165" target="_blank" rel="noopener noreferrer">Keimer B., Kivelson S. A., Norman M. R., Uchida S., Zaanen J. “From quantum matter to high-temperature superconductivity in copper oxides”, Nature, vol. 518, no. 7538, pp. 179–186 (2015)</a></li>
+        <li><a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.84.1383" target="_blank" rel="noopener noreferrer">Scalapino D. J. “A common thread: The pairing interaction for unconventional superconductors”, Reviews of Modern Physics, vol. 84, no. 4, pp. 1383–1417 (2012)</a></li>
+        <li><a class="inline-link" href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.94.045004" target="_blank" rel="noopener noreferrer">Nomura Y., Arita R. “Superconductivity in nickelates”, Reviews of Modern Physics, vol. 94, no. 4, 045004 (2022)</a></li>
+        <li><a class="inline-link" href="https://academic.oup.com/nsr/article/12/10/nwaf373/8248521" target="_blank" rel="noopener noreferrer">“Recent progress in nickelate superconductors”, National Science Review, vol. 12, no. 10, nwaf373 (2025)</a></li>
+        <li><a class="inline-link" href="https://academic.oup.com/nsr/article/11/7/nwae047/7613947" target="_blank" rel="noopener noreferrer">Eremets M. I. “The current status and future development of high-temperature conventional superconductivity”, National Science Review, vol. 11, no. 7, nwae047 (2024)</a></li>
+        <li><a class="inline-link" href="https://www.nature.com/articles/s42254-022-00466-y" target="_blank" rel="noopener noreferrer">Törmä P., Peotta S., Bernevig B. A. “Superconductivity, superfluidity and quantum geometry in twisted multilayer systems”, Nature Reviews Physics, vol. 4, no. 8, pp. 528–542 (2022)</a></li>
+        <li><a class="inline-link" href="https://www.nature.com/articles/s41586-019-1201-8" target="_blank" rel="noopener noreferrer">Drozdov A. P. et al. “Superconductivity at 250 K in lanthanum hydride under high pressures”, Nature, vol. 569, no. 7757, pp. 528–531 (2019)</a></li>
+        <li><a class="inline-link" href="https://www.nature.com/articles/nature26160" target="_blank" rel="noopener noreferrer">Cao Y. et al. “Unconventional superconductivity in magic-angle graphene superlattices”, Nature, vol. 556, no. 7699, pp. 43–50 (2018)</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <script>
+    const mechanisms = [
+      {
+        num: "01",
+        statusKey: "active",
+        statusLabel: "Активен и ключевой (гидриды)",
+        category: "Электрон-фононный",
+        title: "Фононное спаривание (теория БКШ и сильная связь Мигдала — Элиашберга)",
+        origTitle: "Phonon-mediated pairing: BCS theory & strong-coupling Migdal–Eliashberg theory",
+        summary: "Спаривание электронов за счёт обмена колебаниями кристаллической решётки (фононами): в слабой связи описывается теорией БКШ, а при сильной связи, запаздывании и затухании — уравнениями Мигдала — Элиашберга.",
+        points: [
+          "До 1987 года высокие критические температуры связывали с высокими дебаевскими частотами и сильным электрон-фононным взаимодействием, которое нередко сталкивалось с решёточной неустойчивостью.",
+          "Оказалось определяющим для сверхпроводников под высоким давлением на основе водорода (например, H₃S и LaH₁₀), где высокие частоты колебаний лёгкого водорода и сильная связь обеспечивают высокие значения T_c."
+        ],
+        caveat: "Само по себе не даёт полного описания купратных ВТСП, где решающую роль играют сильные электронные корреляции и d-волновая симметрия параметра порядка.",
+        links: [
+          { label: "Bardeen, Cooper, Schrieffer (1957), Phys. Rev. 108, 1175 — “Theory of Superconductivity”", url: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175" },
+          { label: "Drozdov et al. (2019), Nature 569, 528 — “Superconductivity at 250 K in lanthanum hydride under high pressures”", url: "https://www.nature.com/articles/s41586-019-1201-8" }
+        ]
+      },
+      {
+        num: "02",
+        statusKey: "active",
+        statusLabel: "Главный мейнстрим (коррелированные системы)",
+        category: "Спины и корреляции",
+        title: "Спиновые флуктуации и антиферромагнитный суперобмен (модели Хаббарда и t–J)",
+        origTitle: "Spin fluctuations & antiferromagnetic superexchange (Hubbard and t–J models)",
+        summary: "Спаривание, обусловленное антиферромагнитными спиновыми флуктуациями или обменным взаимодействием (J) в системах с сильными электронными корреляциями вместо классического фононного притяжения.",
+        points: [
+          "Естественно приводит к знакопеременной (нетрадиционной) симметрии щели: d_{x²-y²} в купратах и s_± / узловым сценариям в сверхпроводниках на основе железа.",
+          "Интенсивно исследуется численными и аналитическими методами в моделях Хаббарда, t–J и многоорбитальных моделях, включая никелаты."
+        ],
+        caveat: "Точное решение двумерных моделей Хаббарда и t–J в широких областях допирования и температур остаётся сложной вычислительной и аналитической задачей.",
+        links: [
+          { label: "Scalapino (2012), Rev. Mod. Phys. 84, 1383 — “A common thread: The pairing interaction for unconventional superconductors”", url: "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.84.1383" },
+          { label: "Lee, Nagaosa, Wen (2006), Rev. Mod. Phys. 78, 17 — “Doping a Mott Insulator: Physics of High-Temperature Superconductivity”", url: "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.78.17" }
+        ]
+      },
+      {
+        num: "03",
+        statusKey: "active",
+        statusLabel: "Концептуальная рамка",
+        category: "Моттовская физика и RVB",
+        title: "Состояние резонирующих валентных связей (RVB) и допированный моттовский изолятор",
+        origTitle: "Resonating Valence Bond (RVB) state and doped Mott insulator physics",
+        summary: "Идея П. У. Андерсона (1987): спин-синглетное состояние резонирующих валентных связей в моттовском диэлектрике при допировании носителями заряда переходит в сверхпроводящее состояние за счёт подвижности зарядов.",
+        points: [
+          "Дала содержательный язык для описания появления сверхпроводимости вблизи антиферромагнитного моттовского / зарядово-переносного диэлектрика и природы псевдощели.",
+          "Повлияла на подходы с подчиненными бозонами, разделением спина и заряда и сильными корреляциями в купратах."
+        ],
+        caveat: "Выступает прежде всего как концептуальная и качественно-аналитическая основа, а не как замкнутая количественная формула расчёта T_c.",
+        links: [
+          { label: "Anderson (1987), Science 235, 1196 — “The Resonating Valence Bond State in La₂CuO₄ and Superconductivity”", url: "https://www.science.org/doi/10.1126/science.235.4793.1196" },
+          { label: "Lee, Nagaosa, Wen (2006), Rev. Mod. Phys. 78, 17 — “Doping a Mott Insulator: Physics of High-Temperature Superconductivity”", url: "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.78.17" }
+        ]
+      },
+      {
+        num: "04",
+        statusKey: "partial",
+        statusLabel: "Активная дискуссия / со-фактор",
+        category: "Заряд и критичность",
+        title: "Зарядовые флуктуации, волны зарядовой плотности (CDW), страйпы и квантовая критичность",
+        origTitle: "Charge fluctuations, charge-density waves (CDW), stripes, and quantum criticality",
+        summary: "Влияние флуктуаций зарядового упорядочения, пространственных зарядово-спиновых модуляций (страйпов) или усиленных флуктуаций вблизи квантовой критической точки (QCP) на сверхпроводящее спаривание.",
+        points: [
+          "Напрямую связана с расширенной моделью Хаббарда (междоузловое отталкивание V) и физикой смешанной валентности / переноса заряда.",
+          "Наблюдается в купратах, висмутатах и ряде слоистых и муаровых систем вблизи сверхпроводящего купола."
+        ],
+        caveat: "Зарядовое упорядочение часто конкурирует со сверхпроводимостью за состояния на поверхности Ферми, поэтому усиление или подавление спаривания зависит от конкретного режима.",
+        links: [
+          { label: "Fradkin, Kivelson, Tranquada (2015), Rev. Mod. Phys. 87, 457 — “Colloquium: Theory of intertwined orders in high temperature superconductors”", url: "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.87.457" },
+          { label: "Keimer et al. (2015), Nature 518, 179 — “From quantum matter to high-temperature superconductivity in copper oxides”", url: "https://www.nature.com/articles/nature14165" }
+        ]
+      },
+      {
+        num: "05",
+        statusKey: "niche",
+        statusLabel: "Нишевый / кроссовер БКШ — БЭК",
+        category: "Поляроны и биполяроны",
+        title: "Поляронный и биполяронный механизмы",
+        origTitle: "Polaronic and bipolaronic pairing mechanisms",
+        summary: "При сильном электрон-решёточном взаимодействии носители образуют поляроны, связывающиеся в локальные пары — биполяроны, способные к бозе-эйнштейновской конденсации или кроссоверу БКШ — БЭК.",
+        points: [
+          "Опирается на довоенные и до-1987-летние представления о малых поляронах, локальных решёточных деформациях и системах со смешанной валентностью.",
+          "Сохраняет значение как предельный или кроссоверный сценарий для отдельных систем с низкой плотностью носителей или сильной связью с решёткой."
+        ],
+        caveat: "Чистая бозе-конденсация биполяронов в большинстве высокотемпературных сверхпроводников и купратов затруднена большими эффективными массами и конкурирующим фазовым расслоением.",
+        links: [
+          { label: "Micnas, Ranninger, Robaszkiewicz (1990), Rev. Mod. Phys. 62, 113 — “Superconductivity in narrow-band systems with local nonretarded attractive interactions”", url: "https://link.aps.org/doi/10.1103/RevModPhys.62.113" }
+        ]
+      },
+      {
+        num: "06",
+        statusKey: "niche",
+        statusLabel: "Вспомогательный / специализированный",
+        category: "Электронные моды",
+        title: "Экситонный, плазмонный и «демон»-механизмы",
+        origTitle: "Excitonic, plasmonic, and demon-mediated pairing",
+        summary: "Роль посредника спаривания вместо медленных ионных колебаний играют высокоэнергетические электронные возбуждения — экситоны, плазмоны или акустические электронные моды («демоны» Пайнса).",
+        points: [
+          "Привлекал внимание до 1987 года из-за более высоких характерных электронных энергий по сравнению с фононными, а позже переосмысливался для слоистых, двумерных и многозонных систем.",
+          "Плазмонные и зарядово-переносные моды рассматриваются как дополнительные каналы взаимодействия в ряде структур."
+        ],
+        caveat: "Исходный проект одномерного экситонного сверхпроводника Литтла не привёл к созданию комнатно-температурного сверхпроводника, а экранирование часто ослабляет чисто электронное притяжение.",
+        links: [
+          { label: "Little (1964), Phys. Rev. 136, A1481 — “Possibility of Synthesizing an Excitonic Superconductor”", url: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.136.A1481" }
+        ]
+      },
+      {
+        num: "07",
+        statusKey: "partial",
+        statusLabel: "Специализированный / развиваемый",
+        category: "Кинетика и кулоновское отталкивание",
+        title: "Кинетическое спаривание, «дырочная» сверхпроводимость и решёточные механизмы отталкивания",
+        origTitle: "Kinetic pairing, hole superconductivity, and repulsive lattice mechanisms",
+        summary: "Спаривание, возникающее за счёт выигрыша в кинетической энергии при когерентном движении носителей или благодаря импульсно-орбитальной структуре отталкивания в решётке.",
+        points: [
+          "Показывает, что нефононное спаривание не обязано сводиться к простому эффективному притяжению в координатном пространстве.",
+          "Соприкасается с физикой допированных моттовских систем, фрустрации и многозонных перескоков."
+        ],
+        caveat: "В реальных материалах эффекты кинетического спаривания трудно однозначно отделить от спиновых флуктуаций и особенностей зонной структуры.",
+        links: [
+          { label: "Scalapino (2012), Rev. Mod. Phys. 84, 1383 — “A common thread: The pairing interaction for unconventional superconductors”", url: "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.84.1383" }
+        ]
+      },
+      {
+        num: "08",
+        statusKey: "active",
+        statusLabel: "Быстро растущее направление",
+        category: "Плоские зоны и топология",
+        title: "Сверхпроводимость в плоских зонах, квантовая геометрия и муаровые системы",
+        origTitle: "Flat-band, quantum-geometric, and moiré superconductivity",
+        summary: "Сверхпроводимость в системах с подавленной кинетической энергией (плоскими или почти плоскими зонами), нетривиальной квантовой геометрией / кривизной Берри и муаровыми или слоистыми сверхрешётками.",
+        points: [
+          "Показано, что сверхтекучий вес в плоских зонах может определяться квантовой метрикой волновых функций даже при слабой зонной дисперсии.",
+          "Ключевое направление для скрученного двухслойного и трёхслойного графена, муаровых дихалькогенидов переходных металлов и искусственных гетероструктур."
+        ],
+        caveat: "Чувствительно к неоднородностям угла скручивания, деформациям, экранированию и конкурирующим коррелированным изоляторам или магнетизму.",
+        links: [
+          { label: "Törmä, Peotta, Bernevig (2022), Nature Rev. Phys. 4, 528 — “Superconductivity, superfluidity and quantum geometry in twisted multilayer systems”", url: "https://www.nature.com/articles/s42254-022-00466-y" },
+          { label: "Cao et al. (2018), Nature 556, 43 — “Unconventional superconductivity in magic-angle graphene superlattices”", url: "https://www.nature.com/articles/nature26160" }
+        ]
+      }
+    ];
+
+    const standingRows = [
+      {
+        mech: "Фононный / Элиашберга",
+        status: "Остаётся центральным (особенно в гидридах)",
+        arena: "Гидриды под высоким давлением, классические и ряд слоистых/2D систем",
+        role: "Подтверждён как главный механизм для высокотемпературных гидридов; в одиночку недостаточен для купратов."
+      },
+      {
+        mech: "Спиновые флуктуации и суперобмен",
+        status: "Остаётся одной из главных опор",
+        arena: "Купраты, пниктиды и халькогениды железа, никелаты",
+        role: "Ведущая рамка для нетрадиционного (d-волнового, s_±) спаривания в коррелированных системах."
+      },
+      {
+        mech: "RVB и физика допированного Мотта",
+        status: "Остаётся крупной концептуальной рамкой",
+        arena: "Купраты и коррелированные изоляторы",
+        role: "Задаёт язык описания псевдощели и моттовской физики, но не даёт замкнутой формулы для T_c."
+      },
+      {
+        mech: "CDW, страйпы и QCP",
+        status: "Активно исследуется как со-фактор / конкурент",
+        arena: "Купраты, висмутаты, слоистые и муаровые материалы",
+        role: "Рассматривается как переплетённый порядок, который конкурирует со спариванием или модулирует его вблизи критичности."
+      },
+      {
+        mech: "Поляроны и биполяроны",
+        status: "Нишевый / кроссоверный сценарий",
+        arena: "Режимы сильной связи, смешанной валентности, низкой плотности носителей",
+        role: "Не стал универсальным механизмом ВТСП, но актуален в отдельных кроссоверных и сильносвязанных режимах."
+      },
+      {
+        mech: "Экситонный и плазмонный",
+        status: "Вспомогательный / специализированный",
+        arena: "Слоистые, двумерные и многоорбитальные электронные системы",
+        role: "Не дал универсального комнатно-температурного экситонного сверхпроводника; сохраняется как вторичный канал."
+      },
+      {
+        mech: "Кинетическое спаривание и квантовая геометрия",
+        status: "Сохраняется и быстро расширяется",
+        arena: "Муаровые сверхрешётки, плоские зоны, коррелированные решётки",
+        role: "Важное современное направление для сверхтекучего веса в плоских зонах и спаривания за счёт взаимодействий."
+      }
+    ];
+
+    const statusFilter = document.getElementById("statusFilter");
+    const searchInput = document.getElementById("searchInput");
+    const mechanismsContainer = document.getElementById("mechanismsContainer");
+    const standingTableBody = document.getElementById("standingTableBody");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getStatusBadgeClass(key) {
+      if (key === "active") return "status-active";
+      if (key === "niche") return "status-niche";
+      return "status-partial";
+    }
+
+    function renderAll() {
+      const selectedStatus = statusFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = mechanisms.filter((m) => {
+        const matchStatus = selectedStatus === "all" || m.statusKey === selectedStatus;
+        const linkHay = m.links.map((l) => `${l.label} ${l.url}`).join(" ");
+        const hay = [
+          m.num,
+          m.category,
+          m.statusLabel,
+          m.title,
+          m.origTitle,
+          m.summary,
+          ...m.points,
+          m.caveat,
+          linkHay
+        ].join(" ").toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        mechanismsContainer.innerHTML = `<div class="model-box" style="text-align:center;color:#52525b;">По заданным условиям фильтрации ничего не найдено. Сбросьте фильтр или очистите строку поиска.</div>`;
+      } else {
+        mechanismsContainer.innerHTML = filtered.map((m, idx) => {
+          const prevHref = idx > 0 ? `<a href="#mech-${escapeHtml(filtered[idx - 1].num)}">← №${escapeHtml(filtered[idx - 1].num)}</a>` : `<span></span>`;
+          const nextHref = idx < filtered.length - 1 ? `<a href="#mech-${escapeHtml(filtered[idx + 1].num)}">№${escapeHtml(filtered[idx + 1].num)} →</a>` : `<a href="#section-standing">К сводной таблице →</a>`;
+          const linksHtml = m.links.map((l) => `<li><a class="inline-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a></li>`).join("");
+
+          return `
+            <article id="mech-${escapeHtml(m.num)}" class="mech-card">
+              <div class="card-top">
+                <div class="badge-group">
+                  <span class="num">№${escapeHtml(m.num)}</span>
+                  <span class="tag">${escapeHtml(m.category)}</span>
+                </div>
+                <span class="status ${getStatusBadgeClass(m.statusKey)}">${escapeHtml(m.statusLabel)}</span>
+              </div>
+              <h3>${escapeHtml(m.title)}<span class="orig-sub">${escapeHtml(m.origTitle)}</span></h3>
+              <p>${escapeHtml(m.summary)}</p>
+              <div class="sub-label">Ключевые положения и развитие</div>
+              <ul class="clean-list">
+                ${m.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+              </ul>
+              <p><strong>Главное ограничение / оговорка:</strong> ${escapeHtml(m.caveat)}</p>
+              <div class="sub-label">Публикации (на языке оригинала)</div>
+              <ul class="clean-list">
+                ${linksHtml}
+              </ul>
+              <div class="card-footer-nav">
+                ${prevHref}
+                <a href="#top">↑ Наверх</a>
+                ${nextHref}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      standingTableBody.innerHTML = standingRows.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.mech)}</strong></td>
+          <td>${escapeHtml(r.status)}</td>
+          <td>${escapeHtml(r.arena)}</td>
+          <td>${escapeHtml(r.role)}</td>
+        </tr>
+      `).join("");
+    }
+
+    statusFilter.addEventListener("change", renderAll);
+    searchInput.addEventListener("input", renderAll);
+    renderAll();
+  </script>
+</body>
+</html>
