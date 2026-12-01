@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An illustrated guide to directed-energy lasers, beam physics, X-ray imaging, electron microscopy and quantum tunnelling.">
+<title>Light, Energy & Matter — A Science Briefing</title>
+<style>
+:root{
+  --ink:#17243a;--muted:#607087;--paper:#f5f8fc;--card:#ffffff;--line:#dce5ef;
+  --blue:#2463eb;--cyan:#0e9fb0;--violet:#7356c9;--gold:#bd8121;--green:#25836b;
+  --shadow:0 12px 32px rgba(27,53,87,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:linear-gradient(120deg,#102440,#173d68 55%,#176b83);color:#fff;padding:64px 24px 58px}
+.hero{max-width:1180px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;color:#9bdbe6}
+h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.04;letter-spacing:-.045em;margin:12px 0 18px;max-width:850px}
+header p{max-width:760px;color:#d9e8f5;font-size:1.12rem;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{border:1px solid #ffffff44;background:#ffffff12;border-radius:999px;padding:6px 12px;font-size:.82rem;color:#e8f4ff}
+.layout{max-width:1240px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:26px}
+nav{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+nav strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;padding:7px 9px;border-radius:9px;color:#33465e;font-size:.9rem}
+nav a:hover{background:#edf4ff;text-decoration:none;color:var(--blue)}
+main{min-width:0}
+section{margin:0 0 28px}
+.section-head{margin-bottom:16px}
+.kicker{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+h2{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.18;letter-spacing:-.025em;margin:5px 0 8px}
+h3{font-size:1.12rem;margin:0 0 8px}
+p{margin:8px 0 12px}
+.lead{font-size:1.08rem;color:#40536b;max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}
+.card p:last-child{margin-bottom:0}
+.wide{grid-column:1/-1}
+.note{border-left:4px solid var(--cyan);background:#eaf7fa;padding:14px 16px;border-radius:0 12px 12px 0;color:#254c5b;margin:14px 0}
+.caution{border-left-color:var(--gold);background:#fff7e8;color:#624719}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#eaf1ff;color:#2854a2;margin-bottom:8px}
+.tag.green{background:#e7f6f0;color:#17694f}
+.tag.gold{background:#fff2d9;color:#875b12}
+svg.diagram{width:100%;height:auto;display:block;background:linear-gradient(135deg,#f5f9ff,#edf6fa);border:1px solid var(--line);border-radius:14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5fa;color:#3d5069;font-weight:750}
+tr:last-child td{border-bottom:0}
+.small{font-size:.86rem;color:var(--muted)}
+.formula{background:#f2f5fb;border:1px solid var(--line);padding:13px 15px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+label{display:block;font-size:.84rem;font-weight:700;color:#42546b;margin-bottom:5px}
+input{width:100%;border:1px solid #cbd7e5;border-radius:10px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff}
+input:focus{outline:3px solid #c9dcff;border-color:var(--blue)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.metric{background:#f1f6fc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric b{display:block;font-size:1.25rem;color:#173f70;line-height:1.25}
+.metric span{font-size:.77rem;color:var(--muted)}
+.bar-wrap{height:12px;border-radius:99px;background:#e2eaf3;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+.sources{counter-reset:src}
+.sources li{padding:8px 0;border-bottom:1px solid var(--line)}
+.sources li:last-child{border:0}
+.sources a{font-weight:700}
+footer{max-width:1180px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:.86rem}
+footer .foot{border-top:1px solid var(--line);padding-top:18px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:48px 20px}.layout{padding:0 14px;margin-top:16px}.calc{grid-template-columns:1fr}.results{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}.card{padding:17px}}
+
+/* Readability overrides: tuned for phone screens */
+html { font-size: 18px; }
+body {
+  font-family: Roboto, Arial, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.78;
+  color: #101b2b;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+p, li { font-size: 1rem; line-height: 1.78; }
+li { margin: 0 0 8px; }
+h1 { line-height: 1.12; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 5vw, 2.35rem); line-height: 1.25; letter-spacing: -0.01em; }
+h3 { font-size: 1.25rem; line-height: 1.35; }
+.lead { font-size: 1.12rem; line-height: 1.8; color: #293d56; }
+.small, footer { font-size: .88rem; line-height: 1.7; color: #40516a; }
+.kicker, .eyebrow { font-size: .84rem; letter-spacing: .08em; }
+nav strong { font-size: .88rem; }
+nav a { font-size: 1rem; line-height: 1.5; padding: 9px 10px; }
+.card { padding: 24px; }
+th, td { font-size: .96rem; line-height: 1.65; padding: 12px; }
+label { font-size: .95rem; }
+input { font-size: 1rem; padding: 12px; }
+.formula { font-size: .96rem; line-height: 1.7; }
+.metric b { font-size: 1.35rem; }
+.metric span { font-size: .86rem; }
+.pill { font-size: .9rem; }
+@media (max-width: 600px) {
+  html { font-size: 18px; }
+  body { font-size: 18px; line-height: 1.8; }
+  header { padding: 42px 18px 38px; }
+  header p { font-size: 1.08rem; line-height: 1.75; }
+  .layout { padding: 0 12px; }
+  .card { padding: 20px 17px; }
+  nav { padding: 14px; }
+  nav a { font-size: .98rem; padding: 9px 8px; }
+  table { display: block; overflow-x: auto; }
+  th, td { font-size: .9rem; min-width: 115px; }
+  .small, footer { font-size: .86rem; }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">A visual science briefing</div>
+  <h1>Light, Energy<br>&amp; Matter</h1>
+  <p>From battlefield laser systems to dental X-rays, from cold electron sources to atomic-scale tunnelling microscopes: a connected guide to the technologies discussed in this conversation.</p>
+  <div class="hero-meta"><span class="pill">Directed-energy physics</span><span class="pill">Radiation &amp; imaging</span><span class="pill">Electron microscopy</span><span class="pill">Updated: 29 November 2026</span></div>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Contents">
+ <strong>On this page</strong>
+ <a href="#laser-basics">1. Laser fundamentals</a>
+ <a href="#blysk">2. Ukraine: Blysk</a>
+ <a href="#spot">3. The 4 kW calculation</a>
+ <a href="#systems">4. International systems</a>
+ <a href="#china">5. Chinese developments</a>
+ <a href="#power">6. Power, batteries &amp; heat</a>
+ <a href="#spectrum">7. Wavelengths &amp; X-rays</a>
+ <a href="#dental">8. Dental X-ray imaging</a>
+ <a href="#microscopy">9. Electron microscopy</a>
+ <a href="#tunnelling">10. Quantum tunnelling</a>
+ <a href="#sources">Sources &amp; further reading</a>
+</nav>
+<main>
+<section id="laser-basics">
+ <div class="section-head"><div class="kicker">01 · Directed energy</div><h2>What a high-energy laser actually does</h2><p class="lead">A laser does not hit a target like a projectile. It delivers electromagnetic energy to a small area. If the target absorbs enough energy for long enough, local heating can damage coatings, sensors, wiring or structural material.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>From electricity to a beam</h3>
+   <svg class="diagram" viewBox="0 0 620 230" role="img" aria-label="Simplified diagram of a laser source, beam director and target">
+    <rect x="22" y="77" width="145" height="82" rx="12" fill="#dce8f8" stroke="#7193c6"/><text x="94" y="108" text-anchor="middle" fill="#1c3e68" font-size="16" font-weight="700">Laser source</text><text x="94" y="130" text-anchor="middle" fill="#45617f" font-size="12">electrical input</text>
+    <path d="M167 118 H247" stroke="#2463eb" stroke-width="8" stroke-linecap="round"/><path d="M236 106 L250 118 L236 130" fill="none" stroke="#2463eb" stroke-width="4"/>
+    <rect x="252" y="77" width="132" height="82" rx="12" fill="#dff3f5" stroke="#5aaab4"/><text x="318" y="108" text-anchor="middle" fill="#155d67" font-size="15" font-weight="700">Beam director</text><text x="318" y="130" text-anchor="middle" fill="#47757a" font-size="12">optics + tracking</text>
+    <path d="M384 118 L545 83 L545 153 Z" fill="#a9e3ed" opacity=".65"/><path d="M384 118 L545 118" stroke="#0e9fb0" stroke-width="3"/>
+    <rect x="548" y="74" width="48" height="88" rx="8" fill="#f7dfb3" stroke="#c28b36"/><text x="572" y="190" text-anchor="middle" fill="#72501c" font-size="12">Target</text>
+    <text x="310" y="36" text-anchor="middle" fill="#607087" font-size="13">Conceptual illustration — not to scale</text>
+   </svg>
+   <p>The complete weapon is more than the laser emitter: it also needs detection, tracking, beam control, power conversion and thermal management.</p>
+  </article>
+  <article class="card">
+   <h3>Damage is a thermal process</h3>
+   <p>The beam heats the material where it is absorbed. The outcome depends on absorptivity, material thickness, thermal conductivity, geometry, movement and exposure time.</p>
+   <div class="note"><b>Important distinction:</b> damaging an optical sensor can require much less energy than burning through a load-bearing section of an airframe. “Defeated” does not necessarily mean “burned in half”.</div>
+   <p class="small">Laser systems may also dazzle or temporarily impair optical sensors. That is different from physically destroying the aircraft.</p>
+  </article>
+ </div>
+</section>
+
+<section id="blysk">
+ <div class="section-head"><div class="kicker">02 · Current case study</div><h2>Ukraine’s Blysk: what has actually been reported?</h2><p class="lead">In November 2026, Ukrainian sources reported that a 4 kW laser system called Blysk had been used against a jet-powered Geran-type drone. The public information is still limited.</p></div>
+ <div class="grid">
+  <article class="card">
+   <span class="tag gold">Reported claim · not independently verified</span>
+   <h3>Reported specifications and event</h3>
+   <ul>
+    <li>Developer/operator identified in reporting: Carmine Sky.</li>
+    <li>Reported optical output: 4 kW.</li>
+    <li>Manufacturer-reported engagement range: up to about 1 km.</li>
+    <li>On 25 November 2026, Ukrainian presidential adviser Serhii Beskrestnov published a video and claimed a jet-powered Geran had been brought down.</li>
+    <li>Media reports described a target lock at roughly 800 m and an altitude near 400 m.</li>
+   </ul>
+   <p class="small">These are reported statements, not a complete independently measured test record. The public video does not disclose beam diameter, wavelength, delivered power, exposure duration or forensic confirmation of the cause of the crash.</p>
+  </article>
+  <article class="card">
+   <h3>What remains unknown</h3>
+   <ul>
+    <li>Beam diameter at the target (for example, 2 cm, 5 cm or 20 cm).</li>
+    <li>Wavelength and beam quality (M²).</li>
+    <li>Atmospheric transmission during the engagement.</li>
+    <li>Actual dwell time and the precise point of impact.</li>
+    <li>Whether the drone was physically burned, its sensors disabled, or another failure occurred.</li>
+   </ul>
+   <div class="note caution"><b>Evidence standard:</b> an official or developer claim is newsworthy, but it is not the same as independent technical verification. Treat the claimed shoot-down as a reported event until better evidence is available.</div>
+  </article>
+ </div>
+</section>
+
+<section id="spot">
+ <div class="section-head"><div class="kicker">03 · Quantitative check</div><h2>4 kW for 5 seconds: how much energy?</h2><p class="lead">The arithmetic is simple. The difficult part is determining how much of that optical energy reaches and is absorbed by the target.</p></div>
+ <div class="card">
+  <div class="formula">Energy = optical power × exposure time</div>
+  <p><b>4,000 W × 5 s = 20,000 J = 20 kJ</b></p>
+  <p>That is the energy emitted by an ideal 4 kW source over five seconds. It is not automatically the energy absorbed by the drone.</p>
+  <h3>Interactive idealised spot calculator</h3>
+  <p class="small">Change the inputs. The calculation assumes a uniform circular spot. “Transmission” is a user-selected illustrative fraction of emitted power reaching the target; it is not a measured Blysk value.</p>
+  <div class="calc">
+   <div><label for="pwr">Optical power (kW)</label><input id="pwr" type="number" min="0.01" step="0.1" value="4"></div>
+   <div><label for="time">Exposure time (seconds)</label><input id="time" type="number" min="0.01" step="0.5" value="5"></div>
+   <div><label for="diam">Spot diameter (cm)</label><input id="diam" type="number" min="0.01" step="0.5" value="5"></div>
+   <div><label for="trans">Power reaching target (%)</label><input id="trans" type="number" min="0" max="100" step="1" value="80"></div>
+  </div>
+  <div class="results" aria-live="polite">
+   <div class="metric"><b id="energy">20.0 kJ</b><span>Emitted energy</span></div>
+   <div class="metric"><b id="irr">204 W/cm²</b><span>Average irradiance at target</span></div>
+   <div class="metric"><b id="fluence">1,019 J/cm²</b><span>Incident energy per area</span></div>
+  </div>
+  <div class="bar-wrap"><div class="bar" id="lossbar"></div></div>
+  <p class="small" id="calc-note">At the illustrative 80% transmission setting, 16 kJ reaches the target plane. Absorbed energy will be lower if the surface reflects or conducts heat away.</p>
+  <hr>
+  <h3>Worked example: a 5 cm spot</h3>
+  <p>For a circular spot of diameter 5 cm, the radius is 2.5 cm and the area is:</p>
+  <div class="formula">A = πr² = π × (2.5 cm)² ≈ 19.63 cm²</div>
+  <p>With 4 kW uniformly distributed over that area:</p>
+  <div class="formula">I = 4,000 W ÷ 19.63 cm² ≈ 204 W/cm²</div>
+  <p>Over five seconds, the ideal incident fluence is about 1,019 J/cm² before losses and reflection.</p>
+  <div class="note caution"><b>Do not overinterpret this number.</b> It does not prove that a particular drone skin will be penetrated. Material absorption, heat conduction, coatings, incidence angle, spot motion and beam stability all matter. The 5 cm spot is a hypothetical assumption, not a published Blysk specification.</div>
+ </div>
+</section>
+
+<section id="systems">
+ <div class="section-head"><div class="kicker">04 · International comparison</div><h2>Laser systems in Israel, the United States and Russia</h2><p class="lead">Public specifications are not equally transparent. A delivered system, a prototype, a contract and a government claim are different stages of maturity.</p></div>
+ <div class="grid">
+  <article class="card">
+   <span class="tag green">Delivered to the IDF · Dec 2025</span>
+   <h3>Israel — Iron Beam</h3>
+   <p>Israel’s Ministry of Defense and Rafael announced delivery of the first operational Iron Beam system to the IDF on 28 December 2025. The ministry said it had intercepted rockets, mortars and UAVs during extensive trials.</p>
+   <p>Public reporting often associates Iron Beam with a power level around 100 kW, but the official delivery announcement does not state a precise output-power figure. Treat 100 kW as a commonly reported estimate, not a specification confirmed in that announcement. Industry outlets in late December 2025 described the system as “combat-ready” after weeks of testing and as the world’s first operational 100 kW-class laser interceptor.</p>
+  </article>
+  <article class="card">
+   <span class="tag green">Delivered to US Navy · 2022</span>
+   <h3>United States — HELIOS</h3>
+   <p>Lockheed Martin describes HELIOS as a 60+ kW-class shipboard high-energy laser with integrated optical dazzling and surveillance functions. It was delivered to the US Navy in 2022 and installed on the destroyer USS Preble.</p>
+   <p>The system uses ship power and includes beam control, tracking and thermal/environmental management. In a test disclosed in early 2026, USS Preble used HELIOS to neutralise four uncrewed aerial vehicles in a single counter-UAS exercise — the first confirmed multi-target engagement for the system.</p>
+  </article>
+  <article class="card">
+   <span class="tag green">Production contract · Sep 2026</span>
+   <h3>United States — E-HEL</h3>
+   <p>The US Army announced its first production contract for the Enduring High Energy Laser (E-HEL) in September 2026. The Army describes it as an electrically powered counter-UAS system with a regenerating magazine. The announcement does not publish a single definitive output-power figure, but contract documents and industry reporting indicate a system in the roughly 30 kW class.</p>
+  </article>
+  <article class="card">
+   <span class="tag gold">Capabilities not independently established</span>
+   <h3>Russia — Peresvet and Zadira</h3>
+   <p>Russia has publicly described Peresvet as a laser system associated with counter-space or satellite-optics missions. In 2022, Russian officials also made claims about a system called Zadira and drone destruction.</p>
+   <p>Independent assessments have cautioned that public evidence for Russian battlefield laser use and the claimed capabilities is limited. Do not treat claimed ranges or effects as verified performance data.</p>
+  </article>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Power scale — selected public figures</h3>
+  <table>
+   <thead><tr><th>System / programme</th><th>Publicly stated or reported power</th><th>How to read the figure</th></tr></thead>
+   <tbody>
+    <tr><td>Ukraine — Blysk</td><td>4 kW</td><td>Reported developer output</td></tr>
+    <tr><td>China — Silent Hunter / LW-30</td><td>30 kW</td><td>Poly Technologies export specification</td></tr>
+    <tr><td>China — OW5-A50</td><td>50 kW</td><td>NORINCO specification</td></tr>
+    <tr><td>China — Guangjian-21A</td><td>30–60 kW</td><td>AVIC-related estimates</td></tr>
+    <tr><td>US Navy — HELIOS</td><td>60+ kW</td><td>Manufacturer product specification</td></tr>
+    <tr><td>Israel — Iron Beam</td><td>Around 100 kW</td><td>Widely reported estimate; not stated in the cited official release</td></tr>
+    <tr><td>China — LY-1</td><td>180–250 kW (estimate)</td><td>Reported estimate; not officially confirmed</td></tr>
+    <tr><td>US directed-energy roadmap</td><td>150 kW feasible level; 500 kW goal</td><td>Programme planning, not necessarily fielded systems</td></tr>
+    <tr><td>US JLWS contract</td><td>500 kW</td><td>Contract announced in July 2026 for development of a containerised system</td></tr>
+   </tbody>
+  </table>
+  <p class="small">These figures are not a league table. Power alone does not determine range, dwell time or probability of defeat.</p>
+ </div>
+</section>
+
+<section id="china">
+ <div class="section-head"><div class="kicker">05 · Chinese laser systems</div><h2>China: from exportable 30–50 kW systems to high-power naval lasers</h2><p class="lead">China develops and exports a broad spectrum of directed-energy laser systems — from mobile 30–50 kW complexes to naval installations estimated in the hundreds of kilowatts. Below are key publicly known programmes.</p></div>
+ <div class="grid">
+  <article class="card">
+   <span class="tag green">Exported · combat use</span>
+   <h3>Silent Hunter / LW-30 (LASS)</h3>
+   <p>A 30 kW fibre-optic laser system developed, according to open sources, by the China Academy of Engineering Physics (CAEP) and marketed by Poly Technologies. It is mounted on an SUV or truck chassis. The manufacturer claims it can burn through 5 mm steel plate at 1 km.</p>
+   <p>The system includes a radar with detection range up to 5 km and an optical tracking station. Claimed drone-kill range is up to 1.5 km, and blinding range up to 3 km. It was exported to Saudi Arabia (reportedly used successfully against kamikaze drones) and, according to reports, has been used by Russian forces in Ukraine.</p>
+  </article>
+  <article class="card">
+   <span class="tag gold">Unveiled at parade · Sep 2025</span>
+   <h3>LY-1</h3>
+   <p>A naval/ground laser system first publicly shown at the Beijing military parade on 3 September 2025. It is designed for close-in air and missile defence of warships — intercepting drones and missiles at short range.</p>
+   <p>Exact power is officially undisclosed; estimates from specialist outlets working with Chinese sources range from 180 to 250 kW, with potential up to 300 kW. Its mirror diameter is nearly twice that of the US HELIOS. The system has been integrated on a Type 071 amphibious transport dock, indicating a shift from demonstrator to production article.</p>
+  </article>
+  <article class="card">
+   <span class="tag green">Mobile complex · NORINCO</span>
+   <h3>OW5 (A10 / A30 / A50 variants)</h3>
+   <p>A family of mobile laser complexes from NORINCO on Dongfeng 8×8 chassis. The suffix denotes output power: OW5-A10 at 10 kW, OW5-A30 at 30 kW, OW5-A50 at 50 kW.</p>
+   <p>The OW5-A50, according to the manufacturer, can engage low-flying drones at ranges up to 5 km and is fully autonomous in terms of electrical power, requiring no external source. It has been offered for export in Saudi Arabia, Qatar and Egypt.</p>
+  </article>
+  <article class="card">
+   <span class="tag gold">Newest development · 2026</span>
+   <h3>Guangjian-11E / Guangjian-21A (AVIC)</h3>
+   <p>Two complementary systems unveiled in March 2026: <b>Guangjian-11E</b> is a “soft-kill” system (dazzling and electronic warfare against drone sensors and data links), while <b>Guangjian-21A</b> is a mobile “hard-kill” laser with output estimated at 30–60 kW.</p>
+   <p>Guangjian-21A can fire on the move and uses a phased-array radar combined with infrared sensors to detect and track low-flying targets. Both systems reportedly underwent trials against drone swarms in the Gobi Desert in 2026.</p>
+  </article>
+  <article class="card wide">
+   <span class="tag gold">Man-portable series · 2026</span>
+   <h3>Lijian (Harbin Xinguang) — “grenade-launcher” class</h3>
+   <p>A series of portable anti-drone lasers unveiled in June 2026. The <b>Lijian II</b> (30 kg) and <b>Lijian III</b> (25 kg) use a laser of about 2 kW and are designed to be carried by one or two soldiers. Effective range is about 500 m; the Lijian III burns through a drone in roughly 4 seconds. A stationary model, the <b>Lijian-10G</b>, offers about 10 kW and a range up to 1.2 km.</p>
+   <div class="note">China is the only country publicly demonstrating portable laser complexes comparable in size and weight to infantry weapons. However, their power (around 2 kW) is far below that of stationary and mobile systems.</div>
+  </article>
+ </div>
+</section>
+
+<section id="power">
+ <div class="section-head"><div class="kicker">06 · Energy engineering</div><h2>Why a 100 kW laser needs more than a battery</h2><p class="lead">A laser’s advertised optical output is not the same as the electrical power drawn by the complete system. Inefficiency becomes heat.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Illustrative electrical demand</h3>
+   <p>Assume a hypothetical electrical-to-optical efficiency of 30%. This is an example for understanding the energy balance, not a specification for Iron Beam or Blysk.</p>
+   <table><thead><tr><th>Optical output</th><th>Electrical input at 30%</th><th>Waste heat</th></tr></thead>
+   <tbody>
+    <tr><td>4 kW</td><td>13.3 kW</td><td>9.3 kW</td></tr>
+    <tr><td>100 kW</td><td>333 kW</td><td>233 kW</td></tr>
+    <tr><td>150 kW</td><td>500 kW</td><td>350 kW</td></tr>
+   </tbody></table>
+  </article>
+  <article class="card">
+   <h3>Energy for a five-second burst</h3>
+   <p>At 100 kW optical output and 30% efficiency:</p>
+   <div class="formula">Electrical energy = (100 kW ÷ 0.30) × 5 s<br>≈ 1.67 MJ ≈ 0.46 kWh</div>
+   <p>A battery can supply a short burst if its power electronics and discharge rate are suitable. A generator, ship power plant or hybrid system can recharge the storage and support repeated engagements.</p>
+  </article>
+  <article class="card wide">
+   <h3>Power sources and thermal management</h3>
+   <div class="grid">
+    <div><b>Battery</b><p class="small">Useful for rapid power delivery and buffering. Energy capacity (kWh) and maximum discharge power (kW) are separate specifications.</p></div>
+    <div><b>Diesel or turbine generator</b><p class="small">Can provide sustained electrical energy, usually with batteries or capacitors buffering fast load changes.</p></div>
+    <div><b>Capacitor bank</b><p class="small">Can deliver high power briefly. It is an energy buffer, not a source of unlimited energy.</p></div>
+    <div><b>Cooling system</b><p class="small">Pumps, heat exchangers and coolant remove waste heat. The system may need time between engagements to reject accumulated heat.</p></div>
+   </div>
+   <div class="note">A naval platform is attractive because it already has substantial generation and cooling infrastructure. That does not make the laser “free”: it competes with other ship loads and still needs dedicated thermal management.</div>
+  </article>
+ </div>
+</section>
+
+<section id="spectrum">
+ <div class="section-head"><div class="kicker">07 · Electromagnetic radiation</div><h2>What wavelength do combat lasers use?</h2><p class="lead">Most practical high-energy laser weapons use infrared light, commonly near-infrared wavelengths around one micrometre. X-rays are a different part of the electromagnetic spectrum and are not used in operational anti-drone laser weapons.</p></div>
+ <div class="card">
+  <svg class="diagram" viewBox="0 0 760 205" role="img" aria-label="Schematic electromagnetic spectrum from X-rays to infrared">
+   <text x="28" y="28" fill="#50637b" font-size="13" font-weight="700">SHORTER WAVELENGTH</text><text x="732" y="28" text-anchor="end" fill="#50637b" font-size="13" font-weight="700">LONGER WAVELENGTH</text>
+   <rect x="28" y="62" width="130" height="58" rx="8" fill="#7d68c7"/><rect x="164" y="62" width="110" height="58" rx="8" fill="#5478ce"/><rect x="280" y="62" width="110" height="58" rx="8" fill="#36a6c0"/><rect x="396" y="62" width="112" height="58" rx="8" fill="#52a77c"/><rect x="514" y="62" width="218" height="58" rx="8" fill="#d4a44b"/>
+   <g fill="#fff" font-size="13" font-weight="700" text-anchor="middle"><text x="93" y="96">X-rays</text><text x="219" y="96">UV</text><text x="335" y="96">Visible</text><text x="452" y="96">Near IR</text><text x="623" y="96">Mid / far IR</text></g>
+   <path d="M452 126 V151" stroke="#176b83" stroke-width="2"/><text x="452" y="172" text-anchor="middle" fill="#176b83" font-size="12" font-weight="700">Many high-energy lasers</text>
+   <text x="93" y="145" text-anchor="middle" fill="#607087" font-size="11">0.01–10 nm</text><text x="452" y="145" text-anchor="middle" fill="#607087" font-size="11">~0.7–2.5 μm</text>
+  </svg>
+  <table><thead><tr><th>Technology</th><th>Typical wavelength / range</th><th>Context</th></tr></thead>
+  <tbody>
+   <tr><td>Solid-state / fibre laser</td><td>Often about 1.0–1.1 μm</td><td>Common high-energy laser family</td></tr>
+   <tr><td>Chemical oxygen-iodine laser (COIL)</td><td>About 1.315 μm</td><td>Historically investigated for high-power directed energy</td></tr>
+   <tr><td>CO₂ laser</td><td>About 10.6 μm</td><td>Industrial and specialised laser applications</td></tr>
+   <tr><td>Diagnostic X-ray</td><td>Broad spectrum, typically keV photon energies</td><td>Produced by electron impact in an X-ray tube</td></tr>
+  </tbody></table>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card">
+   <h3>Why not an X-ray laser for air defence?</h3>
+   <p>X-rays are difficult to reflect and focus with ordinary mirrors and lenses. They are strongly absorbed by many materials and the atmosphere. Generating, directing and controlling a powerful X-ray beam is fundamentally different from building an infrared laser weapon.</p>
+  </article>
+  <article class="card">
+   <h3>The “Excalibur” idea</h3>
+   <p>During the 1980s Strategic Defense Initiative, the US explored a concept for a nuclear-pumped X-ray laser. It was an ambitious research concept, not a deployed weapon. The technical and evidentiary record does not support describing it as a working operational system.</p>
+  </article>
+ </div>
+</section>
+
+<section id="dental">
+ <div class="section-head"><div class="kicker">08 · Medical imaging</div><h2>How small dental X-ray machines work</h2><p class="lead">A dental X-ray machine does not use a laser. It creates X-rays inside a vacuum tube by accelerating electrons into a metal target, usually tungsten.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>The X-ray tube</h3>
+   <svg class="diagram" viewBox="0 0 620 255" role="img" aria-label="Simplified X-ray tube showing cathode, electron path, anode and collimated beam">
+    <rect x="24" y="36" width="572" height="178" rx="22" fill="#fff" stroke="#9db0c7" stroke-width="2"/>
+    <text x="310" y="24" text-anchor="middle" fill="#607087" font-size="12">Evacuated tube enclosure</text>
+    <path d="M95 112 Q115 75 135 112 Q155 149 175 112" fill="none" stroke="#bd8121" stroke-width="5"/><text x="135" y="171" text-anchor="middle" fill="#805a1b" font-size="14" font-weight="700">Cathode</text>
+    <path d="M185 112 H380" stroke="#2463eb" stroke-width="3" stroke-dasharray="8 7"/><path d="M365 100 L382 112 L365 124" fill="none" stroke="#2463eb" stroke-width="3"/>
+    <text x="280" y="91" text-anchor="middle" fill="#2463eb" font-size="12">Accelerated electrons</text>
+    <path d="M410 78 L470 112 L410 146 Z" fill="#9ba9b9" stroke="#53677f"/><text x="438" y="171" text-anchor="middle" fill="#40536b" font-size="14" font-weight="700">Anode</text>
+    <path d="M470 112 L566 82 L566 142 Z" fill="#f6d990" opacity=".9"/><path d="M470 112 L566 112" stroke="#bd8121" stroke-width="2"/><text x="520" y="66" text-anchor="middle" fill="#805a1b" font-size="12">X-ray beam</text>
+    <text x="310" y="238" text-anchor="middle" fill="#607087" font-size="12">Simplified schematic — not to scale</text>
+   </svg>
+   <ol>
+    <li>The cathode emits electrons.</li>
+    <li>A high voltage accelerates them toward the anode.</li>
+    <li>Electrons decelerate in the target, producing X-rays and substantial heat.</li>
+    <li>A filter and collimator shape the useful beam.</li>
+   </ol>
+  </article>
+  <article class="card">
+   <h3>How the image is made</h3>
+   <p>X-rays pass through the tooth and surrounding tissues. Different materials attenuate the beam by different amounts. A digital sensor records the transmitted pattern and software forms the image.</p>
+   <p>Intraoral systems are designed for a small field of view. IAEA guidance specifies collimation and gives an example maximum field size at the collimator end of 4 × 5 cm for a rectangular field or 6 cm diameter for a circular field, with the field limited to the image receptor.</p>
+   <div class="note">The small image area is produced by beam collimation and detector placement—not by making the X-ray photons behave like a tightly focused laser beam.</div>
+  </article>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Related dental imaging methods</h3>
+  <table><thead><tr><th>Method</th><th>What it images</th><th>How</th></tr></thead>
+  <tbody>
+   <tr><td>Intraoral X-ray</td><td>One or a few teeth</td><td>Small beam and sensor inside the mouth</td></tr>
+   <tr><td>Panoramic radiography</td><td>Both jaws in a broad curved view</td><td>Tube and detector move around the head</td></tr>
+   <tr><td>Dental CBCT</td><td>Three-dimensional jaw volume</td><td>Rotating cone-beam acquisition and reconstruction</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section id="microscopy">
+ <div class="section-head"><div class="kicker">09 · Electron microscopy</div><h2>Cold electrons: what does “cold” mean?</h2><p class="lead">A cold field-emission electron gun is not a cold microscope chamber. “Cold” describes the electron source: electrons are extracted from a sharp tip by a strong electric field rather than by heating a filament.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Cold field emission</h3>
+   <svg class="diagram" viewBox="0 0 620 220" role="img" aria-label="Field emission electron source with sharp tip and emitted electron paths">
+    <path d="M65 150 L255 150 L255 166 L65 166 Z" fill="#aebdce" stroke="#657991"/><path d="M255 150 L315 80 L315 166 Z" fill="#8498af" stroke="#53677f"/>
+    <path d="M315 80 Q380 45 440 65 M315 80 Q390 80 465 100 M315 80 Q380 115 440 145" fill="none" stroke="#2463eb" stroke-width="2.5"/>
+    <g fill="#2463eb"><circle cx="356" cy="68" r="4"/><circle cx="383" cy="82" r="4"/><circle cx="408" cy="100" r="4"/><circle cx="360" cy="111" r="4"/></g>
+    <text x="160" y="195" text-anchor="middle" fill="#53677f" font-size="13">Metal support</text><text x="315" y="42" text-anchor="middle" fill="#53677f" font-size="13">Sharp tip</text><text x="475" y="175" text-anchor="middle" fill="#2463eb" font-size="13">Electron beam</text>
+   </svg>
+   <p>A very sharp emitter—often tungsten—creates an intense local electric field. Electrons tunnel through the surface barrier and enter the microscope column. The source can provide a bright, coherent electron beam.</p>
+  </article>
+  <article class="card">
+   <h3>Transmission electron microscope (TEM)</h3>
+   <p>Electrons are accelerated in a vacuum, pass through a very thin specimen and are focused by electromagnetic lenses. The image contains information from electrons transmitted or scattered by the sample.</p>
+   <p>Electron wavelengths at typical microscope accelerating voltages are far shorter than visible-light wavelengths, enabling much higher spatial resolution—although specimen damage, lens aberrations and sample preparation remain important limits.</p>
+  </article>
+ </div>
+</section>
+
+<section id="tunnelling">
+ <div class="section-head"><div class="kicker">10 · Quantum physics</div><h2>Scanning tunnelling microscopy (STM)</h2><p class="lead">STM is probably the “tunnelling microscope” you had in mind. It maps the electronic surface structure of a conducting sample by measuring a quantum tunnelling current between a sharp tip and the surface.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>How the tunnel current appears</h3>
+   <svg class="diagram" viewBox="0 0 620 245" role="img" aria-label="STM tip close to a surface with tunnelling current crossing the gap">
+    <path d="M235 28 L300 125 L365 28" fill="#a8b7c8" stroke="#64788f" stroke-width="2"/><text x="300" y="20" text-anchor="middle" fill="#53677f" font-size="13">Conductive tip</text>
+    <g stroke="#2463eb" stroke-width="2.5" fill="none"><path d="M285 125 Q300 143 315 125"/><path d="M300 133 V160"/><path d="M290 151 L300 162 L310 151"/></g>
+    <rect x="80" y="170" width="460" height="28" rx="5" fill="#7b9baf"/><path d="M80 170 Q105 158 130 170 T180 170 T230 170 T280 170 T330 170 T380 170 T430 170 T480 170 T540 170" fill="none" stroke="#496c83" stroke-width="3"/>
+    <text x="300" y="224" text-anchor="middle" fill="#53677f" font-size="13">Conductive sample surface</text><text x="300" y="148" text-anchor="middle" fill="#2463eb" font-size="12">Tunnelling current</text>
+   </svg>
+   <ol>
+    <li>A sharp conducting tip is brought within a few atomic diameters of a conducting surface.</li>
+    <li>A small voltage is applied between tip and sample.</li>
+    <li>Electrons tunnel across the tiny gap, producing a measurable current.</li>
+    <li>The tip scans the surface; the current is used to build an atomic-scale map.</li>
+   </ol>
+  </article>
+  <article class="card">
+   <h3>Why the distance matters so much</h3>
+   <p>The tunnelling current changes approximately exponentially with tip–sample separation. A tiny change in distance can therefore cause a large change in current.</p>
+   <p>That extreme sensitivity is what gives STM its atomic-scale resolving power. It is not a conventional optical image and it does not simply “magnify” atoms like a camera.</p>
+   <div class="note caution">STM generally requires electrically conducting or suitably semiconducting surfaces. It is not interchangeable with an electron microscope.</div>
+  </article>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Do not confuse these three techniques</h3>
+  <table><thead><tr><th>Technique</th><th>What is “cold” or “tunnelling”?</th><th>What it is used for</th></tr></thead>
+  <tbody>
+   <tr><td>STM</td><td>Quantum tunnelling current between tip and sample</td><td>Atomic-scale surface mapping</td></tr>
+   <tr><td>Cold field-emission gun</td><td>Electrons tunnel out of a sharp emitter under a strong field</td><td>Bright electron source for electron microscopes</td></tr>
+   <tr><td>Cryo-EM</td><td>Specimen is rapidly frozen into vitreous ice</td><td>Imaging proteins, viruses and other biological structures</td></tr>
+  </tbody></table>
+  <p>Cryo-EM does not mean “cold electrons”. It means electron microscopy of a cryogenically preserved specimen.</p>
+ </div>
+</section>
+
+<section id="sources">
+ <div class="section-head"><div class="kicker">Further reading</div><h2>Sources and reference links</h2><p class="lead">Links below lead to primary announcements, government material, scientific institutions or established reporting. For developing battlefield claims, read the source date and distinguish reported statements from independent verification.</p></div>
+ <div class="card">
+  <ol class="sources">
+   <li><a href="https://militarnyi.com/en/news/blysk-anti-drone-laser-system-enters-combat-duty-in-kyiv-carmine-sky-says/" target="_blank" rel="noopener">Militarnyi — Blysk enters combat duty in Kyiv</a><br><span class="small">Company-reported 4 kW output, stated range and weather limitations (19 Nov 2026).</span></li>
+   <li><a href="https://nashaniva.com/en/410134" target="_blank" rel="noopener">Nasha Niva — What is known about the Ukrainian laser weapon</a><br><span class="small">Reporting on the 25 November 2026 claim and video.</span></li>
+   <li><a href="https://www.dronexl.co/2026/11/26/ukraine-blysk-laser-jet-geran-drone-shot-down-carmine-sky/" target="_blank" rel="noopener">DroneXL — Ukraine’s 4 kW Blysk laser downs a jet drone, adviser says</a><br><span class="small">Notes the limited details in the published footage.</span></li>
+   <li><a href="https://www.mod.gov.il/en/press-releases/press-room/israel-mod-and-rafael-deliver-first-operational-high-power-laser-system-iron-beam-to-the-idf" target="_blank" rel="noopener">Israel Ministry of Defense — First operational Iron Beam delivered</a><br><span class="small">Official announcement, 28 December 2025.</span></li>
+   <li><a href="https://news.lockheedmartin.com/2022-08-18-Lockheed-Martin-Delivers-Integrated-Multi-Mission-Laser-Weapon-System-to-the-Navy" target="_blank" rel="noopener">Lockheed Martin — HELIOS delivered to the US Navy</a><br><span class="small">60+ kW-class specification and system overview (18 Aug 2022).</span></li>
+   <li><a href="https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/directed-energy/Product_Card_HELIOS_2024_V3.pdf" target="_blank" rel="noopener">Lockheed Martin — HELIOS product card (PDF)</a><br><span class="small">Beam control, power module and thermal-management features.</span></li>
+   <li><a href="https://www.army.mil/article/295045" target="_blank" rel="noopener">US Army — E-HEL production contract</a><br><span class="small">Official announcement, 2 September 2026.</span></li>
+   <li><a href="https://www.everycrsreport.com/files/2026-01-07_IF11882_4ebeb3782e421ebfc4a545f42d37c3d241934294.pdf" target="_blank" rel="noopener">Congressional Research Service — Directed-Energy Weapons (PDF)</a><br><span class="small">US programme overview and roadmap context, updated 7 January 2026.</span></li>
+   <li><a href="https://swfound.org/media/207567/swf_global_counterspace_capabilities_2023_v2.pdf" target="_blank" rel="noopener">Secure World Foundation — Global Counterspace Capabilities</a><br><span class="small">Independent assessment of Russian counter-space capabilities and evidence limits.</span></li>
+   <li><a href="https://www.globalsecurity.org/military/world/china/lw-30.htm" target="_blank" rel="noopener">GlobalSecurity.org — LW-30 Silent Hunter / LASS</a><br><span class="small">30 kW, 4 km range, 5 mm steel penetration at 1 km; Saudi employment details.</span></li>
+   <li><a href="https://militarnyi.com/en/news/russian-military-deploys-chinese-laser-air-defense-system/" target="_blank" rel="noopener">Militarnyi — Russian military deploys Chinese Silent Hunter laser</a><br><span class="small">Reports of use in Ukraine since October 2024; 30 kW, 1.5 km drone-kill range.</span></li>
+   <li><a href="https://www.qdnd.vn/quan-su-the-gioi/tin-tuc/quan-su-the-gioi-hom-nay-5-10-cong-hoa-sip-ra-mat-he-thong-phao-phan-luc-phong-loat-tamnava-849192" target="_blank" rel="noopener">Quân đội nhân dân — LY-1 power estimated at 180–250 kW</a><br><span class="small">Cites Chinese journal confirming the power estimate; Type 071 integration.</span></li>
+   <li><a href="https://defence-blog.com/china-debuts-new-mobile-drone-killing-laser/" target="_blank" rel="noopener">Defence Blog — China debuts mobile OW5-A50 laser</a><br><span class="small">50 kW, 8×8 chassis, autonomous power, A10/A30/A50 variants.</span></li>
+   <li><a href="https://www.armyrecognition.com/news/army-news/2026/china-reveals-two-new-laser-weapons-targeting-low-altitude-drones-and-loitering-munitions" target="_blank" rel="noopener">Army Recognition — China reveals Guangjian-11E and Guangjian-21A</a><br><span class="small">Soft- and hard-kill roles, phased-array radar and IR sensors, trials against low-flying targets.</span></li>
+   <li><a href="https://www.uasvision.com/2026/06/23/china-unveils-man-portable-anti-drone-laser/" target="_blank" rel="noopener">UAS Vision — China unveils man-portable Lijian laser</a><br><span class="small">Lijian II (30 kg) and Lijian III (25 kg), ~2 kW, 500 m range; stationary Lijian-10G (10 kW, 1.2 km).</span></li>
+   <li><a href="https://www.nist.gov/pml/scanning-tunneling-microscope/scanning-tunneling-microscope-introduction" target="_blank" rel="noopener">NIST — Scanning Tunneling Microscope introduction</a><br><span class="small">Atomic-scale imaging and tunnelling-current principle.</span></li>
+   <li><a href="https://www.bc.edu/bc-web/schools/morrissey/departments/physics/labs/Zeljkovic-Lab/research/facilities.html" target="_blank" rel="noopener">Boston College — Scanning tunnelling microscopy</a><br><span class="small">Tip, sample, piezoelectric scanner and quantum tunnelling basics.</span></li>
+   <li><a href="https://nucleus.iaea.org/sites/nss-oui/Published%20Chunks/m_60b8e698-4f59-4c24-809a-dfb819ac5050/c_b5a5d3b0-697a-4b9b-8ed2-5b21e0b6bedc__9_0.Html" target="_blank" rel="noopener">IAEA — Radiation protection in dental radiography</a><br><span class="small">Dental X-ray collimation and field-size guidance.</span></li>
+   <li><a href="https://www-pub.iaea.org/mtcd/publications/pdf/pub1564webnew-74666420.pdf" target="_blank" rel="noopener">IAEA — Diagnostic Radiology Physics handbook (PDF)</a><br><span class="small">X-ray beam collimation, filtration and diagnostic imaging physics.</span></li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6682334/" target="_blank" rel="noopener">Cryo-EM: an introduction to the technique</a><br><span class="small">Vitrification, specimen handling, imaging and radiation damage.</span></li>
+   <li><a href="https://www.euronews.com/2022/05/18/us-russia-arms-laser" target="_blank" rel="noopener">Reuters via Euronews — Russia’s laser weapon claims</a><br><span class="small">Contemporary reporting on Russian statements and limited public detail (18 May 2022).</span></li>
+  </ol>
+ </div>
+ <p class="small">Editorial note: numerical examples on this page are calculations from explicitly stated assumptions. They are not measurements of a classified or undisclosed weapon. Images and diagrams are schematic illustrations drawn for explanation.</p>
+</section>
+</main>
+</div>
+<footer><div class="foot">Light, Energy &amp; Matter · Educational overview · English edition · 29 November 2026<br>Designed for reading in a browser. No external JavaScript libraries or paid services are required.</div></footer>
+<script>
+(function(){
+ const ids=['pwr','time','diam','trans'];
+ const els=ids.map(id=>document.getElementById(id));
+ function fmt(n,d=0){return Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});}
+ function update(){
+  const [p,t,d,tr]=els.map(x=>Number(x.value));
+  if(![p,t,d,tr].every(Number.isFinite)||p<=0||t<=0||d<=0||tr<0||tr>100){
+   document.getElementById('calc-note').textContent='Enter positive power, time and diameter; transmission must be between 0 and 100%.';
+   return;
+  }
+  const area=Math.PI*Math.pow(d/2,2);
+  const reach=p*1000*(tr/100);
+  const energy=p*1000*t;
+  const irradiance=reach/area;
+  const fluence=irradiance*t;
+  document.getElementById('energy').textContent=fmt(energy/1000,2)+' kJ';
+  document.getElementById('irr').textContent=fmt(irradiance,1)+' W/cm²';
+  document.getElementById('fluence').textContent=fmt(fluence,0)+' J/cm²';
+  document.getElementById('lossbar').style.width=tr+'%';
+  document.getElementById('calc-note').textContent='At '+fmt(tr,0)+'% illustrative transmission, about '+fmt(reach*t/1000,2)+' kJ reaches the target plane. This is still not the absorbed energy: reflection and heat flow reduce the energy retained by the target.';
+ }
+ els.forEach(x=>x.addEventListener('input',update));update();
+})();
+</script>
+</body>
+</html>

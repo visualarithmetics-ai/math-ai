@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An illustrated guide to directed-energy lasers, beam physics, X-ray imaging, electron microscopy and quantum tunnelling.">
+<title>Свет, энергия и материя — научный обзор</title>
+<style>
+:root{
+  --ink:#17243a;--muted:#607087;--paper:#f5f8fc;--card:#ffffff;--line:#dce5ef;
+  --blue:#2463eb;--cyan:#0e9fb0;--violet:#7356c9;--gold:#bd8121;--green:#25836b;
+  --shadow:0 12px 32px rgba(27,53,87,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:linear-gradient(120deg,#102440,#173d68 55%,#176b83);color:#fff;padding:64px 24px 58px}
+.hero{max-width:1180px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;color:#9bdbe6}
+h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.04;letter-spacing:-.045em;margin:12px 0 18px;max-width:850px}
+header p{max-width:760px;color:#d9e8f5;font-size:1.12rem;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{border:1px solid #ffffff44;background:#ffffff12;border-radius:999px;padding:6px 12px;font-size:.82rem;color:#e8f4ff}
+.layout{max-width:1240px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:26px}
+nav{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+nav strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;padding:7px 9px;border-radius:9px;color:#33465e;font-size:.9rem}
+nav a:hover{background:#edf4ff;text-decoration:none;color:var(--blue)}
+main{min-width:0}
+section{margin:0 0 28px}
+.section-head{margin-bottom:16px}
+.kicker{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+h2{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.18;letter-spacing:-.025em;margin:5px 0 8px}
+h3{font-size:1.12rem;margin:0 0 8px}
+p{margin:8px 0 12px}
+.lead{font-size:1.08rem;color:#40536b;max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}
+.card p:last-child{margin-bottom:0}
+.wide{grid-column:1/-1}
+.note{border-left:4px solid var(--cyan);background:#eaf7fa;padding:14px 16px;border-radius:0 12px 12px 0;color:#254c5b;margin:14px 0}
+.caution{border-left-color:var(--gold);background:#fff7e8;color:#624719}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#eaf1ff;color:#2854a2;margin-bottom:8px}
+.tag.green{background:#e7f6f0;color:#17694f}
+.tag.gold{background:#fff2d9;color:#875b12}
+svg.diagram{width:100%;height:auto;display:block;background:linear-gradient(135deg,#f5f9ff,#edf6fa);border:1px solid var(--line);border-radius:14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5fa;color:#3d5069;font-weight:750}
+tr:last-child td{border-bottom:0}
+.small{font-size:.86rem;color:var(--muted)}
+.formula{background:#f2f5fb;border:1px solid var(--line);padding:13px 15px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+label{display:block;font-size:.84rem;font-weight:700;color:#42546b;margin-bottom:5px}
+input{width:100%;border:1px solid #cbd7e5;border-radius:10px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff}
+input:focus{outline:3px solid #c9dcff;border-color:var(--blue)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.metric{background:#f1f6fc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric b{display:block;font-size:1.25rem;color:#173f70;line-height:1.25}
+.metric span{font-size:.77rem;color:var(--muted)}
+.bar-wrap{height:12px;border-radius:99px;background:#e2eaf3;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+.sources{counter-reset:src}
+.sources li{padding:8px 0;border-bottom:1px solid var(--line)}
+.sources li:last-child{border:0}
+.sources a{font-weight:700}
+footer{max-width:1180px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:.86rem}
+footer .foot{border-top:1px solid var(--line);padding-top:18px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:48px 20px}.layout{padding:0 14px;margin-top:16px}.calc{grid-template-columns:1fr}.results{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}.card{padding:17px}}
+
+/* Readability overrides: tuned for phone screens */
+html { font-size: 18px; }
+body {
+  font-family: Roboto, Arial, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.78;
+  color: #101b2b;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+p, li { font-size: 1rem; line-height: 1.78; }
+li { margin: 0 0 8px; }
+h1 { line-height: 1.12; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 5vw, 2.35rem); line-height: 1.25; letter-spacing: -0.01em; }
+h3 { font-size: 1.25rem; line-height: 1.35; }
+.lead { font-size: 1.12rem; line-height: 1.8; color: #293d56; }
+.small, footer { font-size: .88rem; line-height: 1.7; color: #40516a; }
+.kicker, .eyebrow { font-size: .84rem; letter-spacing: .08em; }
+nav strong { font-size: .88rem; }
+nav a { font-size: 1rem; line-height: 1.5; padding: 9px 10px; }
+.card { padding: 24px; }
+th, td { font-size: .96rem; line-height: 1.65; padding: 12px; }
+label { font-size: .95rem; }
+input { font-size: 1rem; padding: 12px; }
+.formula { font-size: .96rem; line-height: 1.7; }
+.metric b { font-size: 1.35rem; }
+.metric span { font-size: .86rem; }
+.pill { font-size: .9rem; }
+@media (max-width: 600px) {
+  html { font-size: 18px; }
+  body { font-size: 18px; line-height: 1.8; }
+  header { padding: 42px 18px 38px; }
+  header p { font-size: 1.08rem; line-height: 1.75; }
+  .layout { padding: 0 12px; }
+  .card { padding: 20px 17px; }
+  nav { padding: 14px; }
+  nav a { font-size: .98rem; padding: 9px 8px; }
+  table { display: block; overflow-x: auto; }
+  th, td { font-size: .9rem; min-width: 115px; }
+  .small, footer { font-size: .86rem; }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Научный обзор с иллюстрациями</div>
+  <h1>Свет, энергия<br>и материя</h1>
+  <p>От боевых лазерных систем и стоматологических рентгеновских аппаратов до источников электронов с холодной полевой эмиссией и туннельных микроскопов атомного разрешения: единый обзор технологий, обсуждавшихся в этой беседе.</p>
+  <div class="hero-meta"><span class="pill">Физика направленной энергии</span><span class="pill">Излучение и визуализация</span><span class="pill">Электронная микроскопия</span><span class="pill">Обновлено: 29 ноября 2026</span></div>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Contents">
+ <strong>Содержание</strong>
+ <a href="#laser-basics">1. Основы лазеров</a>
+ <a href="#blysk">2. Украина: «Блиск»</a>
+ <a href="#spot">3. Расчёт для 4 кВт</a>
+ <a href="#systems">4. Зарубежные системы</a>
+ <a href="#china">5. Китайские разработки</a>
+ <a href="#power">6. Мощность, батареи и тепло</a>
+ <a href="#spectrum">7. Длины волн и рентген</a>
+ <a href="#dental">8. Стоматологический рентген</a>
+ <a href="#microscopy">9. Электронная микроскопия</a>
+ <a href="#tunnelling">10. Квантовое туннелирование</a>
+ <a href="#sources">Источники и дополнительная литература</a>
+</nav>
+<main>
+<section id="laser-basics">
+ <div class="section-head"><div class="kicker">01 · Направленная энергия</div><h2>Как работает мощный лазер</h2><p class="lead">Лазер не поражает цель подобно снаряду. Он передаёт электромагнитную энергию на небольшой участок поверхности. Если цель поглощает достаточно энергии в течение нужного времени, локальный нагрев может повредить покрытия, датчики, проводку или конструкционные материалы.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>От электричества к лазерному лучу</h3>
+   <svg class="diagram" viewBox="0 0 620 230" role="img" aria-label="Упрощённая схема лазерного источника, системы наведения и цели">
+    <rect x="22" y="77" width="145" height="82" rx="12" fill="#dce8f8" stroke="#7193c6"/><text x="94" y="108" text-anchor="middle" fill="#1c3e68" font-size="16" font-weight="700">Источник лазерного излучения</text><text x="94" y="130" text-anchor="middle" fill="#45617f" font-size="12">электропитание</text>
+    <path d="M167 118 H247" stroke="#2463eb" stroke-width="8" stroke-linecap="round"/><path d="M236 106 L250 118 L236 130" fill="none" stroke="#2463eb" stroke-width="4"/>
+    <rect x="252" y="77" width="132" height="82" rx="12" fill="#dff3f5" stroke="#5aaab4"/><text x="318" y="108" text-anchor="middle" fill="#155d67" font-size="15" font-weight="700">Система наведения луча</text><text x="318" y="130" text-anchor="middle" fill="#47757a" font-size="12">оптика и сопровождение</text>
+    <path d="M384 118 L545 83 L545 153 Z" fill="#a9e3ed" opacity=".65"/><path d="M384 118 L545 118" stroke="#0e9fb0" stroke-width="3"/>
+    <rect x="548" y="74" width="48" height="88" rx="8" fill="#f7dfb3" stroke="#c28b36"/><text x="572" y="190" text-anchor="middle" fill="#72501c" font-size="12">Цель</text>
+    <text x="310" y="36" text-anchor="middle" fill="#607087" font-size="13">Условная схема, не в масштабе</text>
+   </svg>
+   <p>Полноценная система — это не только лазерный излучатель. Ей также необходимы обнаружение цели, сопровождение, управление лучом, преобразование энергии и отвод тепла.</p>
+  </article>
+  <article class="card">
+   <h3>Поражение цели — тепловой процесс</h3>
+   <p>Луч нагревает материал в тех местах, где поглощается. Результат зависит от коэффициента поглощения, толщины материала, теплопроводности, геометрии, движения цели и времени воздействия.</p>
+   <div class="note"><b>Важное различие:</b> Для повреждения оптического датчика может потребоваться гораздо меньше энергии, чем для прожигания силового элемента конструкции летательного аппарата. «Выведен из строя» не обязательно означает «прожжён насквозь».</div>
+   <p class="small">Лазерные системы могут ослеплять или временно выводить из строя оптические датчики. Это не то же самое, что физическое уничтожение летательного аппарата.</p>
+  </article>
+ </div>
+</section>
+
+<section id="blysk">
+ <div class="section-head"><div class="kicker">02 · Актуальный пример</div><h2>Украинская система «Блиск»: что известно из сообщений?</h2><p class="lead">В ноябре 2026 года украинские источники сообщили о применении лазерной системы «Блиск» мощностью 4 кВт против реактивного беспилотника типа «Герань». Открытая информация пока ограничена.</p></div>
+ <div class="grid">
+  <article class="card">
+   <span class="tag gold">Заявление СМИ · независимо не подтверждено</span>
+   <h3>Заявленные характеристики и событие</h3>
+   <ul>
+    <li>Разработчик/оператор, указанный в публикациях: Carmine Sky.</li>
+    <li>Заявленная оптическая мощность: 4 кВт.</li>
+    <li>Заявленная производителем дальность воздействия: до 1 км.</li>
+    <li>25 ноября 2026 года советник президента Украины Сергей Бескрестнов опубликовал видео и заявил, что реактивный беспилотник «Герань» был сбит.</li>
+    <li>В публикациях упоминались захват цели примерно на дистанции 800 м и высота около 400 м.</li>
+   </ul>
+   <p class="small">Это сообщения, а не полный протокол независимых измерений. В опубликованном видео не раскрыты диаметр луча, длина волны, мощность на цели, длительность воздействия и результаты экспертизы, подтверждающей причину падения.</p>
+  </article>
+  <article class="card">
+   <h3>Что остаётся неизвестным</h3>
+   <ul>
+    <li>Диаметр пятна на цели (например, 2, 5 или 20 см).</li>
+    <li>Длина волны и качество пучка (M²).</li>
+    <li>Пропускание атмосферы во время воздействия.</li>
+    <li>Фактическое время удержания луча и точка попадания.</li>
+    <li>Был ли беспилотник прожжён физически, выведены ли из строя его датчики или произошёл иной отказ.</li>
+   </ul>
+   <div class="note caution"><b>Критерий достоверности:</b> заявление официального лица или разработчика представляет интерес, но не заменяет независимую техническую проверку. Считать поражение подтверждённым можно лишь при наличии более веских доказательств.</div>
+  </article>
+ </div>
+</section>
+
+<section id="spot">
+ <div class="section-head"><div class="kicker">03 · Количественная оценка</div><h2>4 кВт в течение 5 секунд: сколько это энергии?</h2><p class="lead">Арифметика проста. Сложность заключается в определении того, какая часть оптической энергии достигает цели и поглощается ею.</p></div>
+ <div class="card">
+  <div class="formula">Энергия = оптическая мощность × время воздействия</div>
+  <p><b>4 000 Вт × 5 с = 20 000 Дж = 20 кДж</b></p>
+  <p>Это энергия, излучённая идеальным источником мощностью 4 кВт за пять секунд. Она не равна автоматически энергии, поглощённой беспилотником.</p>
+  <h3>Интерактивный упрощённый калькулятор лазерного пятна</h3>
+  <p class="small">Изменяйте входные параметры. Расчёт предполагает равномерное круглое пятно. «Доля дошедшей мощности» — выбранная пользователем иллюстративная доля излучённой мощности, достигающая цели; это не измеренная характеристика «Блиска».</p>
+  <div class="calc">
+   <div><label for="pwr">Оптическая мощность (кВт)</label><input id="pwr" type="number" min="0.01" step="0.1" value="4"></div>
+   <div><label for="time">Время воздействия (секунды)</label><input id="time" type="number" min="0.01" step="0.5" value="5"></div>
+   <div><label for="diam">Диаметр пятна (см)</label><input id="diam" type="number" min="0.01" step="0.5" value="5"></div>
+   <div><label for="trans">Мощность, достигающая цели (%)</label><input id="trans" type="number" min="0" max="100" step="1" value="80"></div>
+  </div>
+  <div class="results" aria-live="polite">
+   <div class="metric"><b id="energy">20,0 кДж</b><span>Излучённая энергия</span></div>
+   <div class="metric"><b id="irr">204 Вт/см²</b><span>Средняя плотность мощности на цели</span></div>
+   <div class="metric"><b id="fluence">1 019 Дж/см²</b><span>Энергия на единицу площади</span></div>
+  </div>
+  <div class="bar-wrap"><div class="bar" id="lossbar"></div></div>
+  <p class="small" id="calc-note">При условной передаче 80% до плоскости цели доходит 16 кДж. Поглощённая энергия будет меньше, если поверхность отражает излучение или отводит тепло.</p>
+  <hr>
+  <h3>Пример расчёта: пятно диаметром 5 см</h3>
+  <p>Для круглого пятна диаметром 5 см радиус равен 2,5 см, а площадь составляет:</p>
+  <div class="formula">A = πr² = π × (2,5 см)² ≈ 19,63 см²</div>
+  <p>Если мощность 4 кВт равномерно распределена по этой площади:</p>
+  <div class="formula">I = 4 000 Вт ÷ 19,63 см² ≈ 204 Вт/см²</div>
+  <p>За пять секунд идеальная плотность энергии составляет около 1 019 Дж/см² — до учёта потерь и отражения.</p>
+  <div class="note caution"><b>Не следует переоценивать значение этого числа.</b> Оно не доказывает, что обшивка конкретного беспилотника будет пробита. Важны поглощение материалом, теплопроводность, покрытия, угол падения, движение пятна и стабильность луча. Пятно 5 см — гипотетическое допущение, а не опубликованная характеристика «Блиска».</div>
+ </div>
+</section>
+
+<section id="systems">
+ <div class="section-head"><div class="kicker">04 · Международное сравнение</div><h2>Лазерные системы Израиля, США и России</h2><p class="lead">Открытые характеристики систем раскрыты в разной степени. Поставленная система, прототип, контракт на разработку и заявление правительства — это разные стадии готовности.</p></div>
+ <div class="grid">
+  <article class="card">
+   <span class="tag green">Передана ЦАХАЛ · декабрь 2025</span>
+   <h3>Израиль — Iron Beam</h3>
+   <p>Министерство обороны Израиля и компания Rafael объявили о передаче первой оперативной системы Iron Beam Армии обороны Израиля 28 декабря 2025 года. По заявлению министерства, во время испытаний система перехватывала ракеты, миномётные боеприпасы и БПЛА.</p>
+   <p>В публикациях Iron Beam часто приписывают мощность около 100 кВт, однако в официальном сообщении о передаче системы точное значение не указано. Поэтому 100 кВт следует считать часто упоминаемой оценкой, а не подтверждённой в этом сообщении спецификацией. По сообщениям отраслевых изданий конца декабря 2025 года, система была передана как «боеготовая» после нескольких недель испытаний и рассматривается как первый в мире оперативный лазерный перехватчик мощностью 100 кВт.</p>
+  </article>
+  <article class="card">
+   <span class="tag green">Поставлена ВМС США · 2022</span>
+   <h3>США — HELIOS</h3>
+   <p>Lockheed Martin описывает HELIOS как корабельный лазер мощностью класса 60+ кВт, совмещённый с функциями оптического ослепления и наблюдения. Система была передана ВМС США в 2022 году и установлена на эсминце USS Preble.</p>
+   <p>Система использует энергосеть корабля и включает управление лучом, сопровождение цели и системы теплового и климатического контроля. В ходе учений, результаты которых были обнародованы в начале 2026 года, USS Preble с помощью HELIOS нейтрализовал четыре беспилотных летательных аппарата за один выход — это первый подтверждённый случай многократного перехвата для данной системы.</p>
+  </article>
+  <article class="card">
+   <span class="tag green">Контракт на производство · сентябрь 2026</span>
+   <h3>США — E-HEL</h3>
+   <p>В сентябре 2026 года Армия США объявила о первом производственном контракте на Enduring High Energy Laser (E-HEL). Система описывается как электрическая установка для борьбы с БПЛА с практически неограниченным боезапасом при наличии электропитания. В сообщении не приведено однозначное значение выходной мощности, однако по данным контрактных документов и отраслевых публикаций речь идёт о системе мощностью около 30 кВт.</p>
+  </article>
+  <article class="card">
+   <span class="tag gold">Возможности независимо не подтверждены</span>
+   <h3>Россия — «Пересвет» и «Задира»</h3>
+   <p>Россия публично описывала «Пересвет» как лазерную систему, связанную с противодействием космическим средствам или воздействием на спутниковую оптику. В 2022 году российские официальные лица также заявляли о системе «Задира» и уничтожении беспилотников.</p>
+   <p>Независимые оценки подчёркивают, что открытые доказательства боевого применения российских лазеров и заявленных возможностей ограничены. Заявленные дальности и эффекты нельзя считать подтверждёнными эксплуатационными характеристиками.</p>
+  </article>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Шкала мощности: отдельные опубликованные значения</h3>
+  <table>
+   <thead><tr><th>Система / программа</th><th>Заявленная или опубликованная мощность</th><th>Как понимать это значение</th></tr></thead>
+   <tbody>
+    <tr><td>Украина — «Блиск»</td><td>4 кВт</td><td>Заявленная разработчиком выходная мощность</td></tr>
+    <tr><td>Китай — Silent Hunter / LW-30</td><td>30 кВт</td><td>Экспортная спецификация Poly Technologies</td></tr>
+    <tr><td>Китай — OW5-A50</td><td>50 кВт</td><td>Спецификация NORINCO</td></tr>
+    <tr><td>Китай — Guangjian-21A</td><td>30–60 кВт</td><td>Оценка по данным AVIC</td></tr>
+    <tr><td>ВМС США — HELIOS</td><td>60+ кВт</td><td>Спецификация производителя</td></tr>
+    <tr><td>Израиль — Iron Beam</td><td>Около 100 кВт</td><td>Широко упоминаемая оценка; в цитируемом официальном сообщении точное значение не указано</td></tr>
+    <tr><td>Китай — LY-1</td><td>180–250 кВт (оценка)</td><td>Оценка по публикациям; официально не подтверждено</td></tr>
+    <tr><td>Американская программа направленной энергии</td><td>150 кВт — достижимый уровень; цель — 500 кВт</td><td>План программы, не обязательно развёрнутые системы</td></tr>
+    <tr><td>Контракт США на JLWS</td><td>500 кВт</td><td>Контракт на разработку контейнерной системы, объявленный в июле 2026 года</td></tr>
+   </tbody>
+  </table>
+  <p class="small">Это не рейтинг систем. Одна лишь мощность не определяет дальность, время удержания луча на цели или вероятность её поражения.</p>
+ </div>
+</section>
+
+<section id="china">
+ <div class="section-head"><div class="kicker">05 · Китайские лазерные системы</div><h2>Китай: от экспортных комплексов до корабельных лазеров большой мощности</h2><p class="lead">Китай разрабатывает и экспортирует широкий спектр лазерных систем направленной энергии — от мобильных комплексов мощностью 30–50 кВт до корабельных установок, оцениваемых в сотни киловатт. Ниже приведены ключевые публично известные программы.</p></div>
+ <div class="grid">
+  <article class="card">
+   <span class="tag green">Экспортируется · боевое применение</span>
+   <h3>Silent Hunter / LW-30 (LASS)</h3>
+   <p>30-киловаттная волоконная лазерная система, разработанная, по данным открытых источников, Китайской академией инженерной физики (CAEP) и продвигаемая Poly Technologies. Размещается на шасси внедорожника или грузовика. По заявлениям производителя, способна прожигать 5-мм стальной лист на дистанции 1 км.</p>
+   <p>Система включает радар с дальностью обнаружения до 5 км и оптическую станцию сопровождения. Заявленная дальность поражения дронов — до 1,5 км, ослепления оптики — до 3 км. Поставлялась в Саудовскую Аравию (успешно применялась против дронов-камикадзе) и, по сообщениям, использовалась российскими силами в Украине.</p>
+  </article>
+  <article class="card">
+   <span class="tag gold">Показан на параде · сентябрь 2025</span>
+   <h3>LY-1 («Ляоюань-1»)</h3>
+   <p>Морская/наземная лазерная система, впервые публично показанная на военном параде в Пекине 3 сентября 2025 года. Предназначена для ближней противовоздушной и противоракетной обороны кораблей — перехвата дронов и ракет на малой дистанции.</p>
+   <p>Точная мощность официально не раскрыта; по оценкам профильных изданий, работающих с китайскими источниками, она составляет от 180 до 250 кВт, а потенциально — до 300 кВт. Диаметр зеркала почти вдвое больше, чем у американского HELIOS. Система интегрирована на десантном корабле Type 071, что указывает на переход от демонстратора к производственному образцу.</p>
+  </article>
+  <article class="card">
+   <span class="tag green">Мобильный комплекс · NORINCO</span>
+   <h3>OW5 (варианты A10 / A30 / A50)</h3>
+   <p>Семейство мобильных лазерных комплексов производства NORINCO на шасси Dongfeng 8×8. Индекс обозначает выходную мощность: OW5-A10 — 10 кВт, OW5-A30 — 30 кВт, OW5-A50 — 50 кВт.</p>
+   <p>OW5-A50, по данным производителя, способна поражать низколетящие дроны на дистанции до 5 км и работает полностью автономно в смысле электропитания, не требуя внешнего источника. Система предлагалась на экспорт в Саудовской Аравии, Катаре и Египте.</p>
+  </article>
+  <article class="card">
+   <span class="tag gold">Новейшая разработка · 2026</span>
+   <h3>Guangjian-11E / Guangjian-21A (AVIC)</h3>
+   <p>Две взаимодополняющие системы, представленные в марте 2026 года: <b>Guangjian-11E</b> — система «мягкого» поражения (ослепление и радиоэлектронное подавление сенсоров и каналов связи дронов), <b>Guangjian-21A</b> — мобильная лазерная установка «жёсткого» поражения мощностью, по разным оценкам, от 30 до 60 кВт.</p>
+   <p>Guangjian-21A способна вести огонь в движении и использует фазированную РЛС в сочетании с инфракрасными сенсорами для обнаружения и сопровождения низколетящих целей. По сообщениям, в 2026 году обе системы проходили испытания в пустыне Гоби против роёв дронов.</p>
+  </article>
+  <article class="card wide">
+   <span class="tag gold">Портативная серия · 2026</span>
+   <h3>Lijian (Harbin Xinguang) — «гранатомётный» класс</h3>
+   <p>Серия портативных антидроновых лазеров, представленная в июне 2026 года. Модели <b>Lijian II</b> (30 кг) и <b>Lijian III</b> (25 кг) используют лазер мощностью около 2 кВт и предназначены для переноски одним-двумя военнослужащими. Дальность поражения — около 500 м; Lijian III прожигает дрон примерно за 4 секунды. Существует также стационарная модель <b>Lijian-10G</b> мощностью около 10 кВт с дальностью до 1,2 км.</p>
+   <div class="note">Китай — единственная страна, публично демонстрирующая портативные лазерные комплексы, сопоставимые по массогабаритам с пехотным оружием. Однако их мощность (около 2 кВт) значительно уступает стационарным и мобильным системам.</div>
+  </article>
+ </div>
+</section>
+
+<section id="power">
+ <div class="section-head"><div class="kicker">06 · Энергетика и инженерия</div><h2>Почему лазеру мощностью 100 кВт недостаточно одной батареи</h2><p class="lead">Заявленная оптическая мощность лазера не равна электрической мощности, потребляемой всей системой. Потери преобразования превращаются в тепло.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Примерная потребность в электрической мощности</h3>
+   <p>Предположим условный КПД преобразования электрической энергии в оптическую, равный 30%. Это пример для понимания энергетического баланса, а не характеристика Iron Beam или «Блиска».</p>
+   <table><thead><tr><th>Оптическая мощность</th><th>Электрическая мощность при КПД 30%</th><th>Тепловые потери</th></tr></thead>
+   <tbody>
+    <tr><td>4 кВт</td><td>13,3 кВт</td><td>9,3 кВт</td></tr>
+    <tr><td>100 кВт</td><td>333 кВт</td><td>233 кВт</td></tr>
+    <tr><td>150 кВт</td><td>500 кВт</td><td>350 кВт</td></tr>
+   </tbody></table>
+  </article>
+  <article class="card">
+   <h3>Энергия для импульса длительностью пять секунд</h3>
+   <p>При оптической мощности 100 кВт и КПД 30%:</p>
+   <div class="formula">Electrical energy = (100 кВт ÷ 0.30) × 5 s<br>≈ 1,67 МДж ≈ 0,46 кВт·ч</div>
+   <p>Батарея может обеспечить кратковременный импульс, если её силовая электроника и допустимый ток разряда соответствуют нагрузке. Генератор, корабельная электростанция или гибридная система могут восполнять запас энергии и обеспечивать повторные включения.</p>
+  </article>
+  <article class="card wide">
+   <h3>Источники энергии и отвод тепла</h3>
+   <div class="grid">
+    <div><b>Аккумулятор</b><p class="small">Подходит для быстрой отдачи мощности и сглаживания нагрузки. Запас энергии (кВт·ч) и максимальная мощность разряда (кВт) — разные характеристики.</p></div>
+    <div><b>Дизельный или газотурбинный генератор</b><p class="small">Обеспечивает длительную выработку электричества; батареи или конденсаторы обычно сглаживают быстрые изменения нагрузки.</p></div>
+    <div><b>Батарея конденсаторов</b><p class="small">Может кратковременно отдавать большую мощность. Это накопитель энергии, а не её неисчерпаемый источник.</p></div>
+    <div><b>Система охлаждения</b><p class="small">Насосы, теплообменники и охлаждающая жидкость отводят избыточное тепло. Между воздействиями системе может требоваться время для охлаждения.</p></div>
+   </div>
+   <div class="note">Корабль удобен как платформа, поскольку уже располагает мощной энергетической установкой и системой охлаждения. Но лазер не получает энергию «бесплатно»: он конкурирует с другими потребителями корабля и всё равно нуждается в отдельном отводе тепла.</div>
+  </article>
+ </div>
+</section>
+
+<section id="spectrum">
+ <div class="section-head"><div class="kicker">07 · Электромагнитное излучение</div><h2>Какие длины волн используют боевые лазеры?</h2><p class="lead">Большинство практических мощных лазерных систем используют инфракрасное излучение, обычно ближний ИК-диапазон с длиной волны около одного микрометра. Рентгеновское излучение относится к другой области электромагнитного спектра и не применяется в действующих лазерных системах борьбы с беспилотниками.</p></div>
+ <div class="card">
+  <svg class="diagram" viewBox="0 0 760 205" role="img" aria-label="Schematic electromagnetic spectrum from Рентген to infrared">
+   <text x="28" y="28" fill="#50637b" font-size="13" font-weight="700">КОРОТКАЯ ДЛИНА ВОЛНЫ</text><text x="732" y="28" text-anchor="end" fill="#50637b" font-size="13" font-weight="700">ДЛИННАЯ ДЛИНА ВОЛНЫ</text>
+   <rect x="28" y="62" width="130" height="58" rx="8" fill="#7d68c7"/><rect x="164" y="62" width="110" height="58" rx="8" fill="#5478ce"/><rect x="280" y="62" width="110" height="58" rx="8" fill="#36a6c0"/><rect x="396" y="62" width="112" height="58" rx="8" fill="#52a77c"/><rect x="514" y="62" width="218" height="58" rx="8" fill="#d4a44b"/>
+   <g fill="#fff" font-size="13" font-weight="700" text-anchor="middle"><text x="93" y="96">Рентген</text><text x="219" y="96">УФ</text><text x="335" y="96">Видимый свет</text><text x="452" y="96">Ближний ИК</text><text x="623" y="96">Средний / дальний ИК</text></g>
+   <path d="M452 126 V151" stroke="#176b83" stroke-width="2"/><text x="452" y="172" text-anchor="middle" fill="#176b83" font-size="12" font-weight="700">Многие мощные лазеры</text>
+   <text x="93" y="145" text-anchor="middle" fill="#607087" font-size="11">0,01–10 нм</text><text x="452" y="145" text-anchor="middle" fill="#607087" font-size="11">~0,7–2,5 мкм</text>
+  </svg>
+  <table><thead><tr><th>Технология</th><th>Типичная длина волны / диапазон</th><th>Применение</th></tr></thead>
+  <tbody>
+   <tr><td>Твердотельный / волоконный лазер</td><td>Часто около 1,0–1,1 мкм</td><td>Распространённое семейство мощных лазеров</td></tr>
+   <tr><td>Химический кислородно-йодный лазер (COIL)</td><td>Около 1,315 мкм</td><td>Исторически исследовался для мощных систем направленной энергии</td></tr>
+   <tr><td>CO₂-лазер</td><td>Около 10,6 мкм</td><td>Промышленные и специальные лазерные применения</td></tr>
+   <tr><td>Диагностический рентген</td><td>Широкий спектр, обычно энергии фотонов в кэВ</td><td>Возникает при торможении электронов в рентгеновской трубке</td></tr>
+  </tbody></table>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card">
+   <h3>Почему не использовать рентгеновский лазер для ПВО?</h3>
+   <p>Рентгеновские лучи трудно отражать и фокусировать обычными зеркалами и линзами. Многие материалы и атмосфера сильно поглощают их. Генерация, направление и управление мощным рентгеновским пучком принципиально отличаются от создания инфракрасного лазерного оружия.</p>
+  </article>
+  <article class="card">
+   <h3>Идея «Экскалибур»</h3>
+   <p>В рамках американской Стратегической оборонной инициативы 1980-х годов изучалась концепция рентгеновского лазера с ядерной накачкой. Это была амбициозная исследовательская идея, а не развёрнутое оружие. Технические данные и доказательства не позволяют считать её работавшей оперативной системой.</p>
+  </article>
+ </div>
+</section>
+
+<section id="dental">
+ <div class="section-head"><div class="kicker">08 · Медицинская визуализация</div><h2>Как работают небольшие стоматологические рентгеновские аппараты</h2><p class="lead">Стоматологический рентгеновский аппарат не использует лазер. Рентгеновское излучение возникает в вакуумной трубке: электроны ускоряются и ударяются о металлическую мишень, обычно вольфрамовую.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Рентгеновская трубка</h3>
+   <svg class="diagram" viewBox="0 0 620 255" role="img" aria-label="Упрощённая схема рентгеновской трубки: катод, траектория электронов, анод и коллимированный пучок">
+    <rect x="24" y="36" width="572" height="178" rx="22" fill="#fff" stroke="#9db0c7" stroke-width="2"/>
+    <text x="310" y="24" text-anchor="middle" fill="#607087" font-size="12">Вакуумная колба</text>
+    <path d="M95 112 Q115 75 135 112 Q155 149 175 112" fill="none" stroke="#bd8121" stroke-width="5"/><text x="135" y="171" text-anchor="middle" fill="#805a1b" font-size="14" font-weight="700">Катод</text>
+    <path d="M185 112 H380" stroke="#2463eb" stroke-width="3" stroke-dasharray="8 7"/><path d="M365 100 L382 112 L365 124" fill="none" stroke="#2463eb" stroke-width="3"/>
+    <text x="280" y="91" text-anchor="middle" fill="#2463eb" font-size="12">Ускоренные электроны</text>
+    <path d="M410 78 L470 112 L410 146 Z" fill="#9ba9b9" stroke="#53677f"/><text x="438" y="171" text-anchor="middle" fill="#40536b" font-size="14" font-weight="700">Анод</text>
+    <path d="M470 112 L566 82 L566 142 Z" fill="#f6d990" opacity=".9"/><path d="M470 112 L566 112" stroke="#bd8121" stroke-width="2"/><text x="520" y="66" text-anchor="middle" fill="#805a1b" font-size="12">Рентгеновский пучок</text>
+    <text x="310" y="238" text-anchor="middle" fill="#607087" font-size="12">Упрощённая схема, не в масштабе</text>
+   </svg>
+   <ol>
+    <li>Катод испускает электроны.</li>
+    <li>Высокое напряжение ускоряет их по направлению к аноду.</li>
+    <li>В мишени электроны тормозятся, в результате чего возникают рентгеновское излучение и значительное количество тепла.</li>
+    <li>Фильтр и коллиматор формируют полезный пучок.</li>
+   </ol>
+  </article>
+  <article class="card">
+   <h3>Как формируется изображение</h3>
+   <p>Рентгеновские лучи проходят через зуб и окружающие ткани. Разные материалы ослабляют пучок в разной степени. Цифровой датчик регистрирует прошедшее излучение, а программа формирует изображение.</p>
+   <p>Внутриротовые системы рассчитаны на небольшое поле обзора. Рекомендации МАГАТЭ предусматривают коллимацию и приводят пример максимального размера поля у конца коллиматора: 4 × 5 см для прямоугольного поля или 6 см в диаметре для круглого. Поле должно ограничиваться размером приёмника изображения.</p>
+   <div class="note">Малая область снимка обеспечивается коллимацией пучка и расположением детектора, а не тем, что рентгеновские фотоны ведут себя как узко сфокусированный лазерный луч.</div>
+  </article>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Другие методы стоматологической визуализации</h3>
+  <table><thead><tr><th>Метод</th><th>Что отображает</th><th>Принцип работы</th></tr></thead>
+  <tbody>
+   <tr><td>Внутриротовой рентген</td><td>Один или несколько зубов</td><td>Узкий пучок и датчик внутри ротовой полости</td></tr>
+   <tr><td>Панорамная рентгенография</td><td>Обе челюсти в широком обзорном изображении</td><td>Трубка и детектор движутся вокруг головы</td></tr>
+   <tr><td>Стоматологическая КЛКТ</td><td>Трёхмерное изображение объёма челюстей</td><td>Съёмка конусным пучком при вращении и компьютерная реконструкция</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section id="microscopy">
+ <div class="section-head"><div class="kicker">09 · Электронная микроскопия</div><h2>Холодные электроны: что означает слово «холодные»?</h2><p class="lead">Пушка с холодной полевой эмиссией — это не охлаждаемая камера микроскопа. Слово «холодная» характеризует источник электронов: электроны извлекаются с острого наконечника сильным электрическим полем, а не за счёт нагрева нити.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Холодная полевая эмиссия</h3>
+   <svg class="diagram" viewBox="0 0 620 220" role="img" aria-label="Источник электронов с полевой эмиссией: острый наконечник и траектории электронов">
+    <path d="M65 150 L255 150 L255 166 L65 166 Z" fill="#aebdce" stroke="#657991"/><path d="M255 150 L315 80 L315 166 Z" fill="#8498af" stroke="#53677f"/>
+    <path d="M315 80 Q380 45 440 65 M315 80 Q390 80 465 100 M315 80 Q380 115 440 145" fill="none" stroke="#2463eb" stroke-width="2.5"/>
+    <g fill="#2463eb"><circle cx="356" cy="68" r="4"/><circle cx="383" cy="82" r="4"/><circle cx="408" cy="100" r="4"/><circle cx="360" cy="111" r="4"/></g>
+    <text x="160" y="195" text-anchor="middle" fill="#53677f" font-size="13">Металлическая опора</text><text x="315" y="42" text-anchor="middle" fill="#53677f" font-size="13">Острый наконечник</text><text x="475" y="175" text-anchor="middle" fill="#2463eb" font-size="13">Электронный пучок</text>
+   </svg>
+   <p>Очень острый эмиттер, часто вольфрамовый, создаёт сильное локальное электрическое поле. Электроны туннелируют через поверхностный потенциальный барьер и попадают в колонну микроскопа. Такой источник обеспечивает яркий электронный пучок с высокой стабильностью.</p>
+  </article>
+  <article class="card">
+   <h3>Просвечивающий электронный микроскоп (ПЭМ)</h3>
+   <p>Электроны ускоряются в вакууме, проходят через очень тонкий образец и фокусируются электромагнитными линзами. Изображение содержит информацию об электронах, прошедших через образец или рассеянных им.</p>
+   <p>Длины волн электронов при типичных ускоряющих напряжениях микроскопа намного меньше длин волн видимого света, что обеспечивает существенно более высокое пространственное разрешение. Однако важными ограничениями остаются повреждение образца, аберрации линз и подготовка препарата.</p>
+  </article>
+ </div>
+</section>
+
+<section id="tunnelling">
+ <div class="section-head"><div class="kicker">10 · Квантовая физика</div><h2>Сканирующая туннельная микроскопия (СТМ)</h2><p class="lead">Вероятно, именно СТМ вы имели в виду, говоря о «туннельном микроскопе». Она отображает электронную структуру поверхности проводящего образца, измеряя квантовый туннельный ток между острым наконечником и поверхностью.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Как возникает туннельный ток</h3>
+   <svg class="diagram" viewBox="0 0 620 245" role="img" aria-label="Наконечник СТМ рядом с поверхностью и туннельный ток">
+    <path d="M235 28 L300 125 L365 28" fill="#a8b7c8" stroke="#64788f" stroke-width="2"/><text x="300" y="20" text-anchor="middle" fill="#53677f" font-size="13">Проводящий наконечник</text>
+    <g stroke="#2463eb" stroke-width="2.5" fill="none"><path d="M285 125 Q300 143 315 125"/><path d="M300 133 V160"/><path d="M290 151 L300 162 L310 151"/></g>
+    <rect x="80" y="170" width="460" height="28" rx="5" fill="#7b9baf"/><path d="M80 170 Q105 158 130 170 T180 170 T230 170 T280 170 T330 170 T380 170 T430 170 T480 170 T540 170" fill="none" stroke="#496c83" stroke-width="3"/>
+    <text x="300" y="224" text-anchor="middle" fill="#53677f" font-size="13">Поверхность проводящего образца</text><text x="300" y="148" text-anchor="middle" fill="#2463eb" font-size="12">Туннельный ток</text>
+   </svg>
+   <ol>
+    <li>Острый проводящий наконечник подводят к проводящей поверхности на расстояние в несколько атомных диаметров.</li>
+    <li>Между наконечником и образцом прикладывают небольшое напряжение.</li>
+    <li>Электроны туннелируют через крошечный зазор, создавая измеряемый ток.</li>
+    <li>Наконечник сканирует поверхность; по изменению тока строится карта с атомным разрешением.</li>
+   </ol>
+  </article>
+  <article class="card">
+   <h3>Почему расстояние настолько важно</h3>
+   <p>Туннельный ток меняется приблизительно экспоненциально с расстоянием между наконечником и образцом. Поэтому даже крошечное изменение расстояния может вызвать большое изменение тока.</p>
+   <p>Именно эта чрезвычайная чувствительность обеспечивает СТМ разрешение на атомном уровне. Это не обычное оптическое изображение: микроскоп не просто «увеличивает» атомы, как камера.</p>
+   <div class="note caution">Для СТМ обычно нужны электропроводящие или подходящие полупроводниковые поверхности. Она не является разновидностью электронного микроскопа.</div>
+  </article>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Не путайте три разные технологии</h3>
+  <table><thead><tr><th>Метод</th><th>Что здесь означает «холодный» или «туннельный»?</th><th>Для чего применяется</th></tr></thead>
+  <tbody>
+   <tr><td>STM</td><td>Квантовый туннельный ток между наконечником и образцом</td><td>Картирование поверхности с атомным разрешением</td></tr>
+   <tr><td>Пушка с холодной полевой эмиссией</td><td>Электроны туннелируют из острого эмиттера под действием сильного поля</td><td>Яркий источник электронов для электронных микроскопов</td></tr>
+   <tr><td>Cryo-EM</td><td>Образец быстро замораживают с образованием стекловидного льда</td><td>Визуализация белков, вирусов и других биологических структур</td></tr>
+  </tbody></table>
+  <p>Крио-ЭМ не означает «холодные электроны». Это электронная микроскопия образца, сохранённого при криогенной температуре.</p>
+ </div>
+</section>
+
+<section id="sources">
+ <div class="section-head"><div class="kicker">Дополнительная литература</div><h2>Источники и справочные ссылки</h2><p class="lead">Ссылки ниже ведут к первичным сообщениям, государственным материалам, научным учреждениям и известным СМИ. В отношении быстро меняющихся сообщений о боевых применениях обращайте внимание на дату публикации и отличайте заявления от независимой проверки.</p></div>
+ <div class="card">
+  <ol class="sources">
+   <li><a href="https://militarnyi.com/en/news/blysk-anti-drone-laser-system-enters-combat-duty-in-kyiv-carmine-sky-says/" target="_blank" rel="noopener">Militarnyi — «Блиск» заступает на боевое дежурство в Киеве</a><br><span class="small">Заявленные компанией мощность 4 кВт, дальность и ограничения, связанные с погодой (19 ноября 2026 года).</span></li>
+   <li><a href="https://nashaniva.com/en/410134" target="_blank" rel="noopener">Nasha Niva — что известно об украинском лазерном оружии</a><br><span class="small">Публикация о заявлении и видео от 25 ноября 2026 года.</span></li>
+   <li><a href="https://www.dronexl.co/2026/11/26/ukraine-blysk-laser-jet-geran-drone-shot-down-carmine-sky/" target="_blank" rel="noopener">DroneXL — Ukraine’s 4 кВт Blysk laser downs a jet drone, adviser says</a><br><span class="small">Отмечает ограниченность сведений в опубликованном видеоматериале.</span></li>
+   <li><a href="https://www.mod.gov.il/en/press-releases/press-room/israel-mod-and-rafael-deliver-first-operational-high-power-laser-system-iron-beam-to-the-idf" target="_blank" rel="noopener">Министерство обороны Израиля — передана первая оперативная система Iron Beam</a><br><span class="small">Официальное сообщение от 28 декабря 2025 года.</span></li>
+   <li><a href="https://news.lockheedmartin.com/2022-08-18-Lockheed-Martin-Delivers-Integrated-Multi-Mission-Laser-Weapon-System-to-the-Navy" target="_blank" rel="noopener">Lockheed Martin — HELIOS передана ВМС США</a><br><span class="small">Характеристики класса 60+ кВт и описание системы (18 августа 2022 года).</span></li>
+   <li><a href="https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/directed-energy/Product_Card_HELIOS_2024_V3.pdf" target="_blank" rel="noopener">Lockheed Martin — техническая карточка HELIOS (PDF)</a><br><span class="small">Управление лучом, силовой модуль и система отвода тепла.</span></li>
+   <li><a href="https://www.army.mil/article/295045" target="_blank" rel="noopener">Армия США — контракт на производство E-HEL</a><br><span class="small">Официальное сообщение от 2 сентября 2026 года.</span></li>
+   <li><a href="https://www.everycrsreport.com/files/2026-01-07_IF11882_4ebeb3782e421ebfc4a545f42d37c3d241934294.pdf" target="_blank" rel="noopener">Исследовательская служба Конгресса США — оружие направленной энергии (PDF)</a><br><span class="small">Обзор американских программ и планов развития, обновлён 7 января 2026 года.</span></li>
+   <li><a href="https://swfound.org/media/207567/swf_global_counterspace_capabilities_2023_v2.pdf" target="_blank" rel="noopener">Secure World Foundation — глобальные противокосмические возможности</a><br><span class="small">Независимая оценка российских противокосмических возможностей и ограниченности доказательств.</span></li>
+   <li><a href="https://www.globalsecurity.org/military/world/china/lw-30.htm" target="_blank" rel="noopener">GlobalSecurity.org — LW-30 Silent Hunter / LASS</a><br><span class="small">30 кВт, дальность 4 км, прожигание 5-мм стали на 1 км; данные о применении в Саудовской Аравии.</span></li>
+   <li><a href="https://militarnyi.com/en/news/russian-military-deploys-chinese-laser-air-defense-system/" target="_blank" rel="noopener">Militarnyi — российские военные применяют китайскую лазерную систему Silent Hunter</a><br><span class="small">Сообщения об использовании в Украине с октября 2024 года; характеристики 30 кВт, 1,5 км поражение дронов.</span></li>
+   <li><a href="https://www.qdnd.vn/quan-su-the-gioi/tin-tuc/quan-su-the-gioi-hom-nay-5-10-cong-hoa-sip-ra-mat-he-thong-phao-phan-luc-phong-loat-tamnava-849192" target="_blank" rel="noopener">Quân đội nhân dân — мощность LY-1 оценивается в 180–250 кВт</a><br><span class="small">Ссылка на китайский журнал, подтверждающий оценку мощности; интеграция на Type 071.</span></li>
+   <li><a href="https://defence-blog.com/china-debuts-new-mobile-drone-killing-laser/" target="_blank" rel="noopener">Defence Blog — Китай представляет мобильный лазер OW5-A50</a><br><span class="small">50 кВт, шасси 8×8, автономное электропитание, варианты A10/A30/A50.</span></li>
+   <li><a href="https://www.armyrecognition.com/news/army-news/2026/china-reveals-two-new-laser-weapons-targeting-low-altitude-drones-and-loitering-munitions" target="_blank" rel="noopener">Army Recognition — Китай представляет Guangjian-11E и Guangjian-21A</a><br><span class="small">Мягкое и жёсткое поражение, фазированная РЛС и ИК-сенсоры, испытания против низколетящих целей.</span></li>
+   <li><a href="https://www.uasvision.com/2026/06/23/china-unveils-man-portable-anti-drone-laser/" target="_blank" rel="noopener">UAS Vision — Китай представляет портативный антидроновый лазер Lijian</a><br><span class="small">Lijian II (30 кг) и Lijian III (25 кг), ~2 кВт, дальность 500 м; стационарная Lijian-10G (10 кВт, 1,2 км).</span></li>
+   <li><a href="https://www.nist.gov/pml/scanning-tunneling-microscope/scanning-tunneling-microscope-introduction" target="_blank" rel="noopener">NIST — введение в сканирующую туннельную микроскопию</a><br><span class="small">Изображение с атомным разрешением и принцип туннельного тока.</span></li>
+   <li><a href="https://www.bc.edu/bc-web/schools/morrissey/departments/physics/labs/Zeljkovic-Lab/research/facilities.html" target="_blank" rel="noopener">Бостонский колледж — сканирующая туннельная микроскопия</a><br><span class="small">Основы устройства наконечника, образца, пьезосканера и квантового туннелирования.</span></li>
+   <li><a href="https://nucleus.iaea.org/sites/nss-oui/Published%20Chunks/m_60b8e698-4f59-4c24-809a-dfb819ac5050/c_b5a5d3b0-697a-4b9b-8ed2-5b21e0b6bedc__9_0.Html" target="_blank" rel="noopener">МАГАТЭ — радиационная защита при стоматологической рентгенографии</a><br><span class="small">Рекомендации по коллимации стоматологического рентгена и размеру поля.</span></li>
+   <li><a href="https://www-pub.iaea.org/mtcd/publications/pdf/pub1564webnew-74666420.pdf" target="_blank" rel="noopener">МАГАТЭ — руководство по физике диагностической радиологии (PDF)</a><br><span class="small">Коллимация и фильтрация рентгеновского пучка, физика диагностической визуализации.</span></li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6682334/" target="_blank" rel="noopener">Крио-ЭМ: введение в методику</a><br><span class="small">Витрификация, подготовка образца, визуализация и радиационные повреждения.</span></li>
+   <li><a href="https://www.euronews.com/2022/05/18/us-russia-arms-laser" target="_blank" rel="noopener">Reuters / Euronews — заявления России о лазерном оружии</a><br><span class="small">Публикация о заявлениях России и ограниченности открытых данных (18 мая 2022 года).</span></li>
+  </ol>
+ </div>
+ <p class="small">Редакционное примечание: численные примеры на этой странице рассчитаны на основе явно указанных допущений. Это не измерения секретного или нераскрытого оружия. Изображения и схемы являются условными иллюстрациями.</p>
+</section>
+</main>
+</div>
+<footer><div class="foot">Свет, энергия и материя · Научно-популярный обзор · Русское издание · 29 ноября 2026 года<br>Предназначено для чтения в браузере. Внешние библиотеки JavaScript и платные сервисы не требуются.</div></footer>
+<script>
+(function(){
+ const ids=['pwr','time','diam','trans'];
+ const els=ids.map(id=>document.getElementById(id));
+ function fmt(n,d=0){return Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d});}
+ function update(){
+  const [p,t,d,tr]=els.map(x=>Number(x.value));
+  if(![p,t,d,tr].every(Number.isFinite)||p<=0||t<=0||d<=0||tr<0||tr>100){
+   document.getElementById('calc-note').textContent='Введите положительные значения мощности, времени и диаметра; доля передачи должна быть от 0 до 100%.';
+   return;
+  }
+  const area=Math.PI*Math.pow(d/2,2);
+  const reach=p*1000*(tr/100);
+  const energy=p*1000*t;
+  const irradiance=reach/area;
+  const fluence=irradiance*t;
+  document.getElementById('energy').textContent=fmt(energy/1000,2)+' кДж';
+  document.getElementById('irr').textContent=fmt(irradiance,1)+' Вт/см²';
+  document.getElementById('fluence').textContent=fmt(fluence,0)+' Дж/см²';
+  document.getElementById('lossbar').style.width=tr+'%';
+  document.getElementById('calc-note').textContent='При '+fmt(tr,0)+'% условной передачи до цели доходит около '+fmt(reach*t/1000,2)+' кДж. Это всё ещё не поглощённая энергия: отражение и отвод тепла уменьшают энергию, остающуюся в цели.';
+ }
+ els.forEach(x=>x.addEventListener('input',update));update();
+})();
+</script>
+</body>
+</html>
