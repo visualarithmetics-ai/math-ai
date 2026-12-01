@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolution of Solving Mathematical and Physical Problems: Humans, Precedents, and AI Systems</title>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --bg-accent-soft: #eff6ff;
+      --bg-insight: #f8fafc;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --text-soft: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #1e3a8a;
+      --accent-soft-border: #bfdbfe;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+      --err-border: #fecaca;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.76;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 38px 24px 108px;
+    }
+    header.page-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      max-width: 100ch;
+      font-size: 16.5px;
+    }
+    .overview-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .overview-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+    }
+    .overview-box .k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .overview-box .v {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .methodology-note {
+      background: var(--bg-insight);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      padding: 8px 15px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    select, input[type="search"] {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    input[type="search"] {
+      min-width: 320px;
+    }
+    .stats {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--text-soft);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    section.block {
+      margin-top: 52px;
+    }
+    .section-head {
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--text-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      width: 100%;
+    }
+    .return-top {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 5px 11px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .return-top:hover {
+      background: var(--bg-subtle);
+    }
+    .card-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card-footer-nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    article.card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 34px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+      scroll-margin-top: 24px;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+    .status-err {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+    .card h3 {
+      margin: 8px 0 14px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.28;
+      font-weight: 600;
+    }
+    .card p {
+      margin: 0 0 13px;
+      color: var(--text-main);
+    }
+    .sub-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin: 14px 0 6px;
+    }
+    .detail-list {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      color: var(--text-main);
+    }
+    .detail-list li {
+      margin-bottom: 7px;
+    }
+    .ref-list {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    .ref-list li {
+      margin-bottom: 6px;
+    }
+    .ref-list a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-soft-border);
+    }
+    .ref-list a:hover {
+      border-bottom-color: var(--accent);
+    }
+    .note-box {
+      margin-top: 14px;
+      padding: 15px 18px;
+      border-left: 3.5px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px 20px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .meta-item strong {
+      display: block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th, td {
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .empty {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    footer.page-footer {
+      margin-top: 56px;
+      padding: 24px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    footer.page-footer ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    footer.page-footer li { margin-bottom: 6px; }
+    footer.page-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-soft-border);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="top" class="page-header">
+      <div class="eyebrow">Expanded Reference · Mathematics, Physics, Verification &amp; AI Systems</div>
+      <h1>Evolution of Solving Mathematical and Physical Problems: Humans, Precedents, and AI Systems</h1>
+      <p class="lead">
+        Structured chronological and comparative reference covering key problems, solution methods, human and AI
+        participants, independent peer review, counterexamples, and formal verification (<em>Lean 4</em>,
+        <em>Mathlib</em>). Covers classical number theory, topology, and Hilbert problems; proof-checking precedents;
+        nonlinear physics, lattice thermalization, chaos, spontaneous stochasticity, hydrodynamic limits, and recent
+        physics reports; as well as evolutionary, agentic, and formally checked AI systems. Original system, effect,
+        benchmark, and venue names are preserved accurately.
+      </p>
+      <div class="overview-banner">
+        <div class="overview-box">
+          <div class="k">Chronological Span</div>
+          <div class="v">1930s – November 2026 (19 milestones)</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Page Layout</div>
+          <div class="v">Cards and matrix sequentially, no sticky bars</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Verification Standard</div>
+          <div class="v">Expert audit, counterexamples &amp; Lean 4</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Core Tracks</div>
+          <div class="v">Math, physics, AI search &amp; audit</div>
+        </div>
+      </div>
+      <div class="methodology-note">
+        <strong>How to read statuses:</strong> Posting a preprint or claiming a proof is not the same as completed
+        verification. Entries distinguish settled theorems, refuted claims under scrutiny, machine-checked outputs, and
+        ongoing claims or research programs undergoing review and formalization.
+      </div>
+      <div class="toolbar">
+        <nav class="nav-links" aria-label="Section navigation">
+          <a href="#section-chronology">I. Chronology &amp; Cards</a>
+          <a href="#section-matrix">II. Summary Matrix</a>
+          <a href="#section-reference-appendix">III. Reference: Hilbert's 23 Problems &amp; Open Problem Lists</a>
+          <a href="#section-sources">IV. Sources</a>
+        </nav>
+        <div class="controls">
+          <select id="categoryFilter" aria-label="Filter by track">
+            <option value="all">All tracks (19)</option>
+            <option value="math-classical">Mathematics: classical problems &amp; theorems</option>
+            <option value="physics-nonlinear">Physics: nonlinearity, chaos &amp; fluids</option>
+            <option value="ai-discovery">AI systems: construction search &amp; open conjectures</option>
+            <option value="verification-audit">Verification, counterexamples &amp; audit</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Search problem, physics, AI, author, venue..." />
+        </div>
+      </div>
+      <div id="statsBar" class="stats">Showing 19 of 19 milestones</div>
+    </header>
+    <section id="section-chronology" class="block">
+      <div class="section-head">
+        <h2>I. Chronology and Cards</h2>
+        <a class="return-top" href="#top">↑ Back to top</a>
+        <p>Detailed breakdown of problem formulations, methods, key caveats, dates, venues, participants, verification, and sources.</p>
+      </div>
+      <div id="cardsContainer" class="cards-grid"></div>
+    </section>
+    <section id="section-matrix" class="block">
+      <div class="section-head">
+        <h2>II. Summary Matrix</h2>
+        <a class="return-top" href="#top">↑ Back to top</a>
+        <p>Comparative table across all nineteen milestones: start of work, publication and venue, participants, method, and verification.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Milestone / Problem</th>
+              <th>Start of Work</th>
+              <th>Publication &amp; Venue</th>
+              <th>Participants &amp; AI</th>
+              <th>Method &amp; Verification</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="section-reference-appendix" class="block">
+      <div class="section-head">
+        <h2>III. Reference Appendix: All 23 Hilbert Problems &amp; Open Problem Catalogues</h2>
+        <a class="return-top" href="#top">↑ Back to top</a>
+        <p>Complete list of David Hilbert's 23 problems (1900) with status and extended context, plus links to open problem lists in mathematics and theoretical physics.</p>
+      </div>
+      <div class="table-wrap" style="margin-bottom:26px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Hilbert Problem</th>
+              <th>Core Formulation</th>
+              <th>Status</th>
+              <th>Extended Explanation &amp; Context</th>
+            </tr>
+          </thead>
+          <tbody id="hilbertBody"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Resource &amp; Link</th>
+              <th>What It Covers</th>
+            </tr>
+          </thead>
+          <tbody id="openProblemsBody"></tbody>
+        </table>
+      </div>
+      <div class="card-footer-nav" style="margin-top:16px;">
+        <a href="#section-matrix">← To II. Summary Matrix</a>
+        <a href="#top">↑ Back to top</a>
+        <a href="#section-sources">To IV. Sources →</a>
+      </div>
+    </section>
+    <footer id="section-sources" class="page-footer">
+      <div class="footer-top">
+        <strong>Selected sources and references (including Erdős problem statements, physics reports, and 2026 updates):</strong>
+        <a class="return-top" href="#top">↑ Back to top</a>
+      </div>
+      <ul>
+        <li><a href="https://www.erdosproblems.com/" target="_blank" rel="noopener noreferrer">Erdős Problems Catalogue (erdosproblems.com)</a>, <a href="https://www.erdosproblems.com/333" target="_blank" rel="noopener noreferrer">Problem 333</a>, <a href="https://www.erdosproblems.com/728" target="_blank" rel="noopener noreferrer">Problem 728</a>, <a href="https://www.erdosproblems.com/1102" target="_blank" rel="noopener noreferrer">Problem 1102</a>, and <a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener noreferrer">Quanta Magazine (Aug 3, 2026)</a></li>
+        <li><a href="https://arxiv.org/pdf/2603.04735" target="_blank" rel="noopener noreferrer">arXiv:2603.04735 (Mar 6, 2026): Solving an Open Problem in Theoretical Physics using AI-Assisted (cosmic string gravitational radiation spectrum)</a></li>
+        <li><a href="https://explainx.ai/blog/nature-ai-designing-physics-experiments-2026" target="_blank" rel="noopener noreferrer">Nature 657, 47–58 (Sept 2, 2026) / Klimesch, Arlt, Ruiz-Gonzalez, Krenn et al.: AI Designs Physics Experiments</a> and <a href="https://arxiv.org/html/2610.14059v1" target="_blank" rel="noopener noreferrer">arXiv:2610.14059v1 (Oct 6, 2026): The Future of AI-assisted Physics</a></li>
+        <li><a href="https://lean4.dev/proofs/riemann-hypothesis-claim" target="_blank" rel="noopener noreferrer">lean4.dev (Nov 20, 2026): The Riemann Hypothesis — a claimed proof, delivered in Lean</a> and <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis" target="_blank" rel="noopener noreferrer">Wikipedia: Alpöge’s proof of the Riemann hypothesis (Nov 20–26, 2026)</a></li>
+        <li><a href="https://arxiv.org/html/2611.29811v1" target="_blank" rel="noopener noreferrer">arXiv:2611.29811v1 (Nov 22, 2026): Notes on Generative AI for Mathematical Research</a></li>
+        <li><a href="https://arxiv.org/html/2610.20691v2" target="_blank" rel="noopener noreferrer">arXiv:2610.20691v2 (Oct 20, 2026): 86 unknowns for Hilbert’s tenth problem over the rationals</a>, <a href="https://arxiv.org/html/2611.24748v1" target="_blank" rel="noopener noreferrer">arXiv:2611.24748v1 (Nov 19, 2026)</a>, and <a href="https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-September-24-2026/README.md" target="_blank" rel="noopener noreferrer">OpenAI Math Preprint</a></li>
+        <li><a href="https://www.effortlessmath.com/blog/alphaevolve-explained/" target="_blank" rel="noopener noreferrer">AlphaEvolve Overview &amp; 2026 Milestones (updated Nov 22, 2026)</a> and <a href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener noreferrer">Google DeepMind: Gemini Deep Think &amp; Aletheia (Feb 11, 2026)</a></li>
+        <li><a href="https://arxiv.org/abs/2602.24221" target="_blank" rel="noopener noreferrer">arXiv:2602.24221 (Feb 27, 2026): Alexei A. Mailybaev &amp; Luca Moriconi — Renormalization-group perspective on spontaneous stochasticity</a> and <a href="https://royalsocietypublishing.org/rsta/article/384/2325/20250031/482662/Spontaneous-stochasticity-in-the-fluctuating" target="_blank" rel="noopener noreferrer">Phil. Trans. R. Soc. A (2026)</a></li>
+        <li><a href="https://arxiv.org/abs/2503.01800" target="_blank" rel="noopener noreferrer">arXiv:2503.01800 (Mar 2025): Yu Deng, Zaher Hani, Xiao Ma — Hilbert’s sixth problem: derivation of fluid equations via Boltzmann’s kinetic theory</a></li>
+        <li><a href="https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/" target="_blank" rel="noopener noreferrer">Google DeepMind: FunSearch (Dec 14, 2023)</a>, <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener noreferrer">AlphaProof &amp; AlphaGeometry 2</a>, and <a href="https://openreview.net/pdf/b1dd7b75e053316876f0dd17bb091621192e5e5c.pdf" target="_blank" rel="noopener noreferrer">OpenReview (Mar 31, 2026): What would be Hilbert’s problems of AI?</a></li>
+      </ul>
+    </footer>
+  </div>
+  <script>
+    const milestones = [
+    {
+        "num": "01",
+        "category": "math-classical",
+        "categoryLabel": "Mathematics · Classical",
+        "statusType": "ok",
+        "statusLabel": "Established by Community",
+        "title": "Combinatorics, Graph Theory, Number Theory & Open Problem Culture — Erdős Pál",
+        "problem": "A vast body of open questions and conjectures across combinatorics, graph theory, Ramsey theory, number theory, and discrete geometry—including progression-free sets, sumsets, and equidistant point pairs—compiled in the Erdős problems catalogue (around 1,100+ problems).",
+        "method": "Probabilistic method (proving existence via positive probability without explicit construction), constructive combinatorics, extensive international coauthorship, and monetary prizes for solutions to specific open problems.",
+        "details": [
+            "Demonstrated that probabilistic arguments can prove the existence of mathematical structures when direct algebraic or combinatorial constructions remain out of reach.",
+            "Established a durable open-problem tradition that now serves as both a benchmark and a testing ground for mathematicians and reasoning AI systems (including formalization repositories and links to OEIS)."
+        ],
+        "challenges": [
+            "Many Erdős conjectures remain unresolved and require substantially new structural ideas beyond elementary search.",
+            "When evaluating AI solutions on Erdős problems, it is critical to verify the exact problem statement and prior literature."
+        ],
+        "startDate": "1930s (early papers in Budapest and Cambridge)",
+        "pubDate": "1934–1996 (series of papers and problem lists, including the 1997 paper \"Some of my favourite problems on various topics in combinatorics\")",
+        "venue": "Annals of Mathematics, Journal of Combinatorial Theory, Discrete Mathematics, erdosproblems.com",
+        "participants": "Erdős Pál and numerous coauthors (including Alfréd Rényi, Turán Pál, Ronald Graham); in 2025–2026: Thomas Bloom, Terence Tao, the Erdős problems catalogue, and Gemini Deep Think / Aletheia",
+        "reviewers": "International combinatorics and number theory community; in 2025–2026: coauthors, formalizers, and experts auditing AI solutions to open problems",
+        "references": [
+            {
+                "label": "Erdős Problems Catalogue (erdosproblems.com)",
+                "url": "https://www.erdosproblems.com/"
+            },
+            {
+                "label": "Problem 333 (zero-density sets and B + B)",
+                "url": "https://www.erdosproblems.com/333"
+            },
+            {
+                "label": "Problem 728 (divisibility of factorials)",
+                "url": "https://www.erdosproblems.com/728"
+            },
+            {
+                "label": "Problem 1102 (sequences and squarefree numbers)",
+                "url": "https://www.erdosproblems.com/1102"
+            },
+            {
+                "label": "Quanta Magazine (Aug 3, 2026): Why the Legendary Erdős Problems Are Falling to AI",
+                "url": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/"
+            },
+            {
+                "label": "Xena Project (Dec 5, 2025): Formalization of Erdős problems",
+                "url": "https://xenaproject.wordpress.com/2025/12/05/formalization-of-erdos-problems/"
+            },
+            {
+                "label": "Google DeepMind: Gemini Deep Think & Erdős problems evaluation (Feb 2026)",
+                "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+            }
+        ],
+        "note": "Erdős Pál's legacy connects twentieth-century collaborative mathematics with modern evaluation of AI systems on concrete open questions in combinatorics and number theory."
+    },
+    {
+        "num": "02",
+        "category": "physics-nonlinear",
+        "categoryLabel": "Physics · Nonlinearity",
+        "statusType": "ok",
+        "statusLabel": "Classic Result & Evolving Theory",
+        "title": "Recurrence and Thermalization in Nonlinear Lattices — Fermi–Pasta–Ulam–Tsingou (FPUT)",
+        "problem": "Why does a one-dimensional chain of coupled nonlinear oscillators initialized in a low-frequency mode fail to thermalize rapidly (equipartition energy across modes) and instead exhibit quasi-periodic recurrences?",
+        "method": "Numerical experiments on the MANIAC I computer at Los Alamos, followed by analytical developments via solitons (the Korteweg–de Vries, KdV, equation), metastability, and long-time thermalization bounds.",
+        "details": [
+            "Challenged the naive expectation that weak nonlinearity automatically ensures rapid thermalization and energy equipartition in lattices.",
+            "Stimulated soliton theory, integrable nonlinear waves, and studies of long-lived metastability in statistical mechanics."
+        ],
+        "challenges": [
+            "Coherent wave structures and recurrences dominate on intermediate timescales, whereas full thermalization can emerge over much longer intervals.",
+            "Historical scholarship has clarified computational details and Mary Tsingou's role in the MANIAC I runs."
+        ],
+        "startDate": "Summer 1953 (programming and numerical runs on MANIAC I)",
+        "pubDate": "May 1955 (Los Alamos technical report LA-1940, with Mary Tsingou)",
+        "venue": "Los Alamos Scientific Laboratory Report LA-1940 (1955)",
+        "participants": "Enrico Fermi, John Pasta, Stanisław Ulam, Mary Tsingou; later theorists: Norman Zabusky, Martin Kruskal, and nonlinear wave researchers",
+        "reviewers": "Statistical physics, dynamical systems, and nonlinear wave communities; subsequent refinements on thermalization timescales and project history",
+        "references": [
+            {
+                "label": "Semantic Scholar: Studies of nonlinear problems (Los Alamos Report LA-1940, 1955)",
+                "url": "https://www.semanticscholar.org/paper/Studies-of-nonlinear-problems-i-Fermi-Pasta/7ebf72bacae98e062f28f21bc07f530069f2823d"
+            },
+            {
+                "label": "Wikipedia (IT): Problema di Fermi-Pasta-Ulam-Tsingou (lattice equations, KdV limit, and references)",
+                "url": "https://it.wikipedia.org/wiki/Problema_di_Fermi-Pasta-Ulam-Tsingou"
+            }
+        ],
+        "note": "A benchmark example in physics where numerical experimentation uncovered unexpected coherent structure rather than immediate ergodic mixing."
+    },
+    {
+        "num": "03",
+        "category": "math-classical",
+        "categoryLabel": "Mathematics · Theorem",
+        "statusType": "ok",
+        "statusLabel": "Proved (1994/1995)",
+        "title": "Fermat's Last Theorem",
+        "problem": "Prove that the equation x^n + y^n = z^n has no solutions in positive integers for any integer n > 2.",
+        "method": "Reduction via Frey elliptic curves to modularity of semistable elliptic curves (building on Ken Ribet's proof of the epsilon conjecture), Galois deformation theory, and modularity lifting methods.",
+        "details": [
+            "Linked a classical Diophantine problem with deep machinery in modern arithmetic geometry and automorphic forms.",
+            "Showed how rigorous peer review surfaces subtle gaps in complex multi-stage proofs."
+        ],
+        "challenges": [
+            "The initial 1993 proof draft contained a gap in the Euler system argument.",
+            "Collaborative work involving Richard Taylor resolved the gap and led to full publication after peer review in 1995."
+        ],
+        "startDate": "1986 (following Ken Ribet's proof of the epsilon conjecture); focused work by Andrew Wiles from 1986/1987",
+        "pubDate": "May 1995 (after resolving the proof gap between late 1993 and autumn 1994)",
+        "venue": "Annals of Mathematics, Vol. 141, No. 3 (1995)",
+        "participants": "Andrew Wiles; in resolving the gap: Richard Taylor",
+        "reviewers": "Annals of Mathematics referees (including Nick Katz and specialists in elliptic curves and Galois representations)",
+        "references": [],
+        "note": "A model of scientific self-correction: finding a subtle error in 1993 led to a thorough fix and a verified proof rather than premature acceptance."
+    },
+    {
+        "num": "04",
+        "category": "math-classical",
+        "categoryLabel": "Mathematics · Topology",
+        "statusType": "ok",
+        "statusLabel": "Confirmed (2006)",
+        "title": "Poincaré Conjecture and Thurston Geometrization — Grigori Perelman",
+        "problem": "Prove that every simply connected closed three-dimensional manifold is homeomorphic to the three-sphere S^3 within William Thurston's geometrization program.",
+        "method": "Ricci flow with surgery, Perelman's monotonicity formulas (including the W-entropy functional), and reduced-volume estimates to control singularities and geometric decomposition.",
+        "details": [
+            "Overcame a central analytical obstacle in Richard Hamilton's Ricci flow program by controlling finite-time singularities.",
+            "Achieved through deep geometric analysis without relying on automated proof checkers."
+        ],
+        "challenges": [
+            "Presented as a series of preprints rather than through a conventional journal submission and refereeing cycle.",
+            "Required years of careful independent checking by multiple groups of experts."
+        ],
+        "startDate": "Mid-to-late 1990s (building on Richard S. Hamilton's Ricci flow program)",
+        "pubDate": "November 2002 – July 2003 (three preprints: math.DG/0211159, math.DG/0303109, math.DG/0307245)",
+        "venue": "arXiv.org (no traditional journal paper; Clay Mathematics Institute prize declined)",
+        "participants": "Grigori Perelman (building on work by Richard S. Hamilton and William Thurston)",
+        "reviewers": "Independent geometric analysis teams: Bruce Kleiner and John Lott; Huai-Dong Cao and Xi-Ping Zhu; John Morgan and Gang Tian",
+        "references": [],
+        "note": "Illustrates how labor-intensive human verification of long analytical proofs can be, motivating interest in formal proof assistants."
+    },
+    {
+        "num": "05",
+        "category": "physics-nonlinear",
+        "categoryLabel": "Physics · Chaos & Turbulence",
+        "statusType": "ok",
+        "statusLabel": "Active Research Program",
+        "title": "Spontaneous Stochasticity and Nonlinear Dynamics — Alexei A. Mailybaev",
+        "problem": "Do trajectory unpredictability and non-uniqueness persist in the singular limit (as viscosity, small noise, or regularization vanishes) in systems with singularities, instabilities, or turbulent cascades?",
+        "method": "Singular-limit analysis, renormalization-group and scaling methods, numerical simulations, and phase-space geometry (including investigations of butterfly-like sensitivity and model validity regimes).",
+        "details": [
+            "Distinguishes classical deterministic chaos (sensitive dependence on initial conditions for a fixed dynamics) from spontaneous stochasticity in the vanishing-regularization limit.",
+            "Expands in 2025–2026 works on renormalization-group structure, 3D Weierstrass–ABC flows, and fluctuating Navier–Stokes equations."
+        ],
+        "challenges": [
+            "Rigorous results in idealized or hydrodynamic models should not be equated with macroeconomic or geopolitical crises without separate justification.",
+            "Popular summaries often compress subtle singular-limit physics into loose metaphors."
+        ],
+        "startDate": "2010s (development of research on nonlinear dynamics, singularities, and spontaneous stochasticity at IMPA and with collaborators)",
+        "pubDate": "2010s – November 2026 (including arXiv:2602.24221 in Feb 2026, Nonlinearity 2026, and Phil. Trans. R. Soc. A in 2026)",
+        "venue": "Nonlinearity, Philosophical Transactions of the Royal Society A, arXiv.org, international conferences and research institutes",
+        "participants": "Alexei A. Mailybaev (IMPA), Luca Moriconi, A. Barlet, A. Chemineau, B. Dubrulle, E. Ortiz, C. S. Campolina",
+        "reviewers": "Dynamical systems, fluid mechanics, and statistical physics communities; critical scrutiny of cross-disciplinary analogies",
+        "references": [
+            {
+                "label": "arXiv:2602.24221 — Renormalization-group perspective on spontaneous stochasticity (Feb 27, 2026)",
+                "url": "https://arxiv.org/abs/2602.24221"
+            },
+            {
+                "label": "Phil. Trans. R. Soc. A (2026) — Spontaneous stochasticity in the fluctuating Navier–Stokes equations",
+                "url": "https://royalsocietypublishing.org/rsta/article/384/2325/20250031/482662/Spontaneous-stochasticity-in-the-fluctuating"
+            },
+            {
+                "label": "Alexei A. Mailybaev — Spontaneous Stochasticity in Turbulence (course notes, IMPA)",
+                "url": "https://alexei.impa.br/data/_uploaded/file/courses/SpSt_LNCC.pdf"
+            }
+        ],
+        "note": "An important methodological touchstone: rigorous physics of instabilities and singular limits clarifies predictability limits in physical systems while warning against careless metaphor transfer."
+    },
+    {
+        "num": "06",
+        "category": "verification-audit",
+        "categoryLabel": "Verification · Counterexample",
+        "statusType": "err",
+        "statusLabel": "Refuted Under Scrutiny",
+        "title": "Claimed Global Existence of Strong Solutions to 3D Navier–Stokes — Mukhtarbay Otelbaev",
+        "problem": "Global existence and smoothness of strong solutions to the three-dimensional Navier–Stokes equations—one of the seven Millennium Prize Problems.",
+        "method": "Constructing a chain of functional and integral estimates aimed at establishing global a priori bounds.",
+        "details": [
+            "Attracted wide media and public attention in late 2013 and early 2014.",
+            "Detailed examination by specialists uncovered critical logical gaps, flawed bounds, and invalid steps (including counterexamples and broken inequalities)."
+        ],
+        "challenges": [
+            "Dense technical notation and long chains of estimates can obscure errors on a casual read.",
+            "Domain specialists are indispensable for identifying fatal flaws in intricate PDE arguments."
+        ],
+        "startDate": "Early 2010s",
+        "pubDate": "Late 2013 – early 2014",
+        "venue": "Mathematical Journal (Institute of Mathematics and Mathematical Modeling, Almaty)",
+        "participants": "Mukhtarbay Otelbaev",
+        "reviewers": "Specialists in Navier–Stokes equations and nonlinear PDEs (identified critical estimation flaws, invalid steps, and counterexamples)",
+        "references": [],
+        "note": "A cautionary precedent for high-profile claims on difficult PDEs—whether drafted by a human author or with AI assistance."
+    },
+    {
+        "num": "07",
+        "category": "ai-discovery",
+        "categoryLabel": "AI · Program Search",
+        "statusType": "ok",
+        "statusLabel": "Published in Nature",
+        "title": "FunSearch: Evolutionary Program Search for Cap Sets and Combinatorics",
+        "problem": "Finding larger sets of points with no three in a line/progression (the cap set problem) and stronger constructions in combinatorial optimization and packing.",
+        "method": "Evolutionary search over programs generated by a large language model (PaLM 2) paired with an automated evaluator that scores and selects candidate code.",
+        "details": [
+            "Generated constructive programs rather than merely guessing answers or unverified prose.",
+            "Discovered new cap set constructions and improved bounds on several finite cases."
+        ],
+        "challenges": [
+            "Relies on a clear, fast automated scoring function, making it best suited to problems with computable candidate verification.",
+            "Program search complements rather than replaces conceptual theory and general asymptotic proofs."
+        ],
+        "startDate": "2023",
+        "pubDate": "December 14, 2023",
+        "venue": "Nature, Vol. 623, pp. 499–503 (2023)",
+        "participants": "Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Matej Balog, Pushmeet Kohli, Alhussein Fawzi, and coauthors (Google DeepMind); FunSearch (PaLM 2)",
+        "reviewers": "Nature peer reviewers and combinatorics specialists (including public analyses by Jordan Ellenberg and Terence Tao)",
+        "references": [
+            {
+                "label": "Google DeepMind: FunSearch overview and announcement (Dec 14, 2023)",
+                "url": "https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/"
+            }
+        ],
+        "note": "A landmark demonstration of pairing a language model with an executable verifier to produce new mathematical constructions."
+    },
+    {
+        "num": "08",
+        "category": "verification-audit",
+        "categoryLabel": "AI & Formal Proof",
+        "statusType": "ok",
+        "statusLabel": "Verified in Lean 4",
+        "title": "AlphaProof and AlphaGeometry 2: International Mathematical Olympiad (IMO) Level",
+        "problem": "Automated construction of formally verified proofs for challenging competition problems in algebra, number theory, combinatorics, and geometry.",
+        "method": "Reinforcement learning in the Lean 4 proof assistant (AlphaProof) combined with a symbolic geometry engine and language model (AlphaGeometry 2).",
+        "details": [
+            "Every proof step is checked by Lean 4's formal kernel, ruling out informal logical leaps in the machine-checked output.",
+            "Reached silver-medal level on IMO 2024 problems through specialized reasoning components."
+        ],
+        "challenges": [
+            "Formal proof search in Lean 4 requires substantial compute and search time.",
+            "Olympiad problems feature known technique families and bounded reasoning scope compared with open research problems."
+        ],
+        "startDate": "2023–2024",
+        "pubDate": "July 2024 (IMO 2024 silver-medal performance) and February 2025 / November 2025 (AlphaGeometry 2 and AlphaProof publications)",
+        "venue": "Google DeepMind Technical Report / Blog (July 2024); Science (2025); Nature (Nov 2025 on AlphaProof methodology)",
+        "participants": "Google DeepMind teams (including Thomas Hubert, Trieu H. Trinh, Quoc V. Le, and coauthors); AlphaProof, AlphaGeometry 2, Gemini, Lean 4",
+        "reviewers": "IMO 2024 grading/coordination context and formal checking by the Lean 4 kernel",
+        "references": [
+            {
+                "label": "Google DeepMind: AI achieves silver-medal standard solving IMO problems (July 2024 / Nov 2025 update)",
+                "url": "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"
+            }
+        ],
+        "note": "Established formal verification in Lean 4 as a high trust standard for AI proofs on demanding contest problems."
+    },
+    {
+        "num": "09",
+        "category": "verification-audit",
+        "categoryLabel": "Benchmark & Evaluation",
+        "statusType": "warn",
+        "statusLabel": "Active Evaluation",
+        "title": "FrontierMath: Research-Level Mathematical Reasoning Benchmark",
+        "problem": "Measuring AI models' ability to solve previously unpublished, non-trivial problems across algebraic geometry, number theory, analysis, and combinatorics.",
+        "method": "Expert-authored original problems with training-data contamination controls and automated/expert grading.",
+        "details": [
+            "Captured rapid gains on problems substantially harder than standard olympiad benchmarks.",
+            "Became a key reference point across frontier AI labs (OpenAI, Google DeepMind, Anthropic)."
+        ],
+        "challenges": [
+            "High benchmark scores do not equate to autonomously building large research programs or proving major conjectures.",
+            "Grading protocols and complex answers require ongoing expert oversight."
+        ],
+        "startDate": "2024",
+        "pubDate": "December 2024 (initial release and report) — updates in 2025–2026",
+        "venue": "Epoch AI (benchmark report and documentation, arXiv:2411.04872)",
+        "participants": "Epoch AI (including Elliot Glazer and coauthors), 60+ mathematician problem authors; evaluated models from OpenAI, Google DeepMind, Anthropic",
+        "reviewers": "Mathematician reviewers and the Epoch AI team (including methodology discussions involving Terence Tao)",
+        "references": [
+            {
+                "label": "arXiv:2411.04872 — FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI",
+                "url": "https://arxiv.org/abs/2411.04872"
+            }
+        ],
+        "note": "Showcased rapid progress on demanding technical tasks while preserving the essential role of human mathematical judgment in interpreting results."
+    },
+    {
+        "num": "10",
+        "category": "ai-discovery",
+        "categoryLabel": "AI · Algorithms & Open Problems",
+        "statusType": "ok",
+        "statusLabel": "Expansion & GA in 2026",
+        "title": "AlphaEvolve, Gemini Deep Think, and Aletheia: Ramsey Bounds, Matrix Multiplication & Open Problems",
+        "problem": "Discovering improved algorithms (including matrix multiplication complexity exponents and gadgets), mathematical constructions (such as lower bounds for Ramsey numbers), and progress on open problems from the Erdős problems catalogue.",
+        "method": "Evolutionary coding agent AlphaEvolve and reasoning agent Aletheia powered by Gemini Deep Think, combining hypothesis generation, automated evaluators, computation, and proof drafts alongside researchers.",
+        "details": [
+            "In February 2026, Google DeepMind reported progress using Gemini Deep Think and Aletheia on open problems from the Erdős problems database and scientific tasks.",
+            "From May through November 2026, AlphaEvolve reached general availability on Google Cloud (July 9, 2026), helped improve nine lower bounds for classical Ramsey numbers and matrix multiplication results, and was used alongside Deep Think and AlphaProof on Kakeya constructions over finite fields."
+        ],
+        "challenges": [
+            "Evaluator design is critical: incomplete or imprecise checks can allow plausible-looking candidates to game criteria.",
+            "Independent observers have noted reference inaccuracies in AI drafts and emphasized expert review of rigor and novelty."
+        ],
+        "startDate": "2024–2025",
+        "pubDate": "May 14, 2025 (AlphaEvolve); February 11, 2026 (Gemini Deep Think & Aletheia); July – November 2026 (Google Cloud GA, Ramsey & matrix bounds)",
+        "venue": "Google DeepMind Technical Reports / Blog, Google Cloud, verification repositories on GitHub, arXiv.org",
+        "participants": "Google DeepMind researchers (including Ansh Nagda, Prabhakar Raghavan, Abhradeep Thakurta, and coauthors); AlphaEvolve, Gemini Deep Think, Aletheia, AlphaProof",
+        "reviewers": "Mathematician coauthors, automated evaluators, Lean formalization checks, and peer reviewers",
+        "references": [
+            {
+                "label": "Google DeepMind: Accelerating mathematical and scientific discovery with Gemini Deep Think (Feb 11, 2026)",
+                "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+            },
+            {
+                "label": "AlphaEvolve overview & 2026 milestones (updated Nov 22, 2026)",
+                "url": "https://www.effortlessmath.com/blog/alphaevolve-explained/"
+            },
+            {
+                "label": "Google DeepMind research portal (Nov 2026 updates)",
+                "url": "https://deepmind.google/"
+            }
+        ],
+        "note": "Illustrates AI systems acting as strong accelerators for computation, constructions, and proof drafts when anchored by reliable evaluators and expert scrutiny."
+    },
+    {
+        "num": "11",
+        "category": "math-classical",
+        "categoryLabel": "Mathematics · Hilbert Problem",
+        "statusType": "warn",
+        "statusLabel": "Active Scrutiny & Follow-Up (Autumn 2026)",
+        "title": "Hilbert's Tenth Problem over the Rationals (ℚ) and Subsequent Number Theory Work",
+        "problem": "Is there an algorithm that, given an arbitrary polynomial with integer coefficients, decides whether it has a solution in rational numbers Q (following the 1970 undecidability proof over Z)?",
+        "method": "A 62-page undecidability argument over Q using number-theoretic and algebraic reductions developed with AI tools, followed in October–November 2026 by papers on remaining unknown cases and extensions to number fields.",
+        "details": [
+            "Hilbert posed the tenth problem in 1900; undecidability over Z was proved in 1970 (Yuri Matiyasevich, building on Martin Davis, Hilary Putnam, and Julia Robinson).",
+            "Following the OpenAI Math preprint on Q (Sept/Oct 2026), Zhi-Wei Sun posted \"86 unknowns for Hilbert’s tenth problem over the rationals\" (arXiv:2610.20691, Oct 2026), and \"On Hilbert’s tenth problem for number fields\" appeared in November 2026 (arXiv:2611.24748)."
+        ],
+        "challenges": [
+            "Multi-step Diophantine and arithmetic-geometry reductions require thorough independent checking by specialists.",
+            "Broad community consensus and formalization milestones remain key conditions for lasting acceptance."
+        ],
+        "startDate": "Hilbert's problem (1900); undecidability over Z (1970); AI-assisted work (2025–2026)",
+        "pubDate": "September 24 / October 6, 2026 (OpenAI Math preprint); October 2026 (arXiv:2610.20691); November 19, 2026 (arXiv:2611.24748)",
+        "venue": "OpenAI Math Explorer preprint, arXiv.org, and number theory literature",
+        "participants": "OpenAI Math Explorer team and OpenAI reasoning models; Zhi-Wei Sun; number-field researchers",
+        "reviewers": "Diophantine geometry, logic, and number theory community",
+        "references": [
+            {
+                "label": "OpenAI Math Preprint: Hilbert’s tenth problem over the rational numbers",
+                "url": "https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-September-24-2026/README.md"
+            },
+            {
+                "label": "arXiv:2610.20691v2 — 86 unknowns for Hilbert’s tenth problem over the rationals (Oct 2026)",
+                "url": "https://arxiv.org/html/2610.20691v2"
+            },
+            {
+                "label": "arXiv:2611.24748v1 — On Hilbert’s tenth problem for number fields (Nov 19, 2026)",
+                "url": "https://arxiv.org/html/2611.24748v1"
+            }
+        ],
+        "note": "A prominent example of AI-assisted work on a classical Hilbert problem sparking follow-up number-theory studies on Diophantine equations and number fields."
+    },
+    {
+        "num": "12",
+        "category": "physics-nonlinear",
+        "categoryLabel": "Physics · Fluids & Axiomatics",
+        "statusType": "ok",
+        "statusLabel": "Major Mathematical Physics Milestone",
+        "title": "Deriving Fluid Equations from Microscopic Particle Dynamics (Hilbert's 6th Problem & Fluids)",
+        "problem": "Rigorous derivation of macroscopic continuum equations (Euler and Navier–Stokes) from microscopic dynamics of many interacting particles, alongside studies of singularities and turbulence.",
+        "method": "Asymptotic analysis of long-time kinetic and microscopic hard-sphere dynamics, complemented in applied physics by numerical simulations and machine learning.",
+        "details": [
+            "Directly addresses the passage from particles to fluid equations within David Hilbert's sixth problem on axiomatizing physics.",
+            "Shows that foundational breakthroughs in rigorous mathematical physics still rely on deep analytical machinery, with AI playing a supporting role."
+        ],
+        "challenges": [
+            "Strict scaling regimes, domains, and time horizons in rigorous theorems differ from complex real-world turbulent flows.",
+            "Numerical approximations and ML surrogates must be clearly distinguished from rigorously proved theorems."
+        ],
+        "startDate": "Hilbert's 6th problem (1900); major hydrodynamic-limit results in the 2020s (including the 2025 derivation)",
+        "pubDate": "March 2025 (arXiv:2503.01800) and related mathematical physics works in 2025–2026",
+        "venue": "Leading mathematical physics and analysis journals, arXiv.org",
+        "participants": "Yu Deng, Zaher Hani, Xiao Ma, and mathematical physics researchers",
+        "reviewers": "Kinetic theory, Navier–Stokes, and statistical physics communities",
+        "references": [
+            {
+                "label": "arXiv:2503.01800 — Yu Deng, Zaher Hani, Xiao Ma: Hilbert’s sixth problem: derivation of fluid equations via Boltzmann’s kinetic theory (Mar 2025)",
+                "url": "https://arxiv.org/abs/2503.01800"
+            }
+        ],
+        "note": "A reminder that deep mathematical analysis remains decisive in the foundations of physics even as computational tools expand."
+    },
+    {
+        "num": "13",
+        "category": "physics-nonlinear",
+        "categoryLabel": "Physics · Quantum, Gravity & Experiments",
+        "statusType": "warn",
+        "statusLabel": "Active Advances & Debate (2025–2026)",
+        "title": "AI in Theoretical Physics, Cosmic String Gravitational Waves, Experiment Design & Formalization",
+        "problem": "Obtaining exact analytical solutions in theoretical physics (including the gravitational radiation power spectrum of cosmic strings), designing new physics experiments and detectors, and formalizing physical claims for reliability.",
+        "method": "Neuro-symbolic search and tree search with numerical feedback (Gemini Deep Think + Tree Search for Gegenbauer polynomial expansions), discrete-continuous experimental optimization (Nature, Sept 2026), and formalization in Lean (Mathlib / Physlib, Oct 2026).",
+        "details": [
+            "In March 2026, a neuro-symbolic system built on Gemini Deep Think with tree search and numerical feedback derived exact analytical solutions for the gravitational radiation power spectrum of cosmic strings (arXiv:2603.04735).",
+            "In September 2026, a Nature review (Klimesch, Arlt, Ruiz-Gonzalez, Krenn et al., Nature 657, 47–58) synthesized AI's shift from parameter tuning toward designing novel physics experiments, photonic setups, and gravitational-wave detector topologies.",
+            "In October 2026, arXiv:2610.14059 (\"The Future of AI-assisted Physics\") focused on formally verifying and reusing AI-assisted physics results via libraries such as Mathlib and Physlib."
+        ],
+        "challenges": [
+            "Data-trained models can fit training distributions well while violating physical invariants, symmetries, or accuracy outside them.",
+            "Physical validity requires reproducibility, checking singularities and limiting regimes, and formal or expert verification."
+        ],
+        "startDate": "Late 2010s – 2024–2026",
+        "pubDate": "2024 – October / November 2026 (including arXiv:2603.04735 in Mar 2026, Nature 657 in Sept 2026, and arXiv:2610.14059 in Oct 2026)",
+        "venue": "Nature, arXiv.org (cs.AI, hep-ph, physics), theoretical and experimental physics journals and laboratories",
+        "participants": "Theoretical and experimental physics groups (including Mario Krenn's group at MPI for the Science of Light), AI teams (Google DeepMind, CMU)",
+        "reviewers": "Theoretical physicists, experimentalists, Nature reviewers, and the formal verification community",
+        "references": [
+            {
+                "label": "arXiv:2603.04735 (Mar 6, 2026): Solving an Open Problem in Theoretical Physics using AI-Assisted (cosmic string spectrum)",
+                "url": "https://arxiv.org/pdf/2603.04735"
+            },
+            {
+                "label": "Nature 657, 47–58 (Sept 2, 2026) / overview of Klimesch, Arlt, Ruiz-Gonzalez, Krenn et al.: AI Designs Physics Experiments",
+                "url": "https://explainx.ai/blog/nature-ai-designing-physics-experiments-2026"
+            },
+            {
+                "label": "arXiv:2610.14059v1 (Oct 6, 2026): The Future of AI-assisted Physics: Discovering, Verifying and Organizing Results via Formalization",
+                "url": "https://arxiv.org/html/2610.14059v1"
+            },
+            {
+                "label": "Google DeepMind: Gemini Deep Think across mathematics, physics, and computer science (Feb 11, 2026)",
+                "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+            }
+        ],
+        "note": "By late 2026, AI-assisted physics reports move beyond simple surrogates toward analytical derivations in theoretical physics, novel experimental designs, and formal verification of physical claims."
+    },
+    {
+        "num": "14",
+        "category": "ai-discovery",
+        "categoryLabel": "AI · Foundations of AI",
+        "statusType": "warn",
+        "statusLabel": "Conceptual Research Agenda (2026)",
+        "title": "Framing 'Hilbert's Problems of AI' and Boundaries of Generative Reasoning",
+        "problem": "Which foundational theoretical and empirical questions govern reasoning, generalization, formal reliability, and scientific discovery in artificial intelligence systems?",
+        "method": "Organizing open foundational questions in the spirit of David Hilbert's 1900 problem list, linking benchmarks, learning theory, and formal verification.",
+        "details": [
+            "In March 2026, survey and agenda papers proposed \"Hilbert's problems of AI\" to structure a long-term scientific program.",
+            "Helps separate substantive scientific problems (reliability, verification, out-of-distribution robustness) from short-term test hype."
+        ],
+        "challenges": [
+            "AI theory currently connects empirical scaling laws and specialized theoretical models rather than operating inside a single closed axiomatic system.",
+            "Evaluation requires benchmarks resistant to memorization and shortcut exploits."
+        ],
+        "startDate": "2024–2025",
+        "pubDate": "March 31, 2026 (\"What would be Hilbert’s problems of AI?\" and related discussions)",
+        "venue": "OpenReview, arXiv.org preprints, and AI foundations reviews",
+        "participants": "Researchers in AI foundations, machine learning, and formal methods",
+        "reviewers": "AI researchers, mathematicians, and formal verification experts",
+        "references": [
+            {
+                "label": "OpenReview (Mar 31, 2026): What would be Hilbert’s problems of AI?",
+                "url": "https://openreview.net/pdf/b1dd7b75e053316876f0dd17bb091621192e5e5c.pdf"
+            }
+        ],
+        "note": "Shifts focus from short-term leaderboards toward foundational scientific questions of reliability and reasoning in AI."
+    },
+    {
+        "num": "15",
+        "category": "verification-audit",
+        "categoryLabel": "Audit · Formalization & Lean 4",
+        "statusType": "warn",
+        "statusLabel": "Size Reduction & Checks Ongoing (Nov 2026)",
+        "title": "November 2026 Lean 4 Claims (Riemann Hypothesis & 3D Navier–Stokes) and Community Audit",
+        "problem": "Checking large machine-verified Lean artifacts and AI-assisted proofs on major conjectures—specifically Levent Alpöge's Riemann hypothesis proof in Lean (~17 million lines initially, later reduced/compressed) posted November 20, 2026, and T. Buckmaster and L. Alpöge's blowup proof for unforced 3D Navier–Stokes (~600k lines of Lean) posted in November 2026—while auditing mathematical meaning beyond compilation.",
+        "method": "Multi-stage Lean 4 kernel verification, checking statements and comparators against standard Mathlib definitions (such as RiemannHypothesis), inspecting reduced versions, and conducting substantive mathematical review of the arguments.",
+        "details": [
+            "On November 20, 2026, Levent Alpöge posted a short note and a Lean proof of the Riemann hypothesis (~17 million lines) developed with Claude; on November 21, Lean FRO and the Mathlib Initiative reported confidence in verification under formal-checking criteria, and on November 26 Andrew Sutherland checked reduced versions of 300,000 and 76,000 lines.",
+            "Substantial code-size reduction (from ~17 million lines down to hundreds and tens of thousands of lines) markedly lowers the computational and time cost of recompilation and independent audit, though a final mathematical verdict and community consensus (distinct from code reduction itself) require thorough substantive scrutiny.",
+            "On the same day (November 20, 2026), T. Buckmaster and L. Alpöge posted a proof of finite-time blowup for unforced 3D Navier–Stokes with a Lean library (~600k lines), prompting active discussion among mathematicians and the Lean community (reflected in arXiv:2611.29811 and lean4.dev)."
+        ],
+        "challenges": [
+            "Sharp line-count reductions speed up checking, but by themselves do not replace auditing definitions, comparators, and mathematical content—nor do they mean the conjecture's truth is already settled across the whole community.",
+            "Lean kernel acceptance confirms formal verification of the stated claim, while mathematicians continue to examine conceptual clarity, exposition, absence of hidden statement assumptions, and implications."
+        ],
+        "startDate": "2024–2026 (AI formalization and AI-assisted mathematical research)",
+        "pubDate": "November 20 – 26, 2026",
+        "venue": "lean4.dev, Lean FRO / Mathlib / Wikipedia logs, arXiv:2611.29811 (Nov 22, 2026)",
+        "participants": "Levent Alpöge, T. Buckmaster, Claude (Anthropic), Lean FRO, Mathlib Initiative, Andrew Sutherland, Elliot Glazer, Thomas Bloom, and Lean and mathematics reviewers",
+        "reviewers": "Lean FRO, Mathlib Initiative, Andrew Sutherland, Elliot Glazer, Thomas Bloom, and analytic number theory and PDE specialists",
+        "references": [
+            {
+                "label": "lean4.dev (Nov 20, 2026): The Riemann Hypothesis — a claimed proof, delivered in Lean",
+                "url": "https://lean4.dev/proofs/riemann-hypothesis-claim"
+            },
+            {
+                "label": "Wikipedia: Alpöge’s proof of the Riemann hypothesis (verification timeline Nov 20–26, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis"
+            },
+            {
+                "label": "arXiv:2611.29811v1 (Nov 22, 2026): Notes on Generative AI for Mathematical Research",
+                "url": "https://arxiv.org/html/2611.29811v1"
+            }
+        ],
+        "note": "A telling inflection point in November 2026: formalizations of major conjectures in Lean spanning hundreds of thousands to millions of lines are being checked and debated in real time, making both formal comparators and substantive mathematical review indispensable."
+    },
+    {
+        "num": "16",
+        "category": "verification-audit",
+        "categoryLabel": "Synthesis · Research Workflow",
+        "statusType": "ok",
+        "statusLabel": "Established Verification Practice",
+        "title": "Hybrid Model: AI as Search & Computation Accelerator + Independent Expert / Formal Audit",
+        "problem": "How to combine the speed, search breadth, and code, derivation, and formal-draft generation of modern AI systems with rigorous standards of mathematical and physical validity?",
+        "method": "Clear division of labor: AI systems generate constructions, proof candidates, algorithms, and formal drafts, while domain experts and verification tools (Lean 4 / Mathlib, comparators, and referees) verify correctness and scientific significance.",
+        "details": [
+            "Harnesses AI strengths in search, symbolic/numerical manipulation, and draft formalization without treating unverified output as established truth.",
+            "Draws on lessons from classical theorem checking, refuted claims, and formal proof ecosystems like Lean 4 and Mathlib."
+        ],
+        "challenges": [
+            "Incomplete checks, flawed evaluators, fabricated citations, or sensational headlines can create an illusion of progress.",
+            "Requires discipline in distinguishing proved theorems, useful conjectures, and unverified claims."
+        ],
+        "startDate": "2023–2024 (crystallizing alongside reasoning models and formal proof tools)",
+        "pubDate": "2024 – November 2026",
+        "venue": "Peer-reviewed journals, arXiv.org, Lean 4 / Mathlib formalization repositories, and scientific communities",
+        "participants": "Mathematicians, physicists, AI system builders, and formal verification communities",
+        "reviewers": "Independent referees, expert coauthors, and formal verification tools (Lean 4 / Mathlib)",
+        "references": [
+            {
+                "label": "arXiv:2611.29811v1 (Nov 22, 2026): Notes on Generative AI for Mathematical Research",
+                "url": "https://arxiv.org/html/2611.29811v1"
+            },
+            {
+                "label": "Google DeepMind: Accelerating mathematical and scientific discovery with Gemini Deep Think (Feb 11, 2026)",
+                "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+            }
+        ],
+        "note": "Across the entire timeline, search and generation tools evolve rapidly, while independent verification remains the bedrock of reliable science."
+    },
+    {
+        "num": "17",
+        "category": "verification-audit",
+        "categoryLabel": "PDEs · AI & Verification",
+        "statusType": "warn",
+        "statusLabel": "Preprints; peer review ongoing",
+        "title": "Navier–Stokes 2026: Blowup with Smooth Force (OpenAI) and Unforced Blowup (Buckmaster, Alpöge)",
+        "problem": "The Clay Millennium problem distinguishes four alternatives: (A), (B) — global smooth solutions with zero external force; (C), (D) — breakdown of smoothness for suitable smooth data and smooth external force (on ℝ³ and on the torus ℝ³/ℤ³).",
+        "method": "Construction of singular solutions using large-scale AI agent workflows and formalization in Lean 4; for the unforced case, numerical approximate solutions combined with perturbation theory.",
+        "details": [
+            "August 15–22, 2026: According to Buckmaster, his team obtained and Lean-checked blowup results for Boussinesq and Euler equations.",
+            "September 8, 2026: OpenAI announced blowup with a smooth external force (a 166-page preprint and Lean repository), addressing alternatives (C) and (D).",
+            "September 11, 2026: According to secondary reports, the Clay Mathematics Institute noted that the problem had \"apparently been settled\"; the prize has not been awarded and requires peer-reviewed publication plus at least two years of verification.",
+            "November 20, 2026: Buckmaster and Alpöge posted a claimed finite-time blowup without external force, accompanied by ~2,270 Lean files (~600k lines)."
+        ],
+        "challenges": [
+            "Dispute over priority, citation, draft sharing, and attribution, with differing accounts from the parties involved.",
+            "The unforced blowup claim has not yet been confirmed by independent experts; its numerical certificate is unpublished and checked outside Lean.",
+            "Critique (arXiv:2610.08144): the Lean translation of the OpenAI paper diverges in places from the natural-language text (using different estimates and arguments), though the critics do not claim the proof is false.",
+            "An unforced blowup would refute (A)/(B), whereas blowup with an external force does not settle the unforced case."
+        ],
+        "startDate": "August 2026",
+        "pubDate": "September 7–8 and November 20, 2026",
+        "venue": "Preprints and Lean 4 repositories",
+        "participants": "OpenAI; Tristan Buckmaster, Levent Alpöge, and coauthors",
+        "reviewers": "Clay Mathematics Institute (review procedure), Terence Tao (public commentary), PDE & Lean communities",
+        "references": [
+            {
+                "label": "Chronicle of the dispute and OpenAI announcement",
+                "url": "https://lilting.ch/en/articles/navier-stokes-openai-blowup-dispute"
+            },
+            {
+                "label": "The Decoder: Clay Mathematics Institute statement",
+                "url": "https://the-decoder.com/clay-mathematics-institute-says-the-navier-stokes-millennium-prize-problem-has-apparently-been-settled/"
+            },
+            {
+                "label": "Unforced Navier–Stokes blowup status",
+                "url": "https://www.nacionale.com/en/articles/has-navier-stokes-been-solved-unforced-blowup-alpoge-buckmaster-claim-millennium-prize"
+            },
+            {
+                "label": "arXiv:2610.08144 — Navier–Stokes Lost in Translation",
+                "url": "https://arxiv.org/pdf/2610.08144"
+            }
+        ],
+        "note": "Directly bears on the status of a Millennium Prize Problem: as of November 30, 2026, it is accurate to describe these results as claimed preprints rather than settled and accepted solutions."
+    },
+    {
+        "num": "18",
+        "category": "ai-discovery",
+        "categoryLabel": "AI · Olympiads",
+        "statusType": "warn",
+        "statusLabel": "Mixed official & self-reported grading",
+        "title": "IMO 2025–2026: From Silver Medal Standard to 42/42 Claims",
+        "problem": "Solve six new olympiad problems with complete proofs within competition rules (maximum score: 42 points).",
+        "method": "Natural-language reasoning models, agentic verification-and-revision loops, and (for some teams) formal proofs in Lean.",
+        "details": [
+            "2025: Gemini Deep Think achieved 35/42 (5 problems), officially graded by IMO coordinators within the 4.5-hour-per-round limit. An experimental OpenAI model also scored 35/42 as graded by three former medalists (unofficial).",
+            "2026 (Shanghai, July 15–16): According to secondary reports, organizers graded Celia (Huawei) and dots-note-3.0 (Xiaohongshu) at 42/42; among 666 human contestants, seven achieved a perfect score.",
+            "Other 42/42 results (including tests of Claude, GPT, Kimi, and AxiomProver) were self-evaluated; MechMath reported proofs of all six problems in both natural language and Lean."
+        ],
+        "challenges": [
+            "Official grading of final scripts does not audit the full system pipeline, compute budget, or degree of human intervention.",
+            "Repeated revision rounds and LLM judges make self-reported scores non-comparable across teams.",
+            "Saturation of the IMO as a benchmark does not equate to the ability to formulate and resolve open research problems."
+        ],
+        "startDate": "2025",
+        "pubDate": "July 2025 – July 2026",
+        "venue": "International Mathematical Olympiad (IMO); developer reports",
+        "participants": "Google DeepMind, OpenAI, Huawei, Xiaohongshu, and others",
+        "reviewers": "IMO coordinators (for official runs); independent and self-appointed graders",
+        "references": [
+            {
+                "label": "Google DeepMind: IMO 2025 gold-medal standard",
+                "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+            },
+            {
+                "label": "IMO 2026: official problems",
+                "url": "https://www.imo-official.org/problems/2026/"
+            },
+            {
+                "label": "Overview of IMO 2026 AI results",
+                "url": "https://xenospectrum.com/en/ai-achieves-perfect-score-math-olympiad-2026/"
+            },
+            {
+                "label": "Who graded what at IMO 2026",
+                "url": "https://www.digitalapplied.com/blog/imo-2026-perfect-scores-ai-benchmark-saturation"
+            },
+            {
+                "label": "MechMath: IMO 2026 progress",
+                "url": "https://mechmath.github.io/blogs/imo-2026-progress/"
+            }
+        ],
+        "note": "Illustrates the rapid saturation of competition benchmarks alongside the need for standardized protocols on compute, human hints, and grading."
+    },
+    {
+        "num": "19",
+        "category": "physics-nonlinear",
+        "categoryLabel": "Physics · Quantum Gravity & AI",
+        "statusType": "warn",
+        "statusLabel": "Preprint & Initial Scrutiny (Nov 2026)",
+        "title": "4D Non-Perturbative Quantum Gravity in Vacuum and Causal Diamonds — Venkatesa Chandrasekaran and GPT-6 Astra",
+        "problem": "Constructing a four-dimensional non-perturbative formulation of quantum gravity in vacuum (without matter) based on light rays, causal diamond boundaries, and a background-free path integral.",
+        "method": "Geometric analysis of light rays and causal diamonds paired with a background-free path-integral formulation, carried out with multi-month computational and derivation support from GPT-6 Astra (~400M tokens).",
+        "details": [
+            "In a 54-page preprint with appendices and 34 figures (November 25, 2026), the author claims to recover general relativity in the low-energy / classical limit, the Bekenstein–Hawking black hole entropy formula, and the logarithmic correction for large Schwarzschild black holes (compared with Ashoke Sen's result).",
+            "The preprint also claims finite expressions for several observables—including a two-graviton scattering amplitude—and finite-dimensionality of the Hilbert space associated with a bounded causal diamond.",
+            "Illustrates large-scale AI-assisted derivations in theoretical physics (~400 million tokens of GPT-6 Astra) alongside the continued need for independent mathematical and physical verification."
+        ],
+        "challenges": [
+            "The arXiv preprint is not peer-reviewed and is undergoing initial technical scrutiny by specialists.",
+            "A group of physicists led by David Gross was involved in checking the work; technical questions emerged shortly after posting, notably regarding a convergence step in the argument for finite-dimensionality of the Hilbert space.",
+            "The model treats pure vacuum gravity without matter and does not yet offer new testable observational or experimental predictions distinguishing it from rival approaches."
+        ],
+        "startDate": "2026 (multi-month collaboration with GPT-6 Astra)",
+        "pubDate": "November 25, 2026",
+        "venue": "arXiv.org (preprint, 54 pp. with appendices, 34 figures)",
+        "participants": "Venkatesa Chandrasekaran (OpenAI / Stanford-affiliated) and GPT-6 Astra (~400M tokens)",
+        "reviewers": "Preliminary review involving a group led by David Gross; technical scrutiny by quantum gravity specialists",
+        "references": [
+            {
+                "label": "arXiv.org — High Energy Physics - Theory & General Relativity preprints (hep-th / gr-qc)",
+                "url": "https://arxiv.org/archive/hep-th"
+            },
+            {
+                "label": "Wikipedia: List of unsolved problems in physics (quantum gravity & black hole entropy)",
+                "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"
+            }
+        ],
+        "note": "A telling late-November 2026 case study: large-scale deployment of a reasoning model (~400M tokens of GPT-6 Astra) on intricate quantum-gravity derivations meets rapid technical scrutiny of individual steps and the standard requirement of peer review."
+    }
+];
+    const categoryFilter = document.getElementById("categoryFilter");
+    const searchInput = document.getElementById("searchInput");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const matrixBody = document.getElementById("matrixBody");
+    const statsBar = document.getElementById("statsBar");
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function getStatusClass(type) {
+      if (type === "ok") return "status-ok";
+      if (type === "err") return "status-err";
+      return "status-warn";
+    }
+    function render() {
+      const cat = categoryFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = milestones.filter((item) => {
+        const matchCat = cat === "all" || item.category === cat;
+        const refText = item.references.map((r) => `${r.label} ${r.url}`).join(" ");
+        const hay = [
+          item.num,
+          item.title,
+          item.problem,
+          item.method,
+          ...item.details,
+          ...item.challenges,
+          item.startDate,
+          item.pubDate,
+          item.venue,
+          item.participants,
+          item.reviewers,
+          refText,
+          item.note
+        ].join(" ").toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchCat && matchQuery;
+      });
+      statsBar.textContent = `Showing ${filtered.length} of ${milestones.length} milestones`;
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `<div class="empty">No milestones match the current filter. Clear the search box or choose "All tracks".</div>`;
+        matrixBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#71717a;padding:24px;">No rows match the selected filter.</td></tr>`;
+        return;
+      }
+      cardsContainer.innerHTML = filtered.map((m, idx) => {
+        const refsHtml = m.references && m.references.length > 0
+          ? `<div class="sub-label">Sources and Links</div><ul class="ref-list">${m.references.map((r) => `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)}</a></li>`).join("")}</ul>`
+          : "";
+        const prevLink = idx > 0 ? `<a href="#card-${escapeHtml(filtered[idx - 1].num)}">← #${escapeHtml(filtered[idx - 1].num)}</a>` : `<span></span>`;
+        const nextLink = idx < filtered.length - 1 ? `<a href="#card-${escapeHtml(filtered[idx + 1].num)}">#${escapeHtml(filtered[idx + 1].num)} →</a>` : `<a href="#section-matrix">To Matrix →</a>`;
+        return `
+          <article id="card-${escapeHtml(m.num)}" class="card">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="num">#${escapeHtml(m.num)}</span>
+                <span class="cat">${escapeHtml(m.categoryLabel)}</span>
+              </div>
+              <span class="status ${getStatusClass(m.statusType)}">${escapeHtml(m.statusLabel)}</span>
+            </div>
+            <h3>${escapeHtml(m.title)}</h3>
+            <p><strong>Problem Formulation:</strong> ${escapeHtml(m.problem)}</p>
+            <p><strong>Method and Approach:</strong> ${escapeHtml(m.method)}</p>
+            <div class="sub-label">Key Contributions and Context</div>
+            <ul class="detail-list">
+              ${m.details.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
+            </ul>
+            <div class="sub-label">Challenges, Criticism and Caveats</div>
+            <ul class="detail-list">
+              ${m.challenges.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
+            </ul>
+            ${refsHtml}
+            <div class="note-box"><strong>Analytical Note:</strong> ${escapeHtml(m.note)}</div>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <strong>Start of Work</strong>
+                <span>${escapeHtml(m.startDate)}</span>
+              </div>
+              <div class="meta-item">
+                <strong>Publication &amp; Venue</strong>
+                <span>${escapeHtml(m.pubDate)} — <em>${escapeHtml(m.venue)}</em></span>
+              </div>
+              <div class="meta-item">
+                <strong>Participants &amp; AI Systems</strong>
+                <span>${escapeHtml(m.participants)}</span>
+              </div>
+              <div class="meta-item">
+                <strong>Verification &amp; Reviewers</strong>
+                <span>${escapeHtml(m.reviewers)}</span>
+              </div>
+            </div>
+            <div class="card-footer-nav">
+              ${prevLink}
+              <a href="#top">↑ Back to top</a>
+              ${nextLink}
+            </div>
+          </article>
+        `;
+      }).join("");
+      matrixBody.innerHTML = filtered.map((m) => {
+        const refLinks = m.references && m.references.length > 0
+          ? `<br /><br /><strong>Sources:</strong> ${m.references.map((r) => `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="color:#1e3a8a;">${escapeHtml(r.label)}</a>`).join("; ")}`
+          : "";
+        return `
+          <tr>
+            <td class="mono"><strong><a href="#card-${escapeHtml(m.num)}" style="color:#1e3a8a;text-decoration:none;">#${escapeHtml(m.num)}</a></strong></td>
+            <td>
+              <strong>${escapeHtml(m.title)}</strong><br />
+              <span style="color:#52525b;">${escapeHtml(m.problem)}</span>
+            </td>
+            <td>${escapeHtml(m.startDate)}</td>
+            <td>
+              <strong>${escapeHtml(m.pubDate)}</strong><br />
+              <span style="color:#52525b;">${escapeHtml(m.venue)}</span>
+            </td>
+            <td>${escapeHtml(m.participants)}</td>
+            <td>
+              <span class="status ${getStatusClass(m.statusType)}">${escapeHtml(m.statusLabel)}</span><br /><br />
+              <strong>Method:</strong> ${escapeHtml(m.method)}<br /><br />
+              <strong>Verification &amp; Caveats:</strong> ${escapeHtml(m.challenges.join(" "))} <em>(${escapeHtml(m.reviewers)})</em>${refLinks}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+    const hilbertProblems = [
+    {
+        "n": "1",
+        "title": "Cantor's problem of the cardinal number of the continuum",
+        "formula": "Is there a cardinality strictly between $\\aleph_0$ and $2^{\\aleph_0}$?",
+        "status": "Independent of ZFC (Gödel, Cohen)",
+        "context": "The continuum hypothesis (CH) states that every infinite subset of real numbers has cardinality either $\\aleph_0$ or $2^{\\aleph_0}$. Gödel (1940) proved the consistency of CH with ZFC, and Paul Cohen (1963, forcing) proved the independence of its negation from ZFC."
+    },
+    {
+        "n": "2",
+        "title": "The compatibility of the axioms of arithmetic",
+        "formula": "Consistency by finitary means",
+        "status": "Bounded by Gödel's 2nd theorem; proved with stronger ordinals (Gentzen)",
+        "context": "Gödel's second incompleteness theorem (1931) showed that sufficiently strong consistent arithmetic systems cannot prove their own consistency by internal means. Gerhard Gentzen (1936) proved consistency of Peano arithmetic using transfinite induction up to $\\varepsilon_0$."
+    },
+    {
+        "n": "3",
+        "title": "The equality of the volumes of two tetrahedra of equal base and equal altitude",
+        "formula": "Equidecomposability into finitely many polyhedra",
+        "status": "Resolved negatively (Max Dehn, Dehn invariant)",
+        "context": "The first Hilbert problem solved (already in 1900): Max Dehn defined an invariant from dihedral angles and edge lengths that is preserved under dissecting and reassembling polyhedra, differing for a regular tetrahedron and a cube of equal volume."
+    },
+    {
+        "n": "4",
+        "title": "Problem of the straight line as the shortest distance between two points",
+        "formula": "Geometries close to Euclidean with geodesic lines",
+        "status": "Partially investigated (Hamel, Pogorelov, et al.)",
+        "context": "Hilbert asked to study geometries retaining core betweenness and congruence axioms where lines are shortest paths (geodesics), without necessarily assuming the parallel postulate (including Hilbert and Finsler geometries)."
+    },
+    {
+        "n": "5",
+        "title": "Continuous groups without the assumption of differentiability",
+        "formula": "Continuous group $\\implies$ Lie group?",
+        "status": "Resolved affirmatively for locally Euclidean groups (Gleason, Montgomery, Zippin)",
+        "context": "Establishes that a topological group locally homeomorphic to $\\mathbb{R}^n$ admits a smooth Lie group structure without assuming differentiability a priori. Related generalizations (such as the Hilbert–Smith conjecture) retain open questions."
+    },
+    {
+        "n": "6",
+        "title": "Mathematical treatment of the axioms of physics",
+        "formula": "Axiomatization and derivation of macro-equations from particles",
+        "status": "Partially developed (Kolmogorov probability, hydrodynamic limits)",
+        "context": "Encompasses rigorous probability axioms (Kolmogorov, 1933), quantum foundations, and rigorous derivation of continuum equations (Euler and Navier–Stokes) from kinetic theory and particle dynamics (including major hydrodynamic-limit results in the 2020s)."
+    },
+    {
+        "n": "7",
+        "title": "Irrationality and transcendence of certain numbers",
+        "formula": "$a^b$ for algebraic $a \\neq 0,1$ and irrational algebraic $b$",
+        "status": "Resolved affirmatively (Gelfond–Schneider theorem)",
+        "context": "The Gelfond–Schneider theorem (1934) proves transcendence of $a^b$ when $a \\notin \\{0,1\\}$ is algebraic and $b$ is algebraic irrational, yielding transcendence of $2^{\\sqrt{2}}$ and $e^\\pi = (-1)^{-i}$, while transcendence of combinations like $e+\\pi$ or $e\\pi$ remains open."
+    },
+    {
+        "n": "8",
+        "title": "Problems of prime numbers",
+        "formula": "Riemann hypothesis, primes in progressions, Goldbach, twin primes",
+        "status": "Partially advanced; core conjectures open",
+        "context": "A central hub of analytic number theory: the Riemann hypothesis on non-trivial zeros of $\\zeta(s)$ on $\\operatorname{Re}(s)=1/2$, Goldbach's conjectures (ternary proved by Harald Helfgott), twin primes, and prime distribution in arithmetic progressions."
+    },
+    {
+        "n": "9",
+        "title": "Proof of the most general reciprocity law in arbitrary number fields",
+        "formula": "Generalizing reciprocity laws to algebraic number fields",
+        "status": "Major progress (Artin, Takagi, Langlands); open directions remain",
+        "context": "Developed into class field theory (Takagi, Artin), the Artin reciprocity law, and the broad Langlands program connecting Galois representations with automorphic forms and $L$-functions."
+    },
+    {
+        "n": "10",
+        "title": "Determination of the solvability of a Diophantine equation",
+        "formula": "Decision algorithm for $P(x_1,\\dots,x_n)=0$ in $\\mathbb{Z}$",
+        "status": "Resolved negatively over $\\mathbb{Z}$ (1970); active over $\\mathbb{Q}$ and number fields",
+        "context": "Matiyasevich's theorem (1970, building on Davis, Putnam, and Robinson) proved algorithmic undecidability of integer solutions for general polynomials. The analogous question over $\\mathbb{Q}$ and number fields remains a highly active frontier."
+    },
+    {
+        "n": "11",
+        "title": "Quadratic forms with any algebraic numerical coefficients",
+        "formula": "Quadratic forms over arbitrary algebraic number fields",
+        "status": "Substantial progress (Hasse, Minkowski); specific questions remain",
+        "context": "Aims to classify and determine representation conditions for quadratic forms over number fields, building on the Hasse–Minkowski local-global principle and extensions to higher forms and general fields."
+    },
+    {
+        "n": "12",
+        "title": "Extension of Kronecker's theorem on Abelian fields to any algebraic realm of rationality",
+        "formula": "Abelian extensions of number fields via special functions",
+        "status": "Solved for imaginary quadratic fields; open in general",
+        "context": "Kronecker–Weber describes abelian extensions of $\\mathbb{Q}$ via roots of unity; imaginary quadratic fields use modular/elliptic functions (complex multiplication). A full description for arbitrary number fields remains open."
+    },
+    {
+        "n": "13",
+        "title": "Impossibility of the solution of the general equation of the 7th degree by functions of only two arguments",
+        "formula": "Superpositions of functions of two variables",
+        "status": "Resolved for continuous functions (Kolmogorov, Arnold); algebraic/analytic aspects open",
+        "context": "The Kolmogorov–Arnold superposition theorem (1957) showed every continuous multivariate function is a superposition of continuous univariate functions and addition (refuting a naive continuous two-variable version), while algebraic and analytic superposition questions retain subtle open aspects."
+    },
+    {
+        "n": "14",
+        "title": "Proof of the finiteness of certain complete systems of functions",
+        "formula": "Finite generation of invariant rings",
+        "status": "Refuted in general (Nagata, 1959); finiteness classes identified",
+        "context": "Hilbert proved finite generation of invariants in key settings; Masayoshi Nagata (1959) gave a counterexample showing that invariant rings of rational algebraic-group actions need not be finitely generated in general."
+    },
+    {
+        "n": "15",
+        "title": "Rigorous foundation of Schubert's enumerative calculus",
+        "formula": "Axiomatics and rigor for Schubert's enumerative methods",
+        "status": "Reconstructed in modern algebraic geometry; discussions persist",
+        "context": "Hermann Schubert obtained many exact counts of geometric figures (lines, conics, subspaces) meeting given conditions without full foundational rigor. Modern intersection theory and Chow/cohomology rings of Grassmannians provided rigorous foundations for most cases."
+    },
+    {
+        "n": "16",
+        "title": "Problem of the topology of algebraic curves and surfaces",
+        "formula": "Components of degree-$n$ curves and limit cycles",
+        "status": "Open (including curves of degree $\\ge 8$ and limit cycles)",
+        "context": "The first part concerns maximal numbers and arrangements of ovals/components of real algebraic curves of degree $n$ (settled up to degree 7; open for higher degrees and surfaces). The second part (limit cycles of planar polynomial vector fields) also remains open."
+    },
+    {
+        "n": "17",
+        "title": "Expression of definite forms by squares",
+        "formula": "Non-negative rational function $\\implies$ sum of squares",
+        "status": "Resolved affirmatively (Emil Artin, 1927)",
+        "context": "Unlike polynomials (where non-negative polynomials need not be sums of squares of polynomials, e.g. the Motzkin polynomial), Emil Artin (1927) proved every non-negative rational function over $\\mathbb{R}^n$ is a sum of squares of rational functions."
+    },
+    {
+        "n": "18",
+        "title": "Building up of space from congruent polyhedra and sphere packing",
+        "formula": "Crystallographic groups and densest packing in $\\mathbb{R}^3$",
+        "status": "Resolved (Bieberbach; Kepler conjecture via Hales with computer/formal proof)",
+        "context": "Includes Bieberbach's theorem on finiteness of affine crystallographic groups in dimension $n$, non-periodic space-filling polyhedra (Reinhardt), and Kepler's sphere-packing density bound $\\le \\pi/\\sqrt{18}$, proved by Thomas Hales and formally verified (Flyspeck project)."
+    },
+    {
+        "n": "19",
+        "title": "Are the solutions of regular problems in the calculus of variations always necessarily analytic?",
+        "formula": "Smooth/regular variational or elliptic solution $\\implies$ analytic",
+        "status": "Resolved affirmatively (De Giorgi, Nash)",
+        "context": "Independent proofs by Ennio De Giorgi and John Nash (1957) established regularity for a broad class of uniformly elliptic divergence-form equations with bounded measurable coefficients, which combined with classical theory yields real analyticity for analytic data."
+    },
+    {
+        "n": "20",
+        "title": "The general problem of boundary value problems",
+        "formula": "Existence of solutions to boundary value problems under broad conditions",
+        "status": "Broadly developed in PDE theory; specific general questions remain",
+        "context": "Stimulated variational and weak solution theory, Sobolev spaces, and direct methods of the calculus of variations for elliptic and nonlinear boundary value problems."
+    },
+    {
+        "n": "21",
+        "title": "Proof of the existence of linear differential equations having a prescribed monodromy group",
+        "formula": "Fuchsian equation with prescribed monodromy",
+        "status": "Resolved affirmatively with apparent singularities / for systems; pure Fuchsian scalar case has subtleties",
+        "context": "For linear differential systems with regular singular points on $\\mathbb{CP}^1$, existence holds (Riemann–Hilbert problem); for scalar Fuchsian equations, allowing apparent singularities yields existence, whereas without them obstructions can arise (Bolibruch)."
+    },
+    {
+        "n": "22",
+        "title": "Uniformization of analytic relations by means of automorphic functions",
+        "formula": "Uniformization of curves/relations by automorphic functions",
+        "status": "Resolved in classical case (Poincaré, Koebe); generalizations ongoing",
+        "context": "The uniformization theorem (independently proved by Poincaré and Koebe in 1907) states that every simply connected Riemann surface is conformally equivalent to the open unit disk, complex plane, or Riemann sphere. Higher-dimensional generalizations remain active."
+    },
+    {
+        "n": "23",
+        "title": "Further development of the methods of the calculus of variations",
+        "formula": "Advancing variational methods and applications",
+        "status": "Ongoing direction across analysis, optimization, and mathematical physics",
+        "context": "Hilbert's closing programmatic problem targets direct variational methods, optimal control, geometric analysis, and variational formulations across physics and applied mathematics."
+    }
+];
+    const openProblemLinks = [
+    {
+        "area": "Mathematics — General Unsolved Problems Index",
+        "title": "Wikipedia: List of unsolved problems in mathematics",
+        "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+        "desc": "Structured index of open conjectures and problems across algebra, algebraic geometry, number theory, combinatorics, topology, differential equations, and probability with cross-links to individual hypotheses and prizes."
+    },
+    {
+        "area": "Mathematics — Millennium Prize Problems",
+        "title": "Clay Mathematics Institute: The Millennium Prize Problems",
+        "url": "https://www.claymath.org/millennium-problems/",
+        "desc": "Official overview of the seven Millennium Prize Problems (P vs NP, Hodge conjecture, Riemann hypothesis, Yang–Mills existence and mass gap, 3D Navier–Stokes, Birch and Swinnerton-Dyer conjecture, and Poincaré conjecture—solved) with problem statements and prize rules."
+    },
+    {
+        "area": "Mathematics — Hilbert's 23 Problems Status",
+        "title": "Hilbert's problems (Wikipedia) & Simons Foundation Status Overview",
+        "url": "https://www.simonsfoundation.org/news/solved-unsolved-and-unsolvable-the-status-of-hilberts-23-problems-in-mathematics/",
+        "desc": "Detailed breakdown of how all 23 Hilbert problems evolved: which were solved in full or part, where counterexamples or axiom-independence results arose, and which threads remain open."
+    },
+    {
+        "area": "Mathematics — Combinatorics & Number Theory Open Problems",
+        "title": "The Erdős Problems Catalogue (erdosproblems.com)",
+        "url": "https://www.erdosproblems.com/",
+        "desc": "Structured database of open and resolved problems posed by Erdős Pál and collaborators with exact statements, statuses, bibliography, OEIS links, and verification/formalization notes."
+    },
+    {
+        "area": "Theoretical & Fundamental Physics — General Index",
+        "title": "Wikipedia: List of unsolved problems in physics",
+        "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics",
+        "desc": "Thematic overview of open questions in fundamental and theoretical physics: quantum gravity, black hole information paradox, dark matter and dark energy, baryon asymmetry, QCD confinement, turbulence, high-temperature superconductivity, and quantum foundations."
+    },
+    {
+        "area": "Theoretical Physics — Stability, Fields & Nonlinearity",
+        "title": "Unsolved Problems in Physics — Franz J. Himpsel (UW–Madison)",
+        "url": "https://pages.physics.wisc.edu/~himpsel/TheoryProjects.html",
+        "desc": "Curated set of open theoretical questions and research directions in physics beyond general survey lists."
+    }
+];
+    const hilbertBody = document.getElementById("hilbertBody");
+    const openProblemsBody = document.getElementById("openProblemsBody");
+
+    function renderAppendix() {
+      if (hilbertBody) {
+        hilbertBody.innerHTML = hilbertProblems.map((hp) => `
+          <tr>
+            <td class="mono"><strong>#${escapeHtml(hp.n)}</strong></td>
+            <td><strong>${escapeHtml(hp.title)}</strong></td>
+            <td>${escapeHtml(hp.formula)}</td>
+            <td><strong>${escapeHtml(hp.status)}</strong></td>
+            <td style="color:#3f3f46;line-height:1.6;">${escapeHtml(hp.context)}</td>
+          </tr>
+        `).join("");
+      }
+      if (openProblemsBody) {
+        openProblemsBody.innerHTML = openProblemLinks.map((op) => `
+          <tr>
+            <td><strong>${escapeHtml(op.area)}</strong></td>
+            <td><a href="${escapeHtml(op.url)}" target="_blank" rel="noopener noreferrer" style="color:#1e3a8a;">${escapeHtml(op.title)}</a></td>
+            <td>${escapeHtml(op.desc)}</td>
+          </tr>
+        `).join("");
+      }
+    }
+    renderAppendix();
+    categoryFilter.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

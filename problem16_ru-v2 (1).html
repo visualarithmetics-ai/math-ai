@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эволюция решения математических и физических задач: люди, прецеденты и системы ИИ</title>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --bg-accent-soft: #eff6ff;
+      --bg-insight: #f8fafc;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --text-soft: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #1e3a8a;
+      --accent-soft-border: #bfdbfe;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+      --err-border: #fecaca;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.76;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 38px 24px 108px;
+    }
+    header.page-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      max-width: 100ch;
+      font-size: 16.5px;
+    }
+    .overview-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .overview-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+    }
+    .overview-box .k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .overview-box .v {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .methodology-note {
+      background: var(--bg-insight);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      padding: 8px 15px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    select, input[type="search"] {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    input[type="search"] {
+      min-width: 320px;
+    }
+    .stats {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--text-soft);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    section.block {
+      margin-top: 52px;
+    }
+    .section-head {
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--text-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      width: 100%;
+    }
+    .return-top {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 5px 11px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .return-top:hover {
+      background: var(--bg-subtle);
+    }
+    .card-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card-footer-nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    article.card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 34px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+      scroll-margin-top: 24px;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+    .status-err {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+    .card h3 {
+      margin: 8px 0 14px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.28;
+      font-weight: 600;
+    }
+    .card p {
+      margin: 0 0 13px;
+      color: var(--text-main);
+    }
+    .sub-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin: 14px 0 6px;
+    }
+    .detail-list {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      color: var(--text-main);
+    }
+    .detail-list li {
+      margin-bottom: 7px;
+    }
+    .ref-list {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    .ref-list li {
+      margin-bottom: 6px;
+    }
+    .ref-list a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-soft-border);
+    }
+    .ref-list a:hover {
+      border-bottom-color: var(--accent);
+    }
+    .note-box {
+      margin-top: 14px;
+      padding: 15px 18px;
+      border-left: 3.5px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px 20px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .meta-item strong {
+      display: block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th, td {
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .empty {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    footer.page-footer {
+      margin-top: 56px;
+      padding: 24px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    footer.page-footer ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    footer.page-footer li { margin-bottom: 6px; }
+    footer.page-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-soft-border);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  .orig{background:var(--bg-accent-soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:14.5px;overflow-wrap:anywhere}.audit{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;padding:6px 14px;margin:14px 0;font-size:14px;overflow-wrap:anywhere}.block h3{margin-top:26px}input[type="search"]{max-width:100%}@media(max-width:600px){.container{padding:16px 16px 60px}header.page-header{padding:20px 16px}input[type="search"]{min-width:0;width:100%}.cards-grid{grid-template-columns:minmax(0,1fr)}.table-wrap{overflow-x:auto}.table-wrap table{min-width:720px}.table-wrap{max-width:100%}.card,.card *,li,p,a{overflow-wrap:anywhere;min-width:0}.nav-links a{white-space:normal}select,.controls{max-width:100%;min-width:0}}
+.extra{margin:16px 0;min-width:0}.extra summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--accent);margin-bottom:8px}.extra .table-wrap{overflow-x:auto;max-width:100%}.extra table{min-width:720px}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header id="top" class="page-header">
+      <div class="eyebrow">Расширенный справочник · Математика, физика, верификация и системы ИИ</div>
+      <h1>От классических математических и физических задач к исследованиям с участием ИИ</h1>
+      <p class="lead">
+        Структурированный хронологический и сопоставительный справочник по ключевым задачам, методам решения,
+        участникам-людям и системам ИИ, независимому рецензированию, контрпримерам и формальной верификации
+        (<em>Lean 4</em>, <em>Mathlib</em>). Охватывает классическую теорию чисел, топологию и проблемы Гильберта;
+        прецеденты проверки доказательств; нелинейную физику, термализацию решёток, хаос, спонтанную стохастичность,
+        гидродинамические пределы и свежие сообщения по физике; а также эволюционные, агентские и формально проверяемые
+        системы ИИ. Оригинальные названия систем, эффектов, бенчмарков и площадок сохранены без искажений.
+      </p>
+      <div class="overview-banner">
+        <div class="overview-box">
+          <div class="k">Хронологический охват</div>
+          <div class="v">1930-е — ноябрь 2026 года (19 вех)</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Компоновка страницы</div>
+          <div class="v">Карточки и матрица последовательно, без липких панелей</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Критерий проверки</div>
+          <div class="v">Экспертный аудит, контрпримеры и Lean 4</div>
+        </div>
+        <div class="overview-box">
+          <div class="k">Основные направления</div>
+          <div class="v">Математика, физика, поиск ИИ и аудит</div>
+        </div>
+      </div>
+      <div class="methodology-note">
+        <strong>Как читать статусы:</strong> Публикация препринта или заявление о доказательстве не тождественны
+        окончательной верификации. Каждая запись различает подтверждённые теоремы, опровержения при проверке,
+        машинно-проверенные результаты и текущие заявки или программы исследований, проходящие проверку и формализацию.
+      </div>
+      <div class="toolbar">
+        <nav class="nav-links" aria-label="Навигация по разделам">
+          <a href="#section-chronology">I. Хронология и карточки</a>
+          <a href="#section-matrix">II. Сводная матрица</a>
+          <a href="#section-reference-appendix">III. Справочник: 23 проблемы Гильберта и открытые задачи</a>
+          <a href="#section-sources">IV. Источники</a>
+        </nav>
+        <div class="controls">
+          <select id="categoryFilter" aria-label="Фильтр по направлению">
+            <option value="all">Все направления (19)</option>
+            <option value="math-classical">Математика: классические задачи и теоремы</option>
+            <option value="physics-nonlinear">Физика: нелинейность, хаос и жидкости</option>
+            <option value="ai-discovery">Системы ИИ: поиск конструкций и открытые гипотезы</option>
+            <option value="verification-audit">Верификация, контрпримеры и аудит</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Поиск по задаче, физике, ИИ, автору, изданию..." />
+        </div>
+      </div>
+      <div id="statsBar" class="stats">Показано 19 из 19 вех</div>
+    </header>
+    <section id="section-chronology" class="block">
+      <div class="section-head">
+        <h2>I. Хронология и карточки</h2>
+        <a class="return-top" href="#top">↑ К началу страницы</a>
+        <p>Подробный разбор постановок задач, методов, важных оговорок, дат, площадок, участников, проверки и источников.</p>
+      </div>
+      <div id="cardsContainer" class="cards-grid"></div>
+    </section>
+    <section id="section-matrix" class="block">
+      <div class="section-head">
+        <h2>II. Сводная матрица</h2>
+        <a class="return-top" href="#top">↑ К началу страницы</a>
+        <p>Сравнительная таблица по всем девятнадцати вехам: начало работы, публикация и площадка, участники, метод и проверка.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Веха / Задача</th>
+              <th>Начало работы</th>
+              <th>Публикация и площадка</th>
+              <th>Участники и ИИ</th>
+              <th>Метод и верификация</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+        <section id="section-reference-appendix" class="block">
+      <div class="section-head">
+        <h2>III. Справочник: все 23 проблемы Гильберта и каталоги открытых задач</h2>
+        <a class="return-top" href="#top">↑ К началу страницы</a>
+        <p>Полный перечень 23 проблем Давида Гильберта (1900) с кратким статусом каждой и ссылки на открытые проблемы математики и теоретической физики.</p>
+      </div>
+      <div class="table-wrap" style="margin-bottom:26px;">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Проблема Гильберта</th>
+              <th>Суть / постановка</th>
+              <th>Статус</th>
+              <th>Развёрнутое пояснение и контекст</th>
+            </tr>
+          </thead>
+          <tbody id="hilbertBody"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Направление</th>
+              <th>Ресурс и ссылка</th>
+              <th>Что содержит</th>
+            </tr>
+          </thead>
+          <tbody id="openProblemsBody"></tbody>
+        </table>
+      </div>
+      <p>Немецкие названия 23 проблем приведены по лекции 1900 года <em>Mathematische Probleme</em> без сверки со сканом; русские названия — краткие, не дословный перевод (так, №3 у Гильберта говорит о двух тетраэдрах с равными основаниями и высотами, №4 шире своего краткого названия). Статусы №4, 6, 9, 11, 15, 20, 23 зависят от трактовки. Списки Википедии — указатели, а не источник статуса.</p><h3>Задачи тысячелетия: краткие формулировки на английском (пересказ)</h3><div class="table-wrap" style="margin-bottom:24px"><table><thead><tr><th>Задача</th><th>Statement (EN)</th><th>Статус на 30.11.2026</th></tr></thead><tbody><tr><td>P vs NP</td><td><span lang="en">Does P equal NP?</span></td><td>Открыта</td></tr><tr><td>Hodge</td><td><span lang="en">On a non-singular complex projective variety, is every rational Hodge class a rational linear combination of classes of algebraic cycles?</span></td><td>Открыта; есть лишь <a href="https://gizmodo.com/openai-reportedly-trying-to-solve-hodge-conjecture-amid-feud-with-math-community-2000813658" target="_blank" rel="noopener noreferrer">сообщение о попытках OpenAI</a> со ссылкой на анонимный источник</td></tr><tr><td>Riemann</td><td><span lang="en">Do all non-trivial zeros of ζ(s) have real part 1/2?</span></td><td>Заявлено доказательство с Lean-проверкой (веха 15); рецензирование не завершено</td></tr><tr><td>Yang–Mills</td><td><span lang="en">For every compact simple gauge group G, prove that quantum Yang–Mills theory on ℝ⁴ exists and has a mass gap Δ &gt; 0.</span></td><td>Открыта</td></tr><tr><td>Navier–Stokes</td><td><span lang="en">Prove global existence and smoothness of 3D incompressible solutions, or exhibit breakdown (alternatives A–D).</span></td><td>Заявки 2026 г. рассматриваются (веха 17)</td></tr><tr><td>Birch–Swinnerton-Dyer</td><td><span lang="en">For an elliptic curve E over ℚ, does ord_{s=1} L(E,s) equal the rank of E(ℚ)?</span></td><td>Открыта в общем виде</td></tr><tr><td>Poincaré</td><td><span lang="en">Is every closed simply connected 3-manifold homeomorphic to S³?</span></td><td>Доказана Перельманом</td></tr></tbody></table></div><h3>Дополнительные открытые проблемы</h3><div class="table-wrap" style="margin-bottom:24px"><table><thead><tr><th>Область</th><th>Statement (EN)</th><th>Статус</th></tr></thead><tbody><tr><td>Математика</td><td><span lang="en">Goldbach: every even integer n ≥ 4 is a sum of two primes.</span></td><td>Открыта</td></tr><tr><td>Математика</td><td><span lang="en">Twin primes: there are infinitely many primes p with p+2 prime.</span></td><td>Открыта</td></tr><tr><td>Математика</td><td><span lang="en">Hilbert 16, second part: is there a bound H(n) on the number of limit cycles of planar polynomial vector fields of degree n?</span></td><td>Открыта уже при n = 2</td></tr><tr><td>Математика</td><td><span lang="en">abc conjecture: for every ε &gt; 0 only finitely many coprime a+b=c satisfy c &gt; rad(abc)^{1+ε}.</span></td><td>Общепризнанного доказательства нет</td></tr><tr><td>Физика</td><td><span lang="en">Turbulence: derive the statistics of high-Reynolds-number flows, including anomalous scaling, from the Navier–Stokes equations.</span></td><td>Открыта</td></tr><tr><td>Физика</td><td><span lang="en">Quantum gravity: find a consistent, testable quantum theory of gravity.</span></td><td>Открыта</td></tr><tr><td>Физика</td><td><span lang="en">Dark matter and dark energy: what are they?</span></td><td>Открыта</td></tr><tr><td>Физика</td><td><span lang="en">Baryon asymmetry: why is there more matter than antimatter?</span></td><td>Открыта</td></tr><tr><td>Физика</td><td><span lang="en">High-temperature superconductivity: what is the mechanism in cuprates?</span></td><td>Открыта</td></tr><tr><td>Физика</td><td><span lang="en">Thermalization: when and on what time scales do nearly integrable many-body systems equilibrate?</span></td><td>Открыта в общем виде</td></tr></tbody></table></div><div class="card-footer-nav" style="margin-top:16px;">
+        <a href="#section-matrix">← Ко II. Сводной матрице</a>
+        <a href="#top">↑ К началу страницы</a>
+        <a href="#section-sources">К IV. Источникам →</a>
+      </div>
+    </section>
+    <footer id="section-sources" class="page-footer">
+      <div class="footer-top">
+        <strong>Избранные источники и ссылки (включая постановки задач Эрдёша, сообщения по физике и обновления 2026 года):</strong>
+        <a class="return-top" href="#top">↑ К началу страницы</a>
+      </div>
+      <ul>
+        <li><a href="https://www.erdosproblems.com/" target="_blank" rel="noopener noreferrer">Каталог задач Эрдёша (erdosproblems.com)</a>, <a href="https://www.erdosproblems.com/333" target="_blank" rel="noopener noreferrer">Problem 333</a>, <a href="https://www.erdosproblems.com/728" target="_blank" rel="noopener noreferrer">Problem 728</a>, <a href="https://www.erdosproblems.com/1102" target="_blank" rel="noopener noreferrer">Problem 1102</a> и <a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener noreferrer">Quanta Magazine (3 августа 2026)</a></li>
+        <li><a href="https://arxiv.org/pdf/2603.04735" target="_blank" rel="noopener noreferrer">arXiv:2603.04735 (5 марта 2026): Solving an Open Problem in Theoretical Physics using AI-Assisted Discovery (спектр гравитационного излучения космических струн)</a></li>
+        <li><a href="https://explainx.ai/blog/nature-ai-designing-physics-experiments-2026" target="_blank" rel="noopener noreferrer">Nature 657, 47–58 (2 сентября 2026) / Klimesch, Arlt, Ruiz-Gonzalez, Krenn и др.: AI Designs Physics Experiments</a> и <a href="https://arxiv.org/html/2610.14059v1" target="_blank" rel="noopener noreferrer">arXiv:2610.14059v1 (6 октября 2026): The Future of AI-assisted Physics</a></li>
+        <li><a href="https://lean4.dev/proofs/riemann-hypothesis-claim" target="_blank" rel="noopener noreferrer">lean4.dev (20 ноября 2026): The Riemann Hypothesis — a claimed proof, delivered in Lean</a> и <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis" target="_blank" rel="noopener noreferrer">Wikipedia: Alpöge’s proof of the Riemann hypothesis (20–26 ноября 2026)</a></li>
+        <li><a href="https://arxiv.org/html/2611.29811v1" target="_blank" rel="noopener noreferrer">arXiv:2611.29811v1 (22 ноября 2026): Notes on Generative AI for Mathematical Research [не подтверждена]</a></li>
+        <li><a href="https://arxiv.org/html/2610.20691v2" target="_blank" rel="noopener noreferrer">arXiv:2610.20691v2 (19 октября 2026): 86 unknowns for Hilbert’s tenth problem over the rationals</a>, <a href="https://arxiv.org/html/2611.24748v1" target="_blank" rel="noopener noreferrer">arXiv:2611.24748v1 (19 ноября 2026)</a> и <a href="https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-September-24-2026/README.md" target="_blank" rel="noopener noreferrer">OpenAI Math Preprint</a></li>
+        <li><a href="https://www.effortlessmath.com/blog/alphaevolve-explained/" target="_blank" rel="noopener noreferrer">AlphaEvolve Overview &amp; 2026 Milestones (обновлено 22 ноября 2026)</a> и <a href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener noreferrer">Google DeepMind: Gemini Deep Think &amp; Aletheia (11 февраля 2026)</a></li>
+        <li><a href="https://arxiv.org/abs/2602.24221" target="_blank" rel="noopener noreferrer">arXiv:2602.24221 (27 февраля 2026): Alexei A. Mailybaev &amp; Luca Moriconi — Renormalization-group perspective on spontaneous stochasticity</a> и <a href="https://royalsocietypublishing.org/rsta/article/384/2325/20250031/482662/Spontaneous-stochasticity-in-the-fluctuating" target="_blank" rel="noopener noreferrer">Phil. Trans. R. Soc. A (2026)</a></li>
+        <li><a href="https://arxiv.org/abs/2503.01800" target="_blank" rel="noopener noreferrer">arXiv:2503.01800 (март 2025): Yu Deng, Zaher Hani, Xiao Ma — Hilbert’s sixth problem: derivation of fluid equations via Boltzmann’s kinetic theory</a></li>
+        <li><a href="https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/" target="_blank" rel="noopener noreferrer">Google DeepMind: FunSearch (14 декабря 2023)</a>, <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener noreferrer">AlphaProof &amp; AlphaGeometry 2</a> и <a href="https://openreview.net/pdf/b1dd7b75e053316876f0dd17bb091621192e5e5c.pdf" target="_blank" rel="noopener noreferrer">OpenReview (31 марта 2026): What would be Hilbert’s problems of AI?</a></li>
+      </ul>
+    <div style="margin-top:20px"><h3>Статус источников (на 30.11.2026)</h3><div class="table-wrap" style="margin-bottom:24px"><table><thead><tr><th>Ссылка</th><th>Статус</th></tr></thead><tbody><tr><td><a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener noreferrer">Quanta, Erdős</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://arxiv.org/abs/2603.04735" target="_blank" rel="noopener noreferrer">arXiv:2603.04735</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://arxiv.org/pdf/2610.20691" target="_blank" rel="noopener noreferrer">arXiv:2610.20691</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://arxiv.org/html/2602.24221v1" target="_blank" rel="noopener noreferrer">Mailybaev 2602.24221</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://alexei.impa.br/Papers" target="_blank" rel="noopener noreferrer">Список работ Майлыбаева</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Блог Lean о RH</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://github.com/nasqret/riemann-rev" target="_blank" rel="noopener noreferrer">riemann-rev</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener noreferrer">Проверки Рубинштейна</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://lilting.ch/en/articles/navier-stokes-openai-blowup-dispute" target="_blank" rel="noopener noreferrer">Хроника Навье–Стокса</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://www.nacionale.com/en/articles/has-navier-stokes-been-solved-unforced-blowup-alpoge-buckmaster-claim-millennium-prize" target="_blank" rel="noopener noreferrer">Бессильный случай</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://web.evanchen.cc/exams/IMO-2026-notes.pdf" target="_blank" rel="noopener noreferrer">Разбор ММО 2026</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://www.imo-official.org/problems/2026/" target="_blank" rel="noopener noreferrer">Страница ММО 2026</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://arxiv.org/html/2504.06297" target="_blank" rel="noopener noreferrer">Комментарий Gao</a></td><td>Открыта и прочитана (полностью или частично)</td></tr><tr><td><a href="https://www.nature.com/articles/s41586-023-06924-6" target="_blank" rel="noopener noreferrer">Nature: FunSearch</a></td><td>Найдена поиском, содержимое не открывалось</td></tr><tr><td><a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener noreferrer">Nature: AlphaProof</a></td><td>Найдена поиском, содержимое не открывалось</td></tr><tr><td><a href="https://jmlr.org/papers/v26/25-1654.html" target="_blank" rel="noopener noreferrer">JMLR: AlphaGeometry 2</a></td><td>Найдена поиском, содержимое не открывалось</td></tr><tr><td>arXiv:2503.01800 (страница abs)</td><td>Открыта</td></tr><tr><td>DOI статей Уайлса и Тейлора–Уайлса, arXiv-препринты Перельмана</td><td>Добавлены по библиографическим данным; не открывались</td></tr><tr><td>OpenAI deep-think / GitHub openai/math / FunSearch blog / Royal Society / курс IMPA</td><td>Не открывались</td></tr><tr><td>erdosproblems.com (/333, /728, /1102), Xena, Semantic Scholar, итальянская и английские Википедии-списки, Claymath, Himpsel, explainx, effortlessmath, deepmind.google, arXiv:2411.04872</td><td>Не открывались в этой проверке</td></tr><tr><td>arXiv:2611.24748</td><td>Найдена поиском; открыть не удалось (ограничение частоты запросов)</td></tr><tr><td>arXiv:2610.14059</td><td>Найдена поиском (версия pdf)</td></tr><tr><td>arXiv:2610.20691v2</td><td>Открыта: 86 переменных, 19.10.2026</td></tr><tr><td>Simons Foundation: статус проблем Гильберта</td><td>Найдена поиском</td></tr><tr><td>Wikipedia: Alpöge’s proof</td><td>Есть в поиске, при открытии не загрузилась</td></tr><tr><td>arXiv:2611.29811, OpenReview b1dd7b…, lean4.dev</td><td>Не подтверждены: проверить вручную</td></tr></tbody></table></div><p>Сведения о ряде событий 2026 г. взяты из блогов и новостных сайтов; для научного цитирования замените их первичными источниками. Отчёт подготовлен с помощью Claude (Anthropic); часть описанных в нём заявок связана с Claude и Anthropic.</p></div></footer>
+  </div>
+  <script>
+    const milestones = [
+  {
+    "num": "01",
+    "category": "math-classical",
+    "categoryLabel": "Математика · Классика",
+    "statusType": "ok",
+    "statusLabel": "Подтверждено сообществом",
+    "title": "Комбинаторика, теория графов, теория чисел и культура открытых задач — Пал Эрдёш (Erdős Pál)",
+    "problem": "Обширный корпус открытых задач и гипотез в комбинаторике, теории графов, теории Рамсея, теории чисел и дискретной геометрии — включая множества без арифметических прогрессий, задачи о суммах множеств и единичных расстояниях, собранные на портале erdosproblems.com (на 3 августа 2026 года: 565 решённых и 652 открытых, всего 1217).",
+    "method": "Вероятностный метод (доказательство существования через положительную вероятность без явного построения), конструктивная комбинаторика, широкое международное соавторство и денежные премии за решения конкретных открытых задач.",
+    "details": [
+      "Показал, что вероятностные рассуждения позволяют доказать существование объектов там, где прямые алгебраические или комбинаторные конструкции пока недоступны.",
+      "Сформировал устойчивую традицию открытых задач, которая впоследствии стала важным ориентиром и полигоном проверки как для математиков, так и для рассуждающих ИИ-систем (включая репозитории формализации гипотез и связь с OEIS).",
+      "20 мая 2026 года неопубликованная модель OpenAI нашла контрпример к гипотезе Эрдёша 1946 года о единичных расстояниях (по Quanta Magazine).",
+      "Задача #728 решена в январе 2026 года (GPT-5.2 Pro и Aristotle, оператор Кевин Баррето) с формализацией в Lean; из-за расплывчатой исходной формулировки первая версия считалась частичной."
+    ],
+    "challenges": [
+      "Многие гипотезы Эрдёша остаются нерешёнными и требуют принципиально новых структурных идей за пределами элементарного перебора.",
+      "При проверке решений ИИ по задачам Эрдёша критически важно сверять точную формулировку конкретной задачи и предшествующую литературу.",
+      "Предложенное решение задачи #333 оказалось повторением результата статьи Эрдёша 1977 года: новизну нужно проверять отдельно."
+    ],
+    "startDate": "1930-е годы (ранние публикации в Будапеште и Кембридже)",
+    "pubDate": "1930-е — 1997 годы (цикл работ и списков задач, часть опубликована посмертно; включая «Some of my favourite problems on various topics in combinatorics», 1997)",
+    "venue": "Annals of Mathematics, Journal of Combinatorial Theory, Discrete Mathematics, erdosproblems.com",
+    "participants": "Пал Эрдёш и множество соавторов (включая Альфреда Реньи, Пала Турана, Рональда Грэма); в 2025–2026 годах — Томас Блум, Теренс Тао, каталог Erdős problems и системы Gemini Deep Think / Aletheia",
+    "reviewers": "Международное сообщество специалистов по комбинаторике и теории чисел; в 2025–2026 годах — соавторы, формализаторы и эксперты, проверяющие ИИ-решения открытых задач",
+    "references": [
+      {
+        "label": "Каталог задач Эрдёша (erdosproblems.com)",
+        "url": "https://www.erdosproblems.com/"
+      },
+      {
+        "label": "Пример постановки: Problem 333 (множества плотности нуль и B + B)",
+        "url": "https://www.erdosproblems.com/333"
+      },
+      {
+        "label": "Пример постановки: Problem 728 (делимость факториалов)",
+        "url": "https://www.erdosproblems.com/728"
+      },
+      {
+        "label": "Пример постановки: Problem 1102 (последовательности и бесквадратные числа)",
+        "url": "https://www.erdosproblems.com/1102"
+      },
+      {
+        "label": "Quanta Magazine (3 августа 2026): Why the Legendary Erdős Problems Are Falling to AI",
+        "url": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/"
+      },
+      {
+        "label": "Xena Project (5 декабря 2025): Formalization of Erdős problems",
+        "url": "https://xenaproject.wordpress.com/2025/12/05/formalization-of-erdos-problems/"
+      },
+      {
+        "label": "Google DeepMind: Gemini Deep Think & оценка на задачах Эрдёша (февраль 2026)",
+        "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+      },
+      {
+        "label": "arXiv:2601.07421 — Erdős #728",
+        "url": "https://arxiv.org/pdf/2601.07421"
+      },
+      {
+        "label": "formal-conjectures: #1102",
+        "url": "https://google-deepmind.github.io/formal-conjectures/FormalConjectures/ErdosProblems/1102.html"
+      }
+    ],
+    "note": "Наследие Пала Эрдёша связывает кооперативную математику XX века с современной проверкой ИИ-систем на конкретных открытых вопросах комбинаторики и теории чисел.",
+    "original": "EN. Problem #728 (по разбору 2026 г.): for constants 0<C₁<C₂ and 0<ε<1/2 there are infinitely many (a,b,n) with εn ≤ a,b ≤ (1−ε)n such that a! b! ∣ n! (a+b−n)! and C₁ log n < a+b−n < C₂ log n. Problem #1102 (свойство P): A ⊆ ℕ has property P if for every n ≥ 1 only finitely many a ∈ A make n+a squarefree.",
+    "originalKind": "para"
+  },
+  {
+    "num": "02",
+    "category": "physics-nonlinear",
+    "categoryLabel": "Физика · Нелинейность",
+    "statusType": "ok",
+    "statusLabel": "Классический результат и развивающаяся теория",
+    "title": "Возвратность и термализация в нелинейных решётках — Ферми–Паста–Улам–Цингу (FPUT)",
+    "problem": "Почему одномерная цепочка связанных нелинейных осцилляторов, запущенная из низкочастотной моды, не переходит быстро к термализации (равномерному распределению энергии по всем модам), а демонстрирует квазипериодические возвраты?",
+    "method": "Численные эксперименты на компьютере MANIAC I в Лос-Аламосе с последующим аналитическим развитием через солитоны (уравнение Кортевега — де Фриза, KdV), метастабильность и оценки длительных времён термализации.",
+    "details": [
+      "Поставил под сомнение наивное ожидание, что слабая нелинейность автоматически обеспечивает быструю термализацию и равнораспределение энергии в решётках.",
+      "Стимулировал развитие теории солитонов, интегрируемых нелинейных волн и длительной метастабильности в статистической механике.",
+      "Авторы отчёта LA-1940 — Ферми, Паста и Улам; программирование выполнила Мэри Цингу, и название FPUT отражает позднейшее признание её вклада."
+    ],
+    "challenges": [
+      "На промежуточных масштабах времени доминируют когерентные волновые структуры и возвраты, тогда как полная термализация может проявляться на гораздо более долгих интервалах.",
+      "Исторические уточнения прояснили вычислительные детали расчётов и вклад Мэри Цингу в прогонах на MANIAC I.",
+      "Связь с солитонами KdV объясняет возвраты в длинноволновом режиме и не исчерпывает вопрос о термализации."
+    ],
+    "startDate": "Лето 1953 года (программирование и численные расчёты на MANIAC I)",
+    "pubDate": "Май 1955 года (технический отчёт Лос-Аламоса LA-1940, при участии Мэри Цингу)",
+    "venue": "Los Alamos Scientific Laboratory Report LA-1940 (1955)",
+    "participants": "Энрико Ферми, Джон Паста, Станислав Улам, Мэри Цингу; позднейшие теоретики — Норман Забуски, Мартин Крускал и исследователи нелинейных волн",
+    "reviewers": "Сообщества статистической физики, динамических систем и нелинейных волн; дальнейшие уточнения времён термализации и истории проекта",
+    "references": [
+      {
+        "label": "Semantic Scholar: Studies of nonlinear problems (Los Alamos Report LA-1940, 1955)",
+        "url": "https://www.semanticscholar.org/paper/Studies-of-nonlinear-problems-i-Fermi-Pasta/7ebf72bacae98e062f28f21bc07f530069f2823d"
+      },
+      {
+        "label": "Wikipedia (IT): Problema di Fermi-Pasta-Ulam-Tsingou (уравнения решётки, предел KdV и ссылки)",
+        "url": "https://it.wikipedia.org/wiki/Problema_di_Fermi-Pasta-Ulam-Tsingou"
+      }
+    ],
+    "note": "Эталонный пример в физике, где численный эксперимент выявил неожиданную когерентную структуру вместо мгновенного эргодического перемешивания.",
+    "original": "EN. Why does a one-dimensional chain of weakly nonlinear oscillators, started in a low-frequency mode, show near-recurrences instead of rapidly reaching equipartition of energy?",
+    "originalKind": "para"
+  },
+  {
+    "num": "03",
+    "category": "math-classical",
+    "categoryLabel": "Математика · Теорема",
+    "statusType": "ok",
+    "statusLabel": "Доказано (1994/1995)",
+    "title": "Великая теорема Ферма",
+    "problem": "Доказать, что уравнение x^n + y^n = z^n не имеет решений в положительных целых числах ни для какого целого n > 2.",
+    "method": "Сведение через эллиптические кривые Фрея к модулярности полустабильных эллиптических кривых (после доказательства эпсилон-гипотезы Кеном Рибетом), теория деформаций представлений Галуа и методы поднятия модулярности.",
+    "details": [
+      "Связала классическую диофантову задачу с глубоким аппаратом современной арифметической геометрии и автоморфных форм.",
+      "Продемонстрировала, как строгая экспертиза выявляет тонкие пробелы в сложных многоэтапных доказательствах."
+    ],
+    "challenges": [
+      "Первоначальный вариант доказательства 1993 года содержал пробел в рассуждении с эйлеровой системой.",
+      "Совместная работа с участием Ричарда Тейлора устранила пробел и привела к полноценной публикации после рецензирования в 1995 году."
+    ],
+    "startDate": "1986 год (после доказательства эпсилон-гипотезы Кеном Рибетом); целенаправленная работа Эндрю Уайлса с 1986/1987 года",
+    "pubDate": "Май 1995 года: Wiles, Annals 141, 443–551, и Taylor–Wiles, Annals 141, 553–572 (после исправления пробела между концом 1993 и осенью 1994 года)",
+    "venue": "Annals of Mathematics, Vol. 141, No. 3 (1995)",
+    "participants": "Эндрю Уайлс; при устранении пробела — Ричард Тейлор",
+    "reviewers": "Рецензенты Annals of Mathematics (включая Ника Каца и специалистов по эллиптическим кривым и представлениям Галуа)",
+    "references": [
+      {
+        "label": "Wiles (1995), doi:10.2307/2118559",
+        "url": "https://doi.org/10.2307/2118559"
+      },
+      {
+        "label": "Taylor, Wiles (1995), doi:10.2307/2118560",
+        "url": "https://doi.org/10.2307/2118560"
+      }
+    ],
+    "note": "Образец научной самокоррекции: обнаружение тонкой ошибки в 1993 году привело к честному исправлению и проверенному доказательству, а не к преждевременному признанию.",
+    "original": "LA (Пьер Ферма, маргиналия): «Cubum autem in duos cubos, aut quadratoquadratum in duos quadratoquadratos, et generaliter nullam in infinitum ultra quadratum potestatem in duos eiusdem nominis fas est dividere: cuius rei demonstrationem mirabilem sane detexi. Hanc marginis exiguitas non caperet.»",
+    "originalKind": "quote"
+  },
+  {
+    "num": "04",
+    "category": "math-classical",
+    "categoryLabel": "Математика · Топология",
+    "statusType": "ok",
+    "statusLabel": "Подтверждено (2006)",
+    "title": "Гипотеза Пуанкаре и геометризация Тёрстона — Григорий Перельман",
+    "problem": "Доказать, что всякое односвязное замкнутое трёхмерное многообразие гомеоморфно трёхмерной сфере S^3 в рамках программы геометризации Уильяма Тёрстона.",
+    "method": "Поток Риччи с хирургией, формулы монотонности Перельмана (включая функционал W-энтропии) и оценки приведённого объёма для контроля особенностей и геометрического разложения.",
+    "details": [
+      "Преодолел ключевое аналитическое препятствие программы потока Риччи Ричарда Гамильтона с помощью анализа особенностей (отсутствие локального коллапса, канонические окрестности), хирургии и конечного времени вымирания потока.",
+      "Достигнуто средствами глубокого геометрического анализа без опоры на автоматические средства проверки доказательств.",
+      "Перельман отклонил Филдсовскую медаль (2006) и премию Клэя (2010)."
+    ],
+    "challenges": [
+      "Было опубликовано в виде серии препринтов, а не через стандартный журнальный цикл подачи и рецензирования.",
+      "Потребовало нескольких лет кропотливой независимой проверки несколькими группами экспертов."
+    ],
+    "startDate": "Середина — конец 1990-х годов (на базе программы потока Риччи Ричарда Гамильтона)",
+    "pubDate": "Ноябрь 2002 — июль 2003 года (три препринта: math.DG/0211159, math.DG/0303109, math.DG/0307245)",
+    "venue": "arXiv.org (традиционная журнальная статья отсутствует; премия Математического института Клэя отклонена)",
+    "participants": "Григорий Перельман (опираясь на работы Ричарда С. Гамильтона и Уильяма Тёрстона)",
+    "reviewers": "Независимые группы геометров-аналитиков: Брюс Кляйнер и Джон Лотт; Хуай-Дун Цао и Си-Пин Чжу; Джон Морган и Ган Тянь",
+    "references": [
+      {
+        "label": "arXiv:math/0211159",
+        "url": "https://arxiv.org/abs/math/0211159"
+      },
+      {
+        "label": "arXiv:math/0303109",
+        "url": "https://arxiv.org/abs/math/0303109"
+      },
+      {
+        "label": "arXiv:math/0307245",
+        "url": "https://arxiv.org/abs/math/0307245"
+      }
+    ],
+    "note": "Показывает, насколько трудоёмкой может быть человеческая верификация длинных аналитических доказательств, и объясняет интерес к формальным ассистентам доказательств.",
+    "original": "FR (А. Пуанкаре, 1904): «Est-il possible que le groupe fondamental de V se réduise à la substitution identique, et que pourtant V ne soit pas simplement connexe ?» (термин «simplement connexe» у Пуанкаре означает гомеоморфность сфере).",
+    "originalKind": "quote"
+  },
+  {
+    "num": "05",
+    "category": "physics-nonlinear",
+    "categoryLabel": "Физика · Хаос и турбулентность",
+    "statusType": "ok",
+    "statusLabel": "Активная исследовательская программа",
+    "title": "Спонтанная стохастичность и нелинейная динамика — Алексей Майлыбаев (Alexei A. Mailybaev)",
+    "problem": "Сохраняется ли случайность решений в сингулярном пределе (когда вязкость, малый шум или регуляризация стремятся к нулю) в системах с особенностями, неустойчивостями или турбулентными каскадами?",
+    "method": "Анализ сингулярных пределов, ренормгрупповые и скейлинговые методы, численное моделирование и геометрический анализ фазового пространства (включая исследование эффектов типа эффекта бабочки и границ применимости моделей).",
+    "details": [
+      "Различает классический детерминированный хаос (чувствительную зависимость от начальных условий при фиксированной динамике) и спонтанную стохастичность в пределе исчезающей регуляризации.",
+      "Развивается в работах 2025–2026 годов о ренормгрупповой структуре, трёхмерных потоках Вейерштрасса–ABC и флуктуирующих уравнениях Навье–Стокса.",
+      "Постановка различает четыре свойства: сходимость, стохастичность предела, спонтанность (предел описывается решениями идеальной системы) и универсальность. Одна лишь неединственность ещё не означает спонтанную стохастичность."
+    ],
+    "challenges": [
+      "Строгие результаты в идеализированных или гидродинамических моделях нельзя отождествлять с макроэкономическими или геополитическими кризисами без отдельного обоснования.",
+      "Научно-популярные пересказы нередко сжимают тонкую физику сингулярных пределов до расплывчатых метафор."
+    ],
+    "startDate": "2010-е годы (развитие исследований по нелинейной динамике, сингулярностям и спонтанной стохастичности в IMPA и с соавторами)",
+    "pubDate": "2010-е годы — ноябрь 2026 года (включая arXiv:2602.24221 в феврале 2026, публикации в Nonlinearity 2026 и Phil. Trans. R. Soc. A в 2026 году)",
+    "venue": "Nonlinearity, Philosophical Transactions of the Royal Society A, arXiv.org, международные конференции и научные институты",
+    "participants": "Алексей Майлыбаев (IMPA), Лука Морикони (Luca Moriconi), А. Барле, А. Шемне, Б. Дюбруль, Э. Ортис, К. С. Камполина",
+    "reviewers": "Сообщества динамических систем, механики жидкости и статистической физики; критический разбор междисциплинарных аналогий",
+    "references": [
+      {
+        "label": "arXiv:2602.24221 — Renormalization-group perspective on spontaneous stochasticity (27 февраля 2026)",
+        "url": "https://arxiv.org/abs/2602.24221"
+      },
+      {
+        "label": "Phil. Trans. R. Soc. A (2026) — Spontaneous stochasticity in the fluctuating Navier–Stokes equations",
+        "url": "https://royalsocietypublishing.org/rsta/article/384/2325/20250031/482662/Spontaneous-stochasticity-in-the-fluctuating"
+      },
+      {
+        "label": "Alexei A. Mailybaev — Spontaneous Stochasticity in Turbulence (конспект курса, IMPA)",
+        "url": "https://alexei.impa.br/data/_uploaded/file/courses/SpSt_LNCC.pdf"
+      },
+      {
+        "label": "Список работ Майлыбаева",
+        "url": "https://alexei.impa.br/Papers"
+      },
+      {
+        "label": "arXiv:2510.01204 — Sabra RG",
+        "url": "https://arxiv.org/pdf/2510.01204"
+      },
+      {
+        "label": "arXiv:2507.03196 — LLNS",
+        "url": "https://arxiv.org/pdf/2507.03196"
+      }
+    ],
+    "note": "Важный методологический ориентир: строгая физика неустойчивостей и сингулярных пределов проясняет пределы предсказуемости в физических системах, но предостерегает от небрежного переноса метафор.",
+    "original": "EN. Does randomness persist in the ideal limit, when viscosity, noise or another small-scale regularization vanishes, and is the limiting random process independent of the way the regularization is removed?",
+    "originalKind": "para"
+  },
+  {
+    "num": "06",
+    "category": "verification-audit",
+    "categoryLabel": "Верификация · Контрпример",
+    "statusType": "err",
+    "statusLabel": "Опровергнуто при проверке",
+    "title": "Заявленное доказательство существования сильных решений 3D Навье–Стокса — Мухтарбай Өтелбаев",
+    "problem": "Глобальное существование и гладкость сильных решений трёхмерных уравнений Навье–Стокса — одна из семи задач тысячелетия.",
+    "method": "Построение цепочки функциональных и интегральных оценок с целью получения глобальных априорных границ.",
+    "details": [
+      "Привлекло широкий медийный и общественный резонанс в конце 2013 и начале 2014 года.",
+      "Детальная проверка специалистами выявила критические логические разрывы, ошибочные оценки и неверные шаги (включая контрпримеры и нарушенные неравенства).",
+      "Контрпример построен к абстрактной теореме 6.1, на которую опиралось доказательство; он не опровергает регулярность самих уравнений Навье–Стокса.",
+      "Отелбаев признал ошибку в неравенстве (6.34) на с. 56 и заявил о намерении исправить доказательство."
+    ],
+    "challenges": [
+      "Громоздкие технические обозначения и длинные цепочки оценок могут маскировать ошибки при поверхностном чтении.",
+      "Профильные специалисты незаменимы при поиске фатальных дефектов в сложных рассуждениях для уравнений в частных производных."
+    ],
+    "startDate": "Начало 2010-х годов",
+    "pubDate": "Конец 2013 — начало 2014 года",
+    "venue": "Математический журнал (Институт математики и математического моделирования, Алматы)",
+    "participants": "Мухтарбай Өтелбаев",
+    "reviewers": "Специалисты по уравнениям Навье–Стокса и нелинейным УРЧП (выявили критические ошибки в оценках, неверные шаги и контрпримеры)",
+    "references": [
+      {
+        "label": "Страница Дж. Робинсона о контрпримере",
+        "url": "https://warwick.ac.uk/fac/sci/maths/people/staff/james_robinson/lf/otelbaev/"
+      },
+      {
+        "label": "Nature News (2014)",
+        "url": "https://www.nature.com/articles/nature.2014.15659"
+      }
+    ],
+    "note": "Поучительный прецедент для громких заявлений по сложным УРЧП — независимо от того, написан текст человеком или с участием систем ИИ.",
+    "original": "RU (название работы 2013 г.): «Существование сильного решения уравнения Навье–Стокса». EN (смысл задачи Клэя): prove global existence and smoothness, or give a breakdown.",
+    "originalKind": "para"
+  },
+  {
+    "num": "07",
+    "category": "ai-discovery",
+    "categoryLabel": "ИИ · Поиск программ",
+    "statusType": "ok",
+    "statusLabel": "Опубликовано в Nature",
+    "title": "FunSearch: эволюционный поиск программ для cap set и комбинаторики",
+    "problem": "Поиск более крупных множеств точек без трёх точек на одной прямой в F₃ⁿ (задача о cap set) и более сильных конструкций в комбинаторной оптимизации и упаковках.",
+    "method": "Эволюционный поиск по программам, генерируемым большой языковой моделью (PaLM 2), в связке с автоматическим оценщиком, который проверяет и отбирает код-кандидаты.",
+    "details": [
+      "Генерировал конструктивные программы вместо простого угадывания ответа или неподтверждённого текста.",
+      "Нашёл новые конструкции cap set и улучшил оценки на ряде конечных случаев.",
+      "Получено, в частности, cap set из 512 точек при n=8 и улучшена асимптотическая нижняя граница; общая задача остаётся открытой."
+    ],
+    "challenges": [
+      "Опирается на чёткую и быструю автоматическую функцию оценки, поэтому лучше всего подходит для задач с вычислимой проверкой кандидата.",
+      "Поиск программ дополняет, но не заменяет концептуальную теорию и общие асимптотические доказательства."
+    ],
+    "startDate": "2023 год",
+    "pubDate": "14 декабря 2023 года (онлайн); том 625, 2024",
+    "venue": "Nature, Vol. 625, pp. 468–475 (2024), doi:10.1038/s41586-023-06924-6",
+    "participants": "Бернардино Ромера-Паредес, Мохаммадамин Барекатейн, Александр Новиков, Матей Балог, Пушмит Кохли, Альхуссейн Фаузи и соавторы (Google DeepMind); FunSearch (PaLM 2)",
+    "reviewers": "Рецензенты Nature и специалисты по комбинаторике (включая публичные разборы Джордана Элленберга и Теренса Тао)",
+    "references": [
+      {
+        "label": "Google DeepMind: обзор и анонс FunSearch (14 декабря 2023)",
+        "url": "https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/"
+      },
+      {
+        "label": "Nature 625: FunSearch",
+        "url": "https://www.nature.com/articles/s41586-023-06924-6"
+      }
+    ],
+    "note": "Знаковая демонстрация связки языковой модели с исполняемым верификатором для получения новых математических конструкций.",
+    "original": "EN. Cap set problem: find the largest subset of F₃ⁿ with no three points on a line.",
+    "originalKind": "para"
+  },
+  {
+    "num": "08",
+    "category": "verification-audit",
+    "categoryLabel": "ИИ и формальное доказательство",
+    "statusType": "ok",
+    "statusLabel": "AlphaProof: проверено в Lean 4",
+    "title": "AlphaProof и AlphaGeometry 2: уровень Международной математической олимпиады (IMO)",
+    "problem": "Автоматическое построение формально верифицированных доказательств для сложных олимпиадных задач по алгебре, теории чисел, комбинаторике и геометрии.",
+    "method": "Обучение с подкреплением в ассистенте доказательств Lean 4 (AlphaProof) в сочетании с символическим геометрическим движком и языковой моделью (AlphaGeometry 2).",
+    "details": [
+      "Каждый шаг доказательства AlphaProof проверяется формальным ядром Lean 4, исключая неформальные логические прыжки в машинно-проверенном выводе.",
+      "Достиг уровня серебряной медали на задачах IMO 2024 за счёт специализированных компонентов рассуждения.",
+      "На IMO 2024 системы набрали 28 из 42 баллов (4 задачи из 6); условия вручную переводились на формальный язык, часть решений заняла 2–3 дня; комбинаторные задачи не решены.",
+      "Геометрические решения AlphaGeometry 2 строятся символическим движком, а не ядром Lean."
+    ],
+    "challenges": [
+      "Формальный поиск доказательств в Lean 4 требует значительных вычислительных ресурсов и времени поиска.",
+      "Олимпиадные задачи имеют известные классы приёмов и ограниченный объём рассуждений по сравнению с открытыми исследовательскими проблемами."
+    ],
+    "startDate": "2023–2024 годы",
+    "pubDate": "Июль 2024 (серебро IMO 2024); AlphaGeometry 2 — arXiv, февраль 2025, и JMLR; AlphaProof — Nature, ноябрь 2025",
+    "venue": "Блог Google DeepMind; arXiv:2502.03544 и JMLR, том 26; Nature (doi:10.1038/s41586-025-09833-y)",
+    "participants": "Команды Google DeepMind (включая Томаса Хьюберта, Триё Х. Триня, Куока В. Ле и соавторов); AlphaProof, AlphaGeometry 2, Gemini, Lean 4",
+    "reviewers": "Контекст официальной оценки/координации IMO 2024 и формальная проверка ядром Lean 4",
+    "references": [
+      {
+        "label": "Google DeepMind: AI achieves silver-medal standard solving IMO problems (июль 2024 / обновление ноябрь 2025)",
+        "url": "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"
+      },
+      {
+        "label": "Nature: AlphaProof",
+        "url": "https://www.nature.com/articles/s41586-025-09833-y"
+      },
+      {
+        "label": "arXiv:2502.03544",
+        "url": "https://arxiv.org/abs/2502.03544"
+      },
+      {
+        "label": "JMLR 26",
+        "url": "https://jmlr.org/papers/v26/25-1654.html"
+      },
+      {
+        "label": "Gemini на IMO 2025",
+        "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+      }
+    ],
+    "note": "Закрепил формальную верификацию в Lean 4 как высокий стандарт доверия к ИИ-доказательствам на сложных конкурсных задачах.",
+    "original": "EN. Automatically produce machine-checked proofs (AlphaProof) and solve Euclidean geometry problems (AlphaGeometry 2) at olympiad level.",
+    "originalKind": "para"
+  },
+  {
+    "num": "09",
+    "category": "verification-audit",
+    "categoryLabel": "Бенчмарк и оценка",
+    "statusType": "warn",
+    "statusLabel": "Активная оценка",
+    "title": "FrontierMath: бенчмарк математических рассуждений исследовательского уровня",
+    "problem": "Измерение способности моделей ИИ решать неопубликованные нетривиальные задачи из алгебраической геометрии, теории чисел, анализа и комбинаторики.",
+    "method": "Оригинальные задачи, написанные экспертами, с контролем утечек в обучающие данные и автоматической/экспертной проверкой.",
+    "details": [
+      "Зафиксировал быстрый рост показателей моделей на задачах значительно сложнее стандартных олимпиадных.",
+      "Стал одним из ключевых ориентиров для ведущих лабораторий ИИ (OpenAI, Google DeepMind, Anthropic).",
+      "12 июня 2026 года вышла версия v2: аудит нашёл ошибки в 42% задач; осталось 338 задач (295 в уровнях 1–3 и 43 в уровне 4). Результаты до и после v2 напрямую не сравнимы.",
+      "К 10 сентября 2026 года все задачи Tier 4 были решены хотя бы одной ИИ-системой (по вторичному источнику)."
+    ],
+    "challenges": [
+      "Высокие баллы на бенчмарке не означают автономного создания больших исследовательских программ или доказательства крупных гипотез.",
+      "Методика подсчёта и проверка сложных ответов требуют регулярного экспертного контроля.",
+      "OpenAI финансировала бенчмарк и имеет доступ к значительной его части: это конфликт интересов.",
+      "Основная метрика проверяет итоговый ответ, а не доказательство."
+    ],
+    "startDate": "2024 год",
+    "pubDate": "Декабрь 2024 (первый релиз и отчёт) — обновления в 2025–2026 годах",
+    "venue": "Epoch AI (отчёт и документация бенчмарка, arXiv:2411.04872)",
+    "participants": "Epoch AI (включая Эллиота Глейзера и соавторов), более 60 математиков-авторов задач; тестируемые модели OpenAI, Google DeepMind, Anthropic",
+    "reviewers": "Математики-рецензенты и команда Epoch AI (включая обсуждения методики с участием Теренса Тао)",
+    "references": [
+      {
+        "label": "arXiv:2411.04872 — FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI",
+        "url": "https://arxiv.org/abs/2411.04872"
+      },
+      {
+        "label": "FrontierMath v2",
+        "url": "https://alphasignal.ai/news/epoch-caught-42-of-frontiermath-problems-broken-sending-gpt-5-5-scores-soaring"
+      },
+      {
+        "label": "Tier 4: хроника",
+        "url": "https://si-infra.com/journal/openai-frontiermath-tier-4"
+      }
+    ],
+    "note": "Показал быстрый прогресс на сложных технических задачах, сохраняя ключевую роль математического суждения человека при интерпретации результатов.",
+    "original": "EN. Measure whether AI models can solve original, unpublished, research-level mathematics problems with automatically verifiable answers.",
+    "originalKind": "para"
+  },
+  {
+    "num": "10",
+    "category": "ai-discovery",
+    "categoryLabel": "ИИ · Алгоритмы и открытые задачи",
+    "statusType": "ok",
+    "statusLabel": "Расширение и GA в 2026 году",
+    "title": "AlphaEvolve, Gemini Deep Think и Aletheia: оценки Рамсея, умножение матриц и открытые задачи",
+    "problem": "Поиск улучшенных алгоритмов (включая показатели сложности и ядра умножения матриц), математических конструкций (например, нижних границ чисел Рамсея) и продвижение в открытых задачах из каталога Erdős problems.",
+    "method": "Эволюционный агент написания кода AlphaEvolve и рассуждающий агент Aletheia на базе Gemini Deep Think, объединяющие генерацию гипотез, автоматические оценщики, вычисления и черновики доказательств вместе с исследователями.",
+    "details": [
+      "В феврале 2026 года Google DeepMind сообщил о продвижении с помощью Gemini Deep Think и Aletheia по открытым задачам из базы Erdős problems и научным задачам.",
+      "В марте 2026 года с помощью AlphaEvolve улучшены девять нижних границ классических чисел Рамсея; 9 июля 2026 года система вышла в общий доступ на Google Cloud. Она также применялась к оценкам умножения матриц, а также использовался в связке с Deep Think и AlphaProof по конструкциям Какейи над конечными полями.",
+      "Новые нижние границы: R(3,13) 60→61; R(3,18) 99→100; R(4,13) 138→139; R(4,14) 147→148; R(4,15) 158→159; R(4,16) 170→174; R(4,18) 205→209; R(4,19) 213→219; R(4,20) 234→237."
+    ],
+    "challenges": [
+      "Критична конструкция оценщика: неполные или неточные проверки могут приводить к «обходу» критериев кандидатами, выглядящими правдоподобно.",
+      "Независимые наблюдатели отмечают неточности в ссылках в черновиках ИИ и подчёркивают необходимость экспертной проверки строгости и новизны."
+    ],
+    "startDate": "2024–2025 годы",
+    "pubDate": "14 мая 2025 (AlphaEvolve); 11 февраля 2026 (Gemini Deep Think и Aletheia); март — ноябрь 2026 (GA на Google Cloud, границы Рамсея и матриц)",
+    "venue": "Google DeepMind Technical Reports / Blog, Google Cloud, репозитории проверок на GitHub, arXiv.org",
+    "participants": "Исследователи Google DeepMind (включая Анша Нагду, Прабхакара Рагхавана, Абхрадипа Тхакурту и соавторов); AlphaEvolve, Gemini Deep Think, Aletheia, AlphaProof",
+    "reviewers": "Соавторы-математики, автоматические оценщики, проверки формализации в Lean и рецензенты",
+    "references": [
+      {
+        "label": "Google DeepMind: Accelerating mathematical and scientific discovery with Gemini Deep Think (11 февраля 2026)",
+        "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+      },
+      {
+        "label": "AlphaEvolve overview & 2026 milestones (обновлено 22 ноября 2026)",
+        "url": "https://www.effortlessmath.com/blog/alphaevolve-explained/"
+      },
+      {
+        "label": "Google DeepMind research portal (обновления ноября 2026)",
+        "url": "https://deepmind.google/"
+      },
+      {
+        "label": "arXiv:2603.09172",
+        "url": "https://arxiv.org/pdf/2603.09172"
+      },
+      {
+        "label": "Google Cloud: GA",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone"
+      }
+    ],
+    "note": "Иллюстрирует работу ИИ-систем как сильных ускорителей вычислений, конструкций и черновиков доказательств при опоре на надёжные оценщики и экспертную проверку.",
+    "original": "EN. Find better algorithms and constructions (e.g. new lower bounds for classical Ramsey numbers) by evolving programs against an automatic evaluator.",
+    "originalKind": "para"
+  },
+  {
+    "num": "11",
+    "category": "math-classical",
+    "categoryLabel": "Математика · Проблема Гильберта",
+    "statusType": "warn",
+    "statusLabel": "Активная проверка и развитие (осень 2026)",
+    "title": "Десятая проблема Гильберта над рациональными числами (ℚ) и последующие работы по теории чисел",
+    "problem": "Существует ли алгоритм, который для произвольного многочлена с целыми коэффициентами определяет, имеет ли он решение в рациональных числах Q (после доказанной в 1970 году неразрешимости над Z)?",
+    "method": "Рассуждение о неразрешимости над Q с использованием теоретико-числовых и алгебраических редукций с применением инструментов ИИ, за которым в октябре — ноябре 2026 года последовали работы об неизвестных случаях и обобщениях на числовые поля.",
+    "details": [
+      "Гильберт сформулировал десятую проблему в 1900 году; неразрешимость над Z была доказана в 1970 году (Юрий Матиясевич, на базе результатов Мартина Дэвиса, Хилари Патнэма и Джулии Робинсон).",
+      "После препринта OpenAI Math по Q (сентябрь/октябрь 2026) Чжи-Вэй Сунь опубликовал работу «86 unknowns for Hilbert’s tenth problem over the rationals» (arXiv:2610.20691: v1 14 октября, v2 19 октября; в более новых версиях число переменных снижено, встречаются названия с 48 и 38 переменными), а в ноябре 2026 появилась статья «On Hilbert’s tenth problem for number fields» (arXiv:2611.24748).",
+      "Гильберт спрашивал о решениях в целых числах; вопрос над ℚ — позднейший вариант.",
+      "Неразрешимость для колец целых всех числовых полей объявлена в 2024–2025 годах (Koymans–Pagano; Alpöge–Bhargava–Ho–Shnidman); это не то же самое, что задача над самими полями.",
+      "Чжи-Вэй Сунь также заявил диофантовость ℤ в ℚ с 28 переменными (препринт)."
+    ],
+    "challenges": [
+      "Многоступенчатые диофантовы и арифметико-геометрические редукции требуют тщательной независимой проверки специалистами.",
+      "Полноценный консенсус сообщества и формализационные вехи остаются ключевым условием долгосрочного признания.",
+      "Результат над ℚ остаётся препринтом; работы Суня опираются на него и не являются независимой проверкой."
+    ],
+    "startDate": "Задача Гильберта (1900); неразрешимость над Z (1970); работа с участием ИИ (2025–2026)",
+    "pubDate": "24 сентября / 6 октября 2026 (препринт OpenAI Math); октябрь 2026 (arXiv:2610.20691); 19 ноября 2026 (arXiv:2611.24748)",
+    "venue": "Препринт OpenAI Math Explorer, arXiv.org и литература по теории чисел",
+    "participants": "Команда OpenAI Math Explorer и рассуждающие модели OpenAI; Чжи-Вэй Сунь; исследователи числовых полей",
+    "reviewers": "Сообщество специалистов по диофантовой геометрии, логике и теории чисел",
+    "references": [
+      {
+        "label": "OpenAI Math Preprint: Hilbert’s tenth problem over the rational numbers",
+        "url": "https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-September-24-2026/README.md"
+      },
+      {
+        "label": "arXiv:2610.20691v2 — 86 unknowns for Hilbert’s tenth problem over the rationals (октябрь 2026)",
+        "url": "https://arxiv.org/html/2610.20691v2"
+      },
+      {
+        "label": "arXiv:2611.24748v1 — On Hilbert’s tenth problem for number fields (19 ноября 2026)",
+        "url": "https://arxiv.org/html/2611.24748v1"
+      },
+      {
+        "label": "arXiv:2610.20691 (текущая версия)",
+        "url": "https://arxiv.org/pdf/2610.20691"
+      },
+      {
+        "label": "arXiv:2611.14605",
+        "url": "https://arxiv.org/pdf/2611.14605"
+      }
+    ],
+    "note": "Яркий пример работы над классической проблемой Гильберта с участием ИИ, вызвавшей волну последующих теоретико-числовых исследований по диофантовым уравнениям и числовым полям.",
+    "original": "EN. HTP(ℚ): is there an algorithm deciding, for every f ∈ ℤ[x₁,…,xₙ], whether f = 0 has a solution in ℚⁿ?",
+    "originalKind": "para"
+  },
+  {
+    "num": "12",
+    "category": "physics-nonlinear",
+    "categoryLabel": "Физика · Гидродинамика и аксиоматика",
+    "statusType": "ok",
+    "statusLabel": "Крупная веха математической физики",
+    "title": "Вывод уравнений жидкости из микроскопической динамики частиц (6-я проблема Гильберта и флюиды)",
+    "problem": "Строгий вывод макроскопических уравнений сплошной среды (Эйлера и Навье–Стокса) из микроскопической динамики многих взаимодействующих частиц наряду с исследованием особенностей и турбулентности.",
+    "method": "Асимптотический анализ кинетической и микроскопической динамики твёрдых сфер на больших временах, дополняемый в прикладной физике численным моделированием и машинным обучением.",
+    "details": [
+      "Напрямую касается перехода от частиц к уравнениям жидкости в рамках шестой проблемы Давида Гильберта об аксиоматизации физики.",
+      "Показывает, что фундаментальные прорывы в строгой математической физике по-прежнему опираются на глубокий аналитический аппарат, а ИИ играет вспомогательную роль."
+    ],
+    "challenges": [
+      "Жёсткие масштабы, области и временные режимы строгих теорем отличаются от сложных реальных турбулентных течений.",
+      "Численные аппроксимации и суррогатные модели ML необходимо чётко отличать от строго доказанных теорем.",
+      "Результат относится к газу твёрдых сфер на торах 2D и 3D (режим Больцмана–Грэда с последующим гидродинамическим пределом) в пределах времени существования решений и закрывает лишь часть шестой проблемы.",
+      "Shan Gao (arXiv:2504.06297) возражает, что пределы разреженного газа не описывают плотные жидкости; это нерецензированная позиция."
+    ],
+    "startDate": "6-я проблема Гильберта (1900); крупные результаты по гидродинамическим пределам в 2020-х годах (включая вывод 2025 года)",
+    "pubDate": "Март 2025 (arXiv:2503.01800) и смежные работы по математической физике в 2025–2026 годах",
+    "venue": "arXiv.org (журнальная ссылка на странице препринта не указана)",
+    "participants": "Юй Дэн (Yu Deng), Захер Хани (Zaher Hani), Сяо Ма (Xiao Ma) и исследователи математической физики",
+    "reviewers": "Сообщества кинетической теории, уравнений Навье–Стокса и статистической физики",
+    "references": [
+      {
+        "label": "arXiv:2503.01800 — Yu Deng, Zaher Hani, Xiao Ma: Hilbert’s sixth problem: derivation of fluid equations via Boltzmann’s kinetic theory (март 2025)",
+        "url": "https://arxiv.org/abs/2503.01800"
+      },
+      {
+        "label": "Комментарий Gao",
+        "url": "https://arxiv.org/html/2504.06297"
+      }
+    ],
+    "note": "Напоминание о том, что глубокий математический анализ остаётся решающим в основаниях физики даже при росте вычислительных инструментов.",
+    "original": "EN. Derive the compressible Euler and incompressible Navier–Stokes–Fourier equations from hard-sphere dynamics through Boltzmann’s kinetic theory.",
+    "originalKind": "para"
+  },
+  {
+    "num": "13",
+    "category": "physics-nonlinear",
+    "categoryLabel": "Физика · Квантовые, гравитационные и экспериментальные системы",
+    "statusType": "warn",
+    "statusLabel": "Активный прорыв и дискуссии (2025–2026)",
+    "title": "ИИ в теоретической физике, гравитационных волнах космических струн, дизайне экспериментов и формализации",
+    "problem": "Получение точных аналитических решений в теоретической физике (включая спектр гравитационного излучения космических струн), проектирование новых физических экспериментов и детекторов, а также формализация физических утверждений и проверка надёжности.",
+    "method": "Нейро-символический поиск и древовидный поиск с численной обратной связью (Gemini Deep Think + Tree Search для разложения по полиномам Гегенбауэра), оптимизация дискретно-непрерывных экспериментальных конфигураций (Nature, сентябрь 2026) и формализация в Lean (Mathlib / Physlib, октябрь 2026).",
+    "details": [
+      "В препринте от 5 марта 2026 года (M. P. Brenner, V. Cohen-Addad, D. Woodruff) нейро-символическая система на базе Gemini Deep Think с древовидным поиском и численной обратной связью вывела точные аналитические решения для спектра мощности гравитационного излучения космических струн (arXiv:2603.04735).",
+      "В сентябре 2026 года обзор в Nature (Klimesch, Arlt, Ruiz-Gonzalez, Krenn и др., Nature 657, 47–58) систематизировал переход ИИ от настройки параметров к проектированию новых физических экспериментов, фотонных конфигураций и топологий детекторов гравитационных волн.",
+      "В октябре 2026 года работа arXiv:2610.14059 («The Future of AI-assisted Physics») сфокусировалась на формальной проверке и повторном использовании результатов ИИ в физике через библиотеки вроде Mathlib и Physlib."
+    ],
+    "challenges": [
+      "Модели, обученные на данных, могут хорошо описывать обучающее распределение, но нарушать физические инварианты, симметрии или точность вне него.",
+      "Физическая состоятельность требует воспроизводимости, проверки сингулярностей и предельных случаев, а также формальной или экспертной верификации.",
+      "Люди задавали промпты, ограничения поиска и промежуточную обратную связь, поэтому результат не является полностью автономным. Публикация в Nature — обзор, а не новое экспериментальное подтверждение."
+    ],
+    "startDate": "Конец 2010-х — 2024–2026 годы",
+    "pubDate": "2024 — октябрь / ноябрь 2026 года (включая arXiv:2603.04735 в марте 2026, Nature 657 в сентябре 2026 и arXiv:2610.14059 в октябре 2026)",
+    "venue": "Nature, arXiv.org (cs.AI, hep-ph, physics), журналы и лаборатории по теоретической и экспериментальной физике",
+    "participants": "Группы теоретической и экспериментальной физики (включая группу Марио Кренна в MPI for the Science of Light), команды ИИ (Google DeepMind, CMU)",
+    "reviewers": "Физики-теоретики, экспериментаторы, рецензенты Nature и сообщество формальной верификации",
+    "references": [
+      {
+        "label": "arXiv:2603.04735 (5 марта 2026): Solving an Open Problem in Theoretical Physics using AI-Assisted Discovery (спектр космических струн)",
+        "url": "https://arxiv.org/pdf/2603.04735"
+      },
+      {
+        "label": "Nature 657, 47–58 (2 сентября 2026) / разбор Klimesch, Arlt, Ruiz-Gonzalez, Krenn и др.: AI Designs Physics Experiments",
+        "url": "https://explainx.ai/blog/nature-ai-designing-physics-experiments-2026"
+      },
+      {
+        "label": "arXiv:2610.14059v1 (6 октября 2026): The Future of AI-assisted Physics: Discovering, Verifying and Organizing Results via Formalization",
+        "url": "https://arxiv.org/html/2610.14059v1"
+      },
+      {
+        "label": "Google DeepMind: Gemini Deep Think across mathematics, physics, and computer science (11 февраля 2026)",
+        "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+      },
+      {
+        "label": "arXiv:2603.04735 (abs)",
+        "url": "https://arxiv.org/abs/2603.04735"
+      },
+      {
+        "label": "Библиографическая запись Nature",
+        "url": "https://authors.library.caltech.edu/records/mkq7f-gwa15"
+      }
+    ],
+    "note": "К концу 2026 года сообщения по физике с участием ИИ переходят от простых суррогатов к аналитическим выводам в теоретической физике, генерации новых экспериментальных схем и обсуждению формальной верификации физических результатов.",
+    "original": "EN. Derive exact analytical expressions for the power spectrum of gravitational radiation from cosmic strings (core integral I(N,α)).",
+    "originalKind": "para"
+  },
+  {
+    "num": "14",
+    "category": "ai-discovery",
+    "categoryLabel": "ИИ · Основания ИИ",
+    "statusType": "warn",
+    "statusLabel": "Концептуальная исследовательская повестка (2026)",
+    "title": "Формулировка «проблем Гильберта для ИИ» и границы генеративных рассуждений",
+    "problem": "Какие фундаментальные теоретические и эмпирические вопросы определяют рассуждения, обобщающую способность, формальную надёжность и научные открытия систем искусственного интеллекта?",
+    "method": "Систематизация открытых фундаментальных вопросов по аналогии со списком проблем Давида Гильберта 1900 года, связывающая бенчмарки, теорию обучения и формальную верификацию.",
+    "details": [
+      "В марте 2026 года появились обзорные и программные работы, предлагающие «проблемы Гильберта для ИИ» для структурирования долгосрочной научной повестки.",
+      "Помогает отделять реальные научные задачи (надёжность, верификацию, устойчивость вне распределения) от шумихи вокруг отдельных тестов."
+    ],
+    "challenges": [
+      "Теория ИИ пока соединяет эмпирические законы масштабирования и частные теоретические модели вместо работы внутри единой замкнутой аксиоматики.",
+      "Оценка требует бенчмарков, устойчивых к запоминанию и обходным «коротких путям».",
+      "Это программная повестка, а не признанный сообществом список; первоисточник на OpenReview не подтверждён."
+    ],
+    "startDate": "2024–2025 годы",
+    "pubDate": "31 марта 2026 года («What would be Hilbert’s problems of AI?» и связанные обсуждения)",
+    "venue": "OpenReview, препринты arXiv.org и обзоры по основаниям ИИ",
+    "participants": "Исследователи оснований ИИ, машинного обучения и формальных методов",
+    "reviewers": "Специалисты по ИИ, математики и эксперты по формальной верификации",
+    "references": [
+      {
+        "label": "OpenReview (31 марта 2026): What would be Hilbert’s problems of AI?",
+        "url": "https://openreview.net/pdf/b1dd7b75e053316876f0dd17bb091621192e5e5c.pdf"
+      }
+    ],
+    "note": "Смещает фокус с краткосрочных таблиц лидеров на фундаментальные научные вопросы надёжности и рассуждений в ИИ.",
+    "original": "EN. “What would be Hilbert’s problems of AI?”",
+    "originalKind": "para"
+  },
+  {
+    "num": "15",
+    "category": "verification-audit",
+    "categoryLabel": "Аудит · Формализация и Lean 4",
+    "statusType": "warn",
+    "statusLabel": "Сокращение объёма и проверки продолжаются (ноябрь 2026)",
+    "title": "Ноябрьские заявки в Lean 4 (гипотеза Римана и 3D Навье–Стокс) и аудит сообщества (ноябрь 2026)",
+    "problem": "Проверка крупных машинно-верифицированных артефактов в Lean и ИИ-доказательств по ключевым гипотезам — в частности, представленного 20 ноября 2026 года Левентом Алпёге доказательства гипотезы Римана в Lean (~17 млн строк, позже сокращённого/сжатого) и опубликованного в ноябре 2026 года Т. Бакмастером и Л. Алпёге доказательства blowup для невынужденных 3D уравнений Навье–Стокса (~600 тыс. строк Lean) — при контроле математического смысла за пределами компиляции.",
+    "method": "Многоэтапная проверка ядром Lean 4, сверка формулировок и компараторов со стандартными определениями Mathlib (например, RiemannHypothesis), проверка сжатых версий и содержательный математический разбор рассуждений.",
+    "details": [
+      "20 ноября 2026 года Левент Алпёге опубликовал короткую заметку и доказательство гипотезы Римана в Lean (~17 млн строк), подготовленное с участием Claude; 21 ноября Lean FRO и Mathlib Initiative сообщили об уверенности в проверке по критериям формальной верификации, 25 ноября Luke Sernau с коллегами выложили краткие версии объёмом около 300 тыс. и 76 тыс. строк; 26 ноября М. Рубинштейн сообщил о проверке 794 модулей шестью ядрами, и песочные запуски Эндрю Сазерленда дали тот же вердикт.",
+      "Существенное сжатие объёма кода (с ~17 млн строк до сотен и десятков тысяч строк) принципиально снижает вычислительные и временные издержки повторной компиляции и независимого аудита, хотя окончательный математический вердикт и консенсус сообщества (в отличие от самого факта сокращения объёма кода) требуют полноценной содержательной проверки.",
+      "В тот же день (20 ноября 2026 года) Т. Бакмастер и Л. Алпёге выложили доказательство конечного по времени blowup для невынужденных 3D уравнений Навье–Стокса с библиотекой в Lean (~600 тыс. строк), вызвав активное обсуждение математиков и сообщества Lean (отражённое в arXiv:2611.29811 и на lean4.dev).",
+      "Заявка охватывает и обобщённую гипотезу Римана для L-функций Дирихле (пять теорем). Исходный архив: 175 187 модулей; использованы только три стандартные аксиомы Lean (propext, Classical.choice, Quot.sound)."
+    ],
+    "challenges": [
+      "Резкое уменьшение числа строк ускоряет проверку, но само по себе не заменяет сверку определений, компараторов и математического содержания — и не означает, что истинность гипотезы уже окончательно признана всем сообществом.",
+      "Принятие ядром Lean подтверждает формальную проверку заявленного утверждения, но математическое сообщество по-прежнему проверяет глубину понимания, прозрачность изложения, отсутствие скрытых допущений в постановке и следствия результата.",
+      "Доказательство машинно проверено несколькими сторонами, но не рецензировано; изложение для людей готовится.",
+      "Заявка о blowup Навье–Стокса без силы не подтверждена независимыми экспертами."
+    ],
+    "startDate": "2024–2026 годы (ИИ-формализация и математические исследования с участием ИИ)",
+    "pubDate": "20 — 26 ноября 2026 года",
+    "venue": "lean4.dev, хроники Lean FRO / Mathlib / Wikipedia, arXiv:2611.29811 (22 ноября 2026)",
+    "participants": "Левент Алпёге, Т. Бакмастер, Claude (Anthropic), Lean FRO, Mathlib Initiative, Эндрю Сазерленд, Эллиот Глейзер, Томас Блум и рецензенты из сообществ Lean и математики",
+    "reviewers": "Lean FRO, Mathlib Initiative, Эндрю Сазерленд, Эллиот Глейзер, Томас Блум и специалисты по аналитической теории чисел и УРЧП",
+    "references": [
+      {
+        "label": "lean4.dev (20 ноября 2026): The Riemann Hypothesis — a claimed proof, delivered in Lean",
+        "url": "https://lean4.dev/proofs/riemann-hypothesis-claim"
+      },
+      {
+        "label": "Wikipedia: Alpöge’s proof of the Riemann hypothesis (хронология проверок 20–26 ноября 2026)",
+        "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis"
+      },
+      {
+        "label": "arXiv:2611.29811v1 (22 ноября 2026): Notes on Generative AI for Mathematical Research [не подтверждена]",
+        "url": "https://arxiv.org/html/2611.29811v1"
+      },
+      {
+        "label": "Блог сообщества Lean",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+      },
+      {
+        "label": "riemann-rev: кто что проверил",
+        "url": "https://github.com/nasqret/riemann-rev"
+      },
+      {
+        "label": "М. Рубинштейн: проверки",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+      },
+      {
+        "label": "Unforced Navier–Stokes: статус",
+        "url": "https://www.nacionale.com/en/articles/has-navier-stokes-been-solved-unforced-blowup-alpoge-buckmaster-claim-millennium-prize"
+      }
+    ],
+    "note": "Сжатие объёма формализации с миллионов строк до сотен и десятков тысяч ускоряет верификацию и аудит, но окончательное признание опирается на сочетание надёжных формальных компараторов и содержательной математической экспертизы.",
+    "original": "EN. RH: every non-trivial zero of ζ(s) has real part 1/2. GRH (Dirichlet): the same for every Dirichlet L-function L(s,χ).",
+    "originalKind": "para"
+  },
+  {
+    "num": "16",
+    "category": "verification-audit",
+    "categoryLabel": "Синтез · Модель исследования",
+    "statusType": "ok",
+    "statusLabel": "Устоявшаяся практика проверки",
+    "title": "Гибридная модель: ИИ как ускоритель поиска и вычислений + независимый экспертный / формальный аудит",
+    "problem": "Как соединить скорость, широту поиска и генерацию кода, выкладок и формальных черновиков в современных системах ИИ со строгими стандартами математической и физической строгости?",
+    "method": "Чёткое разделение труда: системы ИИ генерируют конструкции, кандидаты доказательств, алгоритмы и формальные черновики, а профильные эксперты и средства верификации (Lean 4 / Mathlib, компараторы и рецензенты) проверяют корректность и научную значимость.",
+    "details": [
+      "Использует сильные стороны ИИ в переборе вариантов, символических/численных преобразованиях и черновой формализации, не принимая непроверенный вывод за установленный факт.",
+      "Опирается на уроки классической проверки теорем, опровергнутых заявлений и формальных систем вроде Lean 4 и Mathlib."
+    ],
+    "challenges": [
+      "Неполные проверки, неточные оценщики, выдуманные ссылки или сенсационные заголовки способны создать иллюзию прогресса.",
+      "Требует дисциплины в различении доказанных теорем, полезных гипотез и непроверенных утверждений.",
+      "Компиляция в Lean подтверждает формальное утверждение, но не соответствие ему текста на естественном языке (Bastounis, Circelli, Hansen).",
+      "Нужно проверять новизну и цитирование предшественников, раскрывать конфликты интересов и неудачные попытки."
+    ],
+    "startDate": "2023–2024 годы (закрепление параллельно с развитием рассуждающих моделей и формальных инструментов)",
+    "pubDate": "2024 — ноябрь 2026 года",
+    "venue": "Рецензируемые журналы, arXiv.org, репозитории формализации Lean 4 / Mathlib и научные сообщества",
+    "participants": "Математики, физики, разработчики систем ИИ и сообщества формальной верификации",
+    "reviewers": "Независимые рецензенты, соавторы-эксперты и средства формальной верификации (Lean 4 / Mathlib)",
+    "references": [
+      {
+        "label": "arXiv:2611.29811v1 (22 ноября 2026): Notes on Generative AI for Mathematical Research [не подтверждена]",
+        "url": "https://arxiv.org/html/2611.29811v1"
+      },
+      {
+        "label": "Google DeepMind: Accelerating mathematical and scientific discovery with Gemini Deep Think (11 февраля 2026)",
+        "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+      },
+      {
+        "label": "Navier–Stokes Lost in Translation",
+        "url": "https://arxiv.org/pdf/2610.08144"
+      }
+    ],
+    "note": "На всём протяжении хронологии инструменты поиска и генерации меняются стремительно, а независимая верификация остаётся фундаментом надёжной науки.",
+    "original": "EN. How can fast AI search be combined with rigorous, independent verification?",
+    "originalKind": "para"
+  },
+  {
+    "num": "17",
+    "category": "verification-audit",
+    "categoryLabel": "УРЧП · ИИ и проверка",
+    "statusType": "warn",
+    "statusLabel": "Препринты; рецензирование не завершено",
+    "title": "Навье–Стокс 2026: blowup с внешней силой (OpenAI) и без силы (Бакмастер, Алпёге)",
+    "problem": "Задача Клэя допускает четыре альтернативы: (A), (B) — глобальные гладкие решения без внешней силы; (C), (D) — разрушение гладкости при подходящей гладкой силе (в R³ и на торе).",
+    "method": "Построение сингулярных решений с участием большого числа ИИ-агентов и формализацией в Lean; для бессильного случая — численное приближённое решение и теория возмущений.",
+    "details": [
+      "15–22 августа: по заявлению Бакмастера, его команда получила и проверила в Lean результаты о blowup для Буссинеска и Эйлера.",
+      "8 сентября: OpenAI объявила о blowup с гладкой силой (статья 166 страниц и Lean-репозиторий), альтернативы (C) и (D).",
+      "11 сентября: по источникам, Институт Клэя заявил, что задача «apparently been settled»; премия не присуждена, нужны рецензируемая публикация и не менее двух лет проверки.",
+      "20 ноября: Бакмастер и Алпёге заявили blowup без силы; около 2270 файлов и 600 тыс. строк Lean."
+    ],
+    "challenges": [
+      "Спор о приоритете, цитировании, использовании черновиков и авторстве; стороны излагают события по-разному.",
+      "Бессильная заявка не подтверждена независимыми экспертами; численный «сертификат» не опубликован и проверяется вне Lean.",
+      "Критика: Lean-перевод статьи OpenAI местами расходится с текстом (другие оценки и аргументы); авторы критики не утверждают, что доказательство неверно.",
+      "Blowup без силы означал бы отрицание (A)/(B); результат с силой этого не даёт."
+    ],
+    "startDate": "Август 2026",
+    "pubDate": "7–8 сентября и 20 ноября 2026",
+    "venue": "Препринты и репозитории Lean",
+    "participants": "OpenAI; Тристан Бакмастер, Левент Алпёге и соавторы",
+    "reviewers": "Институт Клэя (процедура рассмотрения), Теренс Тао (публичные комментарии), сообщество",
+    "note": "Эти результаты прямо затрагивают статус задачи тысячелетия: на 30 ноября 2026 года корректно говорить «заявлено», а не «решено и признано».",
+    "references": [
+      {
+        "label": "Хроника спора и заявления OpenAI",
+        "url": "https://lilting.ch/en/articles/navier-stokes-openai-blowup-dispute"
+      },
+      {
+        "label": "The Decoder: заявление Клэя",
+        "url": "https://the-decoder.com/clay-mathematics-institute-says-the-navier-stokes-millennium-prize-problem-has-apparently-been-settled/"
+      },
+      {
+        "label": "Бессильный случай",
+        "url": "https://www.nacionale.com/en/articles/has-navier-stokes-been-solved-unforced-blowup-alpoge-buckmaster-claim-millennium-prize"
+      },
+      {
+        "label": "arXiv:2610.08144",
+        "url": "https://arxiv.org/pdf/2610.08144"
+      }
+    ],
+    "original": "EN (краткий пересказ альтернатив Клэя): (A)/(B) existence and smoothness of Navier–Stokes solutions on ℝ³ / ℝ³∕ℤ³ with zero force; (C)/(D) breakdown for some smooth data and smooth force.",
+    "originalKind": "para"
+  },
+  {
+    "num": "18",
+    "category": "ai-discovery",
+    "categoryLabel": "ИИ · Олимпиады",
+    "statusType": "warn",
+    "statusLabel": "Часть оценок официальные, часть самостоятельные",
+    "title": "ММО 2025–2026: от серебра к 42/42",
+    "problem": "Решить шесть новых олимпиадных задач с полными доказательствами (максимум 42 балла).",
+    "method": "Рассуждающие модели на естественном языке, агентские циклы проверки и исправления; часть команд — формальные доказательства в Lean.",
+    "details": [
+      "2025: Gemini Deep Think — 35/42 (5 задач), оценка координаторами ММО, в пределах 4,5 часов на тур. Экспериментальная модель OpenAI — 35/42 по оценке трёх бывших медалистов (не официально).",
+      "2026 (Шанхай, 15–16 июля): по вторичным источникам, организаторы оценили Celia (Huawei) и dots-note-3.0 (Xiaohongshu) на 42/42; среди 666 участников-людей полный балл у семи.",
+      "Другие результаты 42/42 (в том числе тесты моделей Claude, GPT, Kimi и AxiomProver) — самостоятельные; MechMath сообщила о доказательствах всех задач на естественном языке и в Lean."
+    ],
+    "challenges": [
+      "Официальная оценка ответов не является проверкой системы, вычислительных затрат и степени участия людей.",
+      "Повторные раунды исправления и ИИ-судьи делают самостоятельные результаты несопоставимыми.",
+      "Насыщение ММО как бенчмарка не равно способности ставить и решать открытые задачи."
+    ],
+    "startDate": "2025",
+    "pubDate": "Июль 2025 — июль 2026",
+    "venue": "ММО; сообщения разработчиков",
+    "participants": "Google DeepMind, OpenAI, Huawei, Xiaohongshu и другие",
+    "reviewers": "Координаторы ММО (часть результатов); самостоятельные судьи",
+    "note": "Задачи и идеи решений приведены в этой карточке.",
+    "references": [
+      {
+        "label": "DeepMind: ММО 2025",
+        "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+      },
+      {
+        "label": "ММО 2026: задачи",
+        "url": "https://www.imo-official.org/problems/2026/"
+      },
+      {
+        "label": "Обзор результатов 2026",
+        "url": "https://xenospectrum.com/en/ai-achieves-perfect-score-math-olympiad-2026/"
+      },
+      {
+        "label": "Кто и как оценивал",
+        "url": "https://www.digitalapplied.com/blog/imo-2026-perfect-scores-ai-benchmark-saturation"
+      },
+      {
+        "label": "MechMath",
+        "url": "https://mechmath.github.io/blogs/imo-2026-progress/"
+      }
+    ],
+    "original": "EN. Six problems, two days, 4.5 hours per day, 7 points per problem.",
+    "originalKind": "para"
+  },
+  {
+    "num": "19",
+    "category": "physics-nonlinear",
+    "categoryLabel": "Физика · Квантовая гравитация и ИИ",
+    "statusType": "warn",
+    "statusLabel": "Препринт и первичный разбор (ноябрь 2026)",
+    "title": "4D непертурбативная квантовая гравитация в вакууме и причинные алмазы — Венкатеса Чандрасекаран (Venkatesa Chandrasekaran) и GPT-6 Astra",
+    "problem": "Построение четырёхмерной непертурбативной формулировки квантовой гравитации в вакууме (без включения материи) на основе анализа световых лучей, границ причинных алмазов и интеграла по путям без фиксации фоновой геометрии пространства-времени.",
+    "method": "Геометрический анализ световых лучей и причинных алмазов с формулировкой интеграла по путям без фоновой метрики, выполненный при многомесячной вычислительной и доказательной поддержке модели GPT-6 Astra (~400 млн токенов).",
+    "details": [
+      "В препринте объёмом 54 страницы с приложениями и 34 рисунками (25 ноября 2026 года) заявлено воспроизведение общей теории относительности в низкоэнергетическом / классическом пределе, формулы Бекенштейна — Хокинга для энтропии чёрных дыр и логарифмической поправки для больших чёрных дыр Шварцшильда (сопоставляемой с результатом Ашока Сена).",
+      "Также заявлены конечные выражения для ряда величин — включая амплитуду рассеяния пары гравитонов — и конечномерность гильбертова пространства для ограниченного причинного алмаза.",
+      "Работа иллюстрирует масштабирование ИИ-ассистированных выкладок в теоретической физике (порядка 400 млн токенов модели GPT-6 Astra) на фоне сохраняющейся необходимости независимой математической и физической проверки."
+    ],
+    "challenges": [
+      "Препринт на arXiv не прошёл рецензирование в научном журнале и находится на стадии первичного разбора специалистами.",
+      "К проверке привлекалась группа физиков во главе с Дэвидом Гроссом; вскоре после публикации появились технические замечания, в частности вопросы к шагу со сходимостью в аргументе о конечномерности гильбертова пространства.",
+      "Модель рассматривает чистую гравитацию в вакууме без материи и пока не предлагает новых проверяемых наблюдательных или экспериментальных предсказаний, выделяющих её среди конкурирующих подходов."
+    ],
+    "startDate": "2026 год (многомесячная работа с участием модели GPT-6 Astra)",
+    "pubDate": "25 ноября 2026 года",
+    "venue": "arXiv.org (препринт, 54 стр. с приложениями, 34 рисунка)",
+    "participants": "Венкатеса Чандрасекаран (Venkatesa Chandrasekaran; OpenAI / связан со Стэнфордским университетом) и модель GPT-6 Astra (~400 млн токенов)",
+    "reviewers": "Предварительный разбор с участием группы во главе с Дэвидом Гроссом; технические замечания специалистов и сообщество квантовой гравитации",
+    "references": [
+      {
+        "label": "arXiv.org — каталог препринтов по физике высоких энергий и гравитации (hep-th / gr-qc)",
+        "url": "https://arxiv.org/archive/hep-th"
+      },
+      {
+        "label": "Wikipedia: List of unsolved problems in physics (квантовая гравитация и энтропия чёрных дыр)",
+        "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"
+      }
+    ],
+    "note": "Показательный кейс конца ноября 2026 года: масштабное применение рассуждающей модели (GPT-6 Astra) к сложным выкладкам в квантовой гравитации сочетается с быстрой технической критикой отдельных шагов и необходимостью рецензирования.",
+    "original": "EN. Four-dimensional non-perturbative quantum gravity in vacuum via light rays, causal diamond boundaries, and a background-free path integral, developed with ~400M tokens of GPT-6 Astra.",
+    "originalKind": "para"
+  }
+]
+    function origHtml(m){return m.original?`<div class="orig"><strong>Формулировка на языке оригинала (${m.originalKind==="quote"?"цитата":"краткий пересказ"}):</strong> ${escapeHtml(m.original)}</div>`:""}
+    const EXTRA={"18": "<details class=\"extra\" open><summary>Решение задач ММО<\/summary><p>Хроника: 2024 — 28/42 (формальный перевод вручную, до нескольких дней); 2025 — 35/42 с официальной оценкой; 2026 — заявления о 42/42 (веха 18). Условия ниже — краткие пересказы на английском; дословный текст — в <a href=\"https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">официальном PDF<\/a>. Идеи решений следуют <a href=\"https://web.evanchen.cc/exams/IMO-2026-notes.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">разбору Эвана Чэня<\/a> и являются набросками, а не полными доказательствами.<\/p><div class=\"table-wrap\" style=\"margin-bottom:24px\"><table><thead><tr><th>№ и тема<\/th><th>Statement (EN)<\/th><th>Ответ<\/th><th>Ключевая идея<\/th><th>Численная проверка<\/th><\/tr><\/thead><tbody><tr><td>1<br>теория чисел<br>(Люксембург)<\/td><td><span lang=\"en\">2026 integers greater than 1 are on a board. A move replaces m, n by gcd(m,n) and lcm(m,n)/gcd(m,n). Show that eventually exactly one number exceeds 1, and that it does not depend on the choices.<\/span><\/td><td>Ответ: M = ∏ p<sup>g_p<\/sup>, где g_p — НОД p-адических показателей исходных чисел.<\/td><td>Полуинвариант (растёт число единиц или падает произведение) даёт конечность; инвариант gcd(x,y) = gcd(min(x,y), |x−y|) даёт единственность.<\/td><td>Случайный перебор 3000 малых наборов: расхождений нет.<\/td><\/tr><tr><td>2<br>геометрия<br>(Украина)<\/td><td><span lang=\"en\">In triangle ABC, M and N are the midpoints of AB and AC; interior points K, L satisfy three angle equalities; O is the circumcentre of AKL. Prove OM = ON. (Angle conditions: see the official PDF.)<\/span><\/td><td>Доказать OM = ON.<\/td><td>Углы → вписанные четырёхугольники; E, F — середины BY и CX лежат на окружности AKL; равенство степеней точек M и N.<\/td><td>Не проверялось.<\/td><\/tr><tr><td>3<br>комбинаторная игра<br>(Россия)<\/td><td><span lang=\"en\">Liu Bang and Xiang Yu cut a stick of length 1, each marking at most n points; pieces are then claimed alternately, Liu first. Find the largest total Liu can guarantee.<\/span><\/td><td>c<sub>n<\/sub> = 2<sup>n<\/sup>/(2<sup>n+1<\/sup>−1).<\/td><td>Нижняя оценка: части в отношении 1:2:4:…:2<sup>n<\/sup>. Верхняя: принцип Дирихле для сумм подмножеств и «зеркальные» разрезы.<\/td><td>Не проверялось.<\/td><\/tr><tr><td>4<br>геометрическая игра<br>(Швейцария)<\/td><td><span lang=\"en\">Shan-Yu draws a triangle. Mulan repeatedly cuts from a boundary point to the opposite vertex; Shan-Yu keeps one piece. Mulan wins if some angle equals θ. For which θ can she force a win?<\/span><\/td><td>θ = 180°/n, n ≥ 2.<\/td><td>Достаточность: прийти к углу, кратному θ, и отделить θ. Необходимость: инвариант «ни один угол не кратен θ» всегда можно сохранить.<\/td><td>Не проверялось.<\/td><\/tr><tr><td>5<br>функциональное уравнение<br>(Латвия)<\/td><td><span lang=\"en\">Find all f: ℝ₊ → ℝ₊ with √((x² + f(y)²)/2) ≥ (f(x) + y)/2 ≥ √(x·f(y)) for all x, y &gt; 0.<\/span><\/td><td>f(x) = x + c, c ≥ 0.<\/td><td>Достаточность: QM ≥ AM ≥ GM. Необходимость: итерации f образуют арифметические прогрессии с общей разностью.<\/td><td>Достаточность проверена на 100 000 случайных точек.<\/td><\/tr><tr><td>6<br>последовательность<br>(Тайвань)<\/td><td><span lang=\"en\">a_{n+1} is the smallest integer greater than a_n that shares a factor &gt; 1 with every earlier term. Prove that a_{n+T} = a_n + L for some positive T, L and all n.<\/span><\/td><td>Такие T, L существуют; пример a₁ = 15: T = 8, L = 30.<\/td><td>Большие простые несущественны для принадлежности; она зависит только от вычета по произведению малых простых.<\/td><td>Пример проверен на 200 членах: T = 8, L = 30.<\/td><\/tr><\/tbody><\/table><\/div><h3>Как решать такие задачи: рабочий порядок<\/h3><ol>\n<li>Разобрать малые случаи и сформулировать гипотезу ответа (задачи 3, 5, 6).<\/li>\n<li>Для процессов найти инвариант (что сохраняется) и полуинвариант (что строго меняется) — задача 1.<\/li>\n<li>В играх отдельно доказать стратегию каждой стороны — задачи 3 и 4.<\/li>\n<li>В функциональных уравнениях сначала проверить кандидатов, затем доказать, что других нет, подставляя специальные значения и итерируя.<\/li>\n<li>В геометрии переводить условия на углы в окружности и степени точек.<\/li>\n<li>Проверить крайние случаи и оба направления; численный тест помогает найти ошибку, но доказательством не является.<\/li><\/ol>\n<h3>Что открыто в оценке ИИ<\/h3><ul><li>Единый протокол: лимит времени и вычислений, запрет человеческих подсказок, фиксация версии модели, независимые судьи.<\/li><li>Публикация всех попыток, включая неудачные.<\/li><li>Переход от задач с известным решением к проверяемым открытым задачам.<\/li><\/ul><\/details>", "05": "<details class=\"extra\" open><summary>Перспективы решения проблемы<\/summary><p><strong>Проблема (EN, краткий пересказ):<\/strong> <span lang=\"en\">Is the ideal (vanishing viscosity and noise) limit of a multiscale flow a universal stochastic process, even though the limiting equations are deterministic?<\/span><\/p>\n<p>Различайте: хаос — чувствительность к начальным данным при конечном горизонте; спонтанная стохастичность — случайность, остающаяся, когда возмущения стремятся к нулю. Это <em>не<\/em> задача тысячелетия о регулярности: решение одной не даёт автоматически решения другой. В частности, заявки о blowup (веха 17) сами по себе не доказывают спонтанную стохастичность. См. также <a href=\"https://ime.unicamp.br/wsa2026/abstracts/alexei.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">аннотацию доклада 2026 г.<\/a><\/p><div class=\"table-wrap\" style=\"margin-bottom:24px\"><table><thead><tr><th>Направление<\/th><th>Что получено<\/th><th>Что не доказано<\/th><\/tr><\/thead><tbody><tr><td>Строгие результаты в модельных системах<\/td><td>Дискретная многомасштабная динамика и «кот Арнольда» (с Raibekas, Comm. Math. Phys. 401; Arnold Math. J. 9); статистический детерминизм в нелипшицевых системах (Drivas, Mailybaev, Raibekas, ETDS 44). <a href=\"https://alexei.impa.br/Papers\" target=\"_blank\" rel=\"noopener noreferrer\">Список<\/a><\/td><td>Доказательства относятся к специальным моделям; перенос на уравнения гидродинамики не следует автоматически.<\/td><\/tr><tr><td>РГ для модели Sabra<\/td><td>Точное РГ-соотношение для дискретных моделей; ведущее собственное значение ρ ≈ 0,84·e<sup>2,28i<\/sup> найдено численно. <a href=\"https://arxiv.org/pdf/2510.01204\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2510.01204; PRF 11, 034605<\/a><\/td><td>Существование притягивающей неподвижной точки — гипотеза; для непрерывной модели линеаризованная задача не определена.<\/td><\/tr><tr><td>Флуктуирующие уравнения Навье–Стокса на логарифмической решётке<\/td><td>Численные свидетельства сходимости, стохастичности, спонтанности и универсальности (Re до 10⁷ в одной из постановок). <a href=\"https://arxiv.org/pdf/2507.03196\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2507.03196<\/a><\/td><td>Это редуцированная модель, а не полные 3D-уравнения; строгого предела нет.<\/td><\/tr><tr><td>РГ-перспектива (с Морикони)<\/td><td>Неподвижная точка РГ на марковских ядрах; аналогии с уравнением Фейгенбаума, ЦПТ, иерархическими спиновыми моделями. <a href=\"https://arxiv.org/html/2602.24221v1\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2602.24221<\/a><\/td><td>Авторы называют полное понимание 3D Навье–Стокса пока недостижимым и предлагают исследовательскую программу.<\/td><\/tr><tr><td>РГ на пространстве Винера (с Considera)<\/td><td>Строгий РГ-формализм и спектр вокруг меры Винера. <a href=\"https://arxiv.org/pdf/2609.06183\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2609.06183<\/a><\/td><td>Расширение на спонтанную стохастичность — гипотеза из раздела перспектив.<\/td><\/tr><tr><td>Физические и прикладные направления<\/td><td>Усиление теплового шума до крупных масштабов (Bandak и др., PRL 132, 104002); поток Вейерштрасса–ABC (Nonlinearity 39); аномальный скейлинг (с Thalabard, PRL 137, 094002; arXiv:2608.25167); стохастичность в замыканиях турбулентности (EPL 154). <a href=\"https://alexei.impa.br/Papers\" target=\"_blank\" rel=\"noopener noreferrer\">Список<\/a><\/td><td>Содержание этих работ здесь проверено только по списку публикаций.<\/td><\/tr><\/tbody><\/table><\/div><h3>Дорожная карта (оценка составителя, не заявление Майлыбаева)<\/h3><div class=\"table-wrap\" style=\"margin-bottom:24px\"><table><thead><tr><th>Этап<\/th><th>Задача<\/th><th>Критерий успеха<\/th><th>Реалистичность<\/th><\/tr><\/thead><tbody><tr><td>1. Модели<\/td><td>Доказать существование РГ-аттрактора и спектральную щель для класса shell-моделей.<\/td><td>Теорема с проверяемыми условиями; компьютерно-ассистированная оценка ρ.<\/td><td>высокая достижимость по сравнению со следующими<\/td><\/tr><tr><td>2. Универсальность<\/td><td>Показать независимость предела от регуляризаций, включая вязкость и тепловой шум.<\/td><td>Описание бассейна притяжения; контрпримеры, где возникает другой предел.<\/td><td>средняя<\/td><\/tr><tr><td>3. Многомерность<\/td><td>Учесть непрерывность пространства, галилееву инвариантность и коррелированные малые масштабы.<\/td><td>РГ-оператор, не опирающийся на фрактальную решётку.<\/td><td>низкая в ближайшие годы<\/td><\/tr><tr><td>4. Полные 3D Навье–Стокс<\/td><td>Связать предел с (слабыми) решениями уравнений Эйлера.<\/td><td>Математическая теорема; для начала — условные результаты и высокорезолюционные ансамбли.<\/td><td>долгосрочная цель<\/td><\/tr><tr><td>5. Эксперимент<\/td><td>Найти наблюдаемые отличия: ширина ансамбля не убывает при уменьшении шума.<\/td><td>Воспроизводимые эксперименты или DNS с контролем сеточной погрешности.<\/td><td>средняя, трудоёмкая<\/td><\/tr><\/tbody><\/table><\/div><p><strong>Открытые вопросы, названные в работах:<\/strong> устойчивость неподвижной точки (кажущееся «сверхпритяжение» может быть артефактом линейной связи); коррелированный маломасштабный шум; перенос на многомерные взаимодействия; связь стохастической РГ-точки с инвариантной мерой детерминированной хаотической РГ; модели с сохранением спиральности.<\/p>\n<p><strong>Что опровергло бы ожидания:<\/strong> зависимость предельной статистики от способа регуляризации в широком классе; сужение распределения до одной траектории при росте разрешения; исчезновение эффекта при переходе от решёточных моделей к полным уравнениям.<\/p>\n<p><strong>Вывод:<\/strong> перспективы хорошие для строгих результатов в моделях и осторожные для полных 3D Навье–Стокса. Сроков и вероятностей источники не дают.<\/p><\/details>"};
+    const categoryFilter = document.getElementById("categoryFilter");
+    const searchInput = document.getElementById("searchInput");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const matrixBody = document.getElementById("matrixBody");
+    const statsBar = document.getElementById("statsBar");
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function getStatusClass(type) {
+      if (type === "ok") return "status-ok";
+      if (type === "err") return "status-err";
+      return "status-warn";
+    }
+    function render() {
+      const cat = categoryFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = milestones.filter((item) => {
+        const matchCat = cat === "all" || item.category === cat;
+        const refText = item.references.map((r) => `${r.label} ${r.url}`).join(" ");
+        const hay = [
+          item.num,
+          item.title,
+          item.problem,
+          item.method,
+          ...item.details,
+          ...item.challenges,
+          item.startDate,
+          item.pubDate,
+          item.venue,
+          item.participants,
+          item.reviewers,
+          refText,
+          item.note, item.original, (EXTRA[item.num]||"").replace(/<[^>]*>/g," ")
+        ].join(" ").toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchCat && matchQuery;
+      });
+      statsBar.textContent = `Показано ${filtered.length} из ${milestones.length} вех`;
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `<div class="empty">По текущему фильтру ничего не найдено. Очистите строку поиска или выберите «Все направления».</div>`;
+        matrixBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#71717a;padding:24px;">Нет строк, подходящих под выбранный фильтр.</td></tr>`;
+        return;
+      }
+      cardsContainer.innerHTML = filtered.map((m, idx) => {
+        const refsHtml = m.references && m.references.length > 0
+          ? `<div class="sub-label">Источники и ссылки</div><ul class="ref-list">${m.references.map((r) => `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)}</a></li>`).join("")}</ul>`
+          : "";
+        const prevLink = idx > 0 ? `<a href="#card-${escapeHtml(filtered[idx - 1].num)}">← #${escapeHtml(filtered[idx - 1].num)}</a>` : `<span></span>`;
+        const nextLink = idx < filtered.length - 1 ? `<a href="#card-${escapeHtml(filtered[idx + 1].num)}">#${escapeHtml(filtered[idx + 1].num)} →</a>` : `<a href="#section-matrix">К матрице →</a>`;
+        return `
+          <article id="card-${escapeHtml(m.num)}" class="card">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="num">#${escapeHtml(m.num)}</span>
+                <span class="cat">${escapeHtml(m.categoryLabel)}</span>
+              </div>
+              <span class="status ${getStatusClass(m.statusType)}">${escapeHtml(m.statusLabel)}</span>
+            </div>
+            <h3>${escapeHtml(m.title)}</h3>
+            <p><strong>Постановка задачи:</strong> ${escapeHtml(m.problem)}</p>${origHtml(m)}
+            <p><strong>Метод и подход:</strong> ${escapeHtml(m.method)}</p>
+            <div class="sub-label">Ключевые вклады и контекст</div>
+            <ul class="detail-list">
+              ${m.details.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
+            </ul>
+            <div class="sub-label">Сложности, критика и ограничения</div>
+            <ul class="detail-list">
+              ${m.challenges.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
+            </ul>
+            ${refsHtml}
+            <div class="note-box"><strong>Аналитическая заметка:</strong> ${escapeHtml(m.note)}</div>
+            ${EXTRA[m.num]||""}
+            <div class="meta-grid">
+              <div class="meta-item">
+                <strong>Начало работы</strong>
+                <span>${escapeHtml(m.startDate)}</span>
+              </div>
+              <div class="meta-item">
+                <strong>Публикация и площадка</strong>
+                <span>${escapeHtml(m.pubDate)} — <em>${escapeHtml(m.venue)}</em></span>
+              </div>
+              <div class="meta-item">
+                <strong>Участники и системы ИИ</strong>
+                <span>${escapeHtml(m.participants)}</span>
+              </div>
+              <div class="meta-item">
+                <strong>Проверка и рецензенты</strong>
+                <span>${escapeHtml(m.reviewers)}</span>
+              </div>
+            </div>
+            <div class="card-footer-nav">
+              ${prevLink}
+              <a href="#top">↑ К началу страницы</a>
+              ${nextLink}
+            </div>
+          </article>
+        `;
+      }).join("");
+      matrixBody.innerHTML = filtered.map((m) => {
+        const refLinks = m.references && m.references.length > 0
+          ? `<br /><br /><strong>Источники:</strong> ${m.references.map((r) => `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="color:#1e3a8a;">${escapeHtml(r.label)}</a>`).join("; ")}`
+          : "";
+        return `
+          <tr>
+            <td class="mono"><strong><a href="#card-${escapeHtml(m.num)}" style="color:#1e3a8a;text-decoration:none;">#${escapeHtml(m.num)}</a></strong></td>
+            <td>
+              <strong>${escapeHtml(m.title)}</strong><br />
+              <span style="color:#52525b;">${escapeHtml(m.problem)}</span>${origHtml(m)}
+            </td>
+            <td>${escapeHtml(m.startDate)}</td>
+            <td>
+              <strong>${escapeHtml(m.pubDate)}</strong><br />
+              <span style="color:#52525b;">${escapeHtml(m.venue)}</span>
+            </td>
+            <td>${escapeHtml(m.participants)}</td>
+            <td>
+              <span class="status ${getStatusClass(m.statusType)}">${escapeHtml(m.statusLabel)}</span><br /><br />
+              <strong>Метод:</strong> ${escapeHtml(m.method)}<br /><br />
+              <strong>Проверка и ограничения:</strong> ${escapeHtml(m.challenges.join(" "))} <em>(${escapeHtml(m.reviewers)})</em>${refLinks}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+    const hilbertProblems = [
+  {
+    "n": "1",
+    "title": "Проблема континуума (Cantor's problem of the cardinal number of the continuum)",
+    "formula": "Существует ли мощность строго между ℵ₀ и 2^{ℵ₀}?",
+    "status": "Независима от ZFC (Гёдель, Коэн)",
+    "context": "Гипотеза континуума (CH) утверждает, что любое бесконечное подмножество вещественных чисел либо равномощно ℕ, либо равномощно ℝ. Гёдель (1938–1940) показал, что CH нельзя опровергнуть в ZFC, а Пол Коэн (1963, метод вынуждения / forcing) — что её нельзя доказать (при непротиворечивости ZF).",
+    "de": "Cantors Problem von der Mächtigkeit des Continuums"
+  },
+  {
+    "n": "2",
+    "title": "Непротиворечивость аксиом арифметики",
+    "formula": "Непротиворечивость конечными средствами",
+    "status": "Ограничена 2-й теоремой Гёделя; док. усиленными средствами (Генцен)",
+    "context": "Вторая теорема Гёделя о неполноте (1931) показала, что непротиворечивость достаточно богатой формальной арифметики нельзя доказать средствами самой этой системы. Герхард Генцен (1936) доказал непротиворечивость арифметики Пеано с использованием трансфинитной индукции до ординала ε₀. Считать ли результат Генцена решением проблемы — предмет разногласий.",
+    "de": "Die Widerspruchslosigkeit der arithmetischen Axiome"
+  },
+  {
+    "n": "3",
+    "title": "Равносоставленность многогранников равного объёма",
+    "formula": "Разрезание на конечное число многогранников",
+    "status": "Решена отрицательно (Макс Ден, инвариант Дена)",
+    "context": "Первая решённая проблема Гильберта (уже в 1900 году): Макс Ден построил инвариант, основанный на двугранных углах и длинах рёбер, который сохраняется при разрезании и перекладывании многогранников, но различается для правильного тетраэдра и куба равного объёма.",
+    "de": "Die Volumengleichheit zweier Tetraeder von gleicher Grundfläche und Höhe"
+  },
+  {
+    "n": "4",
+    "title": "Прямая как кратчайшее расстояние между двумя точками",
+    "formula": "Геометрии, близкие к евклидовой, с геодезическими прямыми",
+    "status": "Частично исследована (Гамель, Погорелов и др.)",
+    "context": "Гильберт предложил изучить геометрии, в которых сохраняются основные аксиомы «между» и конгруэнтности, а прямые являются кратчайшими путями (геодезическими), но не обязательно выполняется аксиома параллельности (включая гильбертовы и финслеровы метрики).",
+    "de": "Problem von der Geraden als kürzester Verbindung zweier Punkte"
+  },
+  {
+    "n": "5",
+    "title": "Непрерывные группы без предположения дифференцируемости",
+    "formula": "Непрерывная группа ⇒ группа Ли?",
+    "status": "Решена положительно для локально евклидовых групп (Глисон, Монтгомери, Зиппин)",
+    "context": "Означает, что если топологическая группа локально гомеоморфна ℝ^n, то на ней можно ввести гладкую структуру группы Ли. В смежных обобщениях (гипотеза Гильберта — Смита) остаются открытые вопросы. Теоремы Глисона и Монтгомери–Зиппина получены в 1952 году; гипотеза Гильберта–Смита для размерности 3 доказана (Pardon, 2013).",
+    "de": "Lie’s Begriff der continuirlichen Transformationsgruppe ohne die Annahme der Differenzirbarkeit der die Gruppe definirenden Functionen"
+  },
+  {
+    "n": "6",
+    "title": "Математическое изложение аксиом физики",
+    "formula": "Аксиоматика и вывод макроуравнений из частиц",
+    "status": "Частично развита (вероятности Колмогорова, гидродинамические пределы)",
+    "context": "Включает строгую аксиоматизацию теории вероятностей (Колмогоров, 1933), формализацию квантовой механики и строгий вывод уравнений сплошных сред (Эйлера и Навье–Стокса) из кинетической теории и динамики частиц (включая крупные результаты по гидродинамическим пределам в 2020-х годах). Результат Дэна–Хани–Ма 2025 года охватывает лишь часть программы.",
+    "de": "Mathematische Behandlung der Axiome der Physik"
+  },
+  {
+    "n": "7",
+    "title": "Иррациональность и трансцендентность некоторых чисел",
+    "formula": "a^b при алгебраич. a ≠ 0,1 и иррациональном алгебраич. b",
+    "status": "Решена положительно (теорема Гельфонда — Шнайдера)",
+    "context": "Теорема Гельфонда — Шнайдера (1934) утверждает трансцендентность a^b при алгебраическом a ∉ {0,1} и алгебраическом иррациональном b. Отсюда следует трансцендентность 2^√2 и e^π = (-1)^{-i}, тогда как трансцендентность многих выражений с e и π (например, e+π или eπ) остаётся открытой.",
+    "de": "Irrationalität und Transcendenz bestimmter Zahlen"
+  },
+  {
+    "n": "8",
+    "title": "Проблемы простых чисел",
+    "formula": "Гипотеза Римана, простые в прогрессиях, Гольдбаха, близнецы",
+    "status": "Частично продвинута; ключевые гипотезы открыты",
+    "context": "Центральный узел аналитической теории чисел: гипотеза Римана о нетривиальных нулях ζ(s) на критической прямой Re (s)=1/2, бинарная/тернарная гипотеза Гольдбаха (тернарная доказана Харальдом Хельфготтом), гипотеза о простых-близнецах и распределение простых чисел в арифметических прогрессиях. Тернарную гипотезу Гольдбаха Хельфготт доказал в препринтах 2013 года. В ноябре 2026 года заявлены доказательства гипотезы Римана и её обобщения для L-функций Дирихле (не рецензированы).",
+    "de": "Primzahlprobleme"
+  },
+  {
+    "n": "9",
+    "title": "Общие законы взаимности в произвольных числовых полях",
+    "formula": "Обобщение законов взаимности на поля алгебраических чисел",
+    "status": "Существенный прогресс (Артин, Такаги, Ленглендс); открытые направления",
+    "context": "Развился в теорию полей классов (Такаги, Артин), закон взаимности Артина и масштабную программу Ленглендса, связывающую представления групп Галуа с автоморфными формами и L-функциями. Для абелевых расширений закон взаимности установлен Артином (1927).",
+    "de": "Beweis des allgemeinsten Reciprocitätsgesetzes im beliebigen Zahlkörper"
+  },
+  {
+    "n": "10",
+    "title": "Разрешимость диофантовых уравнений",
+    "formula": "Алгоритм разрешимости P(x_1,…,x_n)=0 в ℤ",
+    "status": "Решена отрицательно над ℤ (1970); активны ℚ и числовые поля",
+    "context": "Теорема Матиясевича (1970, на базе результатов Дэвиса, Патнэма и Робинсон) доказала алгоритмическую неразрешимость существования целых решений для произвольных многочленов. Аналогичная задача над ℚ и числовыми полями остаётся одним из самых активных направлений арифметической геометрии и логики. Результат о неразрешимости над ℚ (2026) пока препринт.",
+    "de": "Entscheidung der Lösbarkeit einer diophantischen Gleichung"
+  },
+  {
+    "n": "11",
+    "title": "Квадратичные формы с произвольными алгебраическими коэффициентами",
+    "formula": "Квадратичные формы над произвольными числовыми полями",
+    "status": "Существенный прогресс (Хассе, Минковский); отдельные вопросы открыты",
+    "context": "Направлена на классификацию и условия представимости чисел квадратичными формами над числовыми полями, опираясь на локально-глобальный принцип Хассе — Минковского и дальнейшие обобщения на более сложные формы и поля. Открытые вопросы касаются главным образом целочисленных форм.",
+    "de": "Quadratische Formen mit beliebigen algebraischen Zahlencoefficienten"
+  },
+  {
+    "n": "12",
+    "title": "Расширение теоремы Кронекера об абелевых полях",
+    "formula": "Абелевы расширения числовых полей спецфункциями",
+    "status": "Решена для мнимых квадратичных полей; в общем случае открыта",
+    "context": "Теорема Кронекера — Вебера описывает абелевы расширения ℚ корнями из единицы; для мнимых квадратичных полей аналогичную роль играют модулярные/эллиптические функции (комплексное умножение). Для произвольных числовых полей полное описание остаётся открытой проблемой. Dasgupta и Kakde получили p-адическую явную конструкцию для вполне вещественных полей.",
+    "de": "Ausdehnung des Kroneckerschen Satzes über Abelsche Körper auf einen beliebigen algebraischen Rationalitätsbereich"
+  },
+  {
+    "n": "13",
+    "title": "Невозможность решения общего уравнения 7-й степени функциями двух переменных",
+    "formula": "Суперпозиции функций от двух переменных",
+    "status": "Для непрерывных функций решена (Колмогоров, Арнольд); алгебраич./аналитич. аспекты открыты",
+    "context": "Теорема Колмогорова — Арнольда (1957) показала, что любая непрерывная функция многих переменных представима в виде суперпозиций непрерывных функций от одной переменной и сложения (что опровергло ожидавшуюся Гильбертом невозможность в классе непрерывных функций), но вопросы о гладких, аналитических или алгебраических суперпозициях сохраняют тонкие открытые стороны.",
+    "de": "Unmöglichkeit der Lösung der allgemeinen Gleichung 7ten Grades mittelst Functionen von nur 2 Argumenten"
+  },
+  {
+    "n": "14",
+    "title": "Конечность некоторых полных систем функций",
+    "formula": "Конечная порождённость кольца инвариантов",
+    "status": "Опровергнута в общем виде (Нагата, 1959); выделены классы конечности",
+    "context": "Гильберт доказал конечную порождённость колец инвариантов для важных случаев; Масаёси Нагата (1959) построил контрпример, показав, что в общем случае кольцо инвариантов рационального представления алгебраической группы может не быть конечно порождённым.",
+    "de": "Nachweis der Endlichkeit gewisser voller Functionensysteme"
+  },
+  {
+    "n": "15",
+    "title": "Строгое обоснование исчислительной геометрии Шуберта",
+    "formula": "Аксиоматика и строгость перечислительных методов Шуберта",
+    "status": "Переосмыслена в современной алгебраической геометрии; дискуссии сохраняются",
+    "context": "Герман Шуберт получил множество точных формул для числа геометрических объектов (прямых, коник, подпространств), удовлетворяющих заданным условиям, но его рассуждения не всегда имели строгий фундамент. Современная теория пересечений и кольца Чжоу/когомологий грассманианов дали строгую базу для большинства случаев.",
+    "de": "Strenge Begründung von Schubert’s Abzählungskalkül"
+  },
+  {
+    "n": "16",
+    "title": "Топология вещественных алгебраических кривых и поверхностей",
+    "formula": "Компоненты кривых степени n и предельные циклы",
+    "status": "Открыта (включая кривые степени ≥ 8 и предельные циклы)",
+    "context": "Первая часть касается максимального числа и взаимного расположения овалов/компонент вещественной алгебраической кривой степени n (полностью решена для n ≤ 7, для больших n остаются открытые вопросы, как и для поверхностей). Вторая часть (о числе и расположении предельных циклов полиномиальных векторных полей на плоскости) также остаётся открытой.",
+    "de": "Problem der Topologie algebraischer Curven und Flächen"
+  },
+  {
+    "n": "17",
+    "title": "Представление определённых форм в виде сумм квадратов",
+    "formula": "Неотрицательная рациональная функция ⇒ сумма квадратов",
+    "status": "Решена положительно (Эмиль Артин, 1927)",
+    "context": "В отличие от многочленов (где существуют неотрицательные многочлены, не являющиеся суммами квадратов многочленов, например многочлен Моцкина), Эмиль Артин (1927) доказал, что любая неотрицательная на ℝ^n рациональная функция представима в виде суммы квадратов рациональных функций.",
+    "de": "Darstellung definiter Formen durch Quadrate"
+  },
+  {
+    "n": "18",
+    "title": "Пространства из конгруэнтных многогранников и упаковка шаров",
+    "formula": "Кристаллографические группы и плотнейшая упаковка в ℝ^3",
+    "status": "Решена (Бибербах; гипотеза Кеплера — Хейлз с компьютерной/формальной проверкой)",
+    "context": "Включает теорему Бибербаха о конечности числа аффинных кристаллографических групп в размерности n, существование многогранников, замощающих пространство некристаллическим образом (Райнхардт), и гипотезу Кеплера о плотности упаковки шаров ≤ π/√18, доказанную Томасом Хейлзом с последующей формальной верификацией (проект Flyspeck). Формальная проверка Flyspeck завершена в 2014 году.",
+    "de": "Aufbau des Raumes aus congruenten Polyedern"
+  },
+  {
+    "n": "19",
+    "title": "Аналитичность решений регулярных задач вариационного исчисления",
+    "formula": "Гладкое решение вариационной/эллиптической задачи ⇒ аналитично",
+    "status": "Решена положительно (Де Джорджи, Нэш)",
+    "context": "Независимые доказательства Эннио де Джорджи и Джона Нэша (1957) установили регулярность решений широкого класса равномерно эллиптических уравнений в дивергентной форме с измеримыми ограниченными коэффициентами, что в сочетании с классическими результатами влечёт вещественную аналитичность при аналитических данных.",
+    "de": "Sind die Lösungen der regulären Probleme der Variationsrechnung nothwendig analytisch?"
+  },
+  {
+    "n": "20",
+    "title": "Общая краевая задача",
+    "formula": "Существование решений краевых задач при широких условиях",
+    "status": "Широко развита в теории УРЧП; отдельные общие вопросы открыты",
+    "context": "Стимулировала развитие вариационных и слабых решений, соболевских пространств и прямых методов вариационного исчисления для эллиптических и нелинейных краевых задач с различными граничными условиями.",
+    "de": "Allgemeines Randwertproblem"
+  },
+  {
+    "n": "21",
+    "title": "Линейные дифференциальные уравнения с заданной группой монодромии",
+    "formula": "Существование уравнения фуксова типа с заданной монодромией",
+    "status": "Положительно для регулярных особенностей; для фуксовых систем в общем случае отрицательно",
+    "context": "Для систем линейных дифференциальных уравнений с регулярными особыми точками на ℂP¹ ответ положительный (проблема Римана — Гильберта). Для фуксовых систем Болибрух (1989) построил контрпример. Скалярные фуксовы уравнения в общем случае требуют дополнительных кажущихся особых точек.",
+    "de": "Beweis der Existenz linearer Differentialgleichungen mit vorgeschriebener Monodromiegruppe"
+  },
+  {
+    "n": "22",
+    "title": "Униформизация аналитических зависимостей автоморфными функциями",
+    "formula": "Униформизация кривых/соотношений автоморфными функциями",
+    "status": "Решена в классическом случае (Пуанкаре, Кёбе); обобщения развиваются",
+    "context": "Теорема об униформизации (независимо доказанная Пуанкаре и Кёбе в 1907 году) устанавливает, что любая односвязная риманова поверхность конформно эквивалентна открытому единичному кругу, комплексной плоскости или сфере Римана. Обобщения на высшие размерности и многообразия остаются активной областью геометрии и анализа.",
+    "de": "Uniformisirung analytischer Beziehungen mittelst automorpher Functionen"
+  },
+  {
+    "n": "23",
+    "title": "Дальнейшее развитие методов вариационного исчисления",
+    "formula": "Развитие вариационных методов и их приложений",
+    "status": "Бессрочное направление анализа, оптимизации и математической физики",
+    "context": "Заключительная программная проблема Гильберта нацелена на развитие прямых вариационных методов, теории оптимального управления, геометрического анализа и вариационных постановок в физике и прикладной математике.",
+    "de": "Weiterführung der Methoden der Variationsrechnung"
+  }
+]
+    const openProblemLinks = [
+  {
+    "area": "Математика — общий каталог открытых проблем",
+    "title": "Wikipedia: List of unsolved problems in mathematics",
+    "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "desc": "Крупный структурированный указатель нерешённых гипотез и проблем по алгебре, алгебраической геометрии, теории чисел, комбинаторике, топологии, дифференциальным уравнениям и теории вероятностей с перекрёстными ссылками на конкретные гипотезы и премии."
+  },
+  {
+    "area": "Математика — задачи тысячелетия",
+    "title": "Clay Mathematics Institute: The Millennium Prize Problems",
+    "url": "https://www.claymath.org/millennium-problems/",
+    "desc": "Официальный портал семи задач тысячелетия (P vs NP, гипотеза Ходжа, гипотеза Римана, существование и массовая щель Янга — Миллса, 3D Навье — Стокс, гипотеза Бёрча и Свиннертона-Дайера, гипотеза Пуанкаре — решена) с описаниями постановок и условий премии."
+  },
+  {
+    "area": "Математика — 23 проблемы Гильберта (обзор и статусы)",
+    "title": "Hilbert's problems (Wikipedia) & Simons Foundation Status Overview",
+    "url": "https://www.simonsfoundation.org/news/solved-unsolved-and-unsolvable-the-status-of-hilberts-23-problems-in-mathematics/",
+    "desc": "Подробный разбор исторического пути всех 23 проблем Гильберта: какие из них решены полностью или частично, где найдены контрпримеры или доказана независимость от аксиом, и какие направления остаются открытыми."
+  },
+  {
+    "area": "Математика — открытые задачи в комбинаторике и теории чисел",
+    "title": "The Erdős Problems Catalogue (erdosproblems.com)",
+    "url": "https://www.erdosproblems.com/",
+    "desc": "Систематизированная база открытых и решённых задач Пала Эрдёша и его соавторов с точными формулировками, статусами, библиографией, связями с OEIS и заметками о проверках и формализации."
+  },
+  {
+    "area": "Теоретическая и фундаментальная физика — общий список",
+    "title": "Wikipedia: List of unsolved problems in physics",
+    "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics",
+    "desc": "Тематический свод нерешённых проблем фундаментальной и теоретической физики: квантовая гравитация, информационный парадокс чёрных дыр, тёмная материя и тёмная энергия, барионная асимметрия, конфайнмент КХД, турбулентность, высокотемпературная сверхпроводимость и основания квантовой механики."
+  },
+  {
+    "area": "Теоретическая физика — устойчивость, поля и нелинейности",
+    "title": "Unsolved Problems in Physics — Franz J. Himpsel (UW–Madison)",
+    "url": "https://pages.physics.wisc.edu/~himpsel/TheoryProjects.html",
+    "desc": "Подборка открытых теоретических вопросов и исследовательских проектов в физике, полезная для поиска конкретных постановок задач за пределами общих обзорных списков."
+  }
+]
+    const hilbertBody = document.getElementById("hilbertBody");
+    const openProblemsBody = document.getElementById("openProblemsBody");
+
+    function renderAppendix() {
+      if (hilbertBody) {
+        hilbertBody.innerHTML = hilbertProblems.map((hp) => `
+          <tr>
+            <td class="mono"><strong>#${escapeHtml(hp.n)}</strong></td>
+            <td><strong>${escapeHtml(hp.title)}</strong></td>
+            <td>${escapeHtml(hp.formula)}</td>
+            <td><strong>${escapeHtml(hp.status)}</strong></td>
+            <td style="color:#3f3f46;line-height:1.6;">${escapeHtml(hp.context)}</td>
+          </tr>
+        `).join("");
+      }
+      if (openProblemsBody) {
+        openProblemsBody.innerHTML = openProblemLinks.map((op) => `
+          <tr>
+            <td><strong>${escapeHtml(op.area)}</strong></td>
+            <td><a href="${escapeHtml(op.url)}" target="_blank" rel="noopener noreferrer" style="color:#1e3a8a;">${escapeHtml(op.title)}</a></td>
+            <td>${escapeHtml(op.desc)}</td>
+          </tr>
+        `).join("");
+      }
+    }
+    renderAppendix();
+    categoryFilter.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+    render();
+  
+    [...document.getElementById("hilbertBody").rows].forEach((r,i)=>{const d=document.createElement("div");d.className="orig";d.lang="de";d.textContent="DE: "+hilbertProblems[i].de;r.cells[1].appendChild(d);});
+</script>
+</body>
+</html>
