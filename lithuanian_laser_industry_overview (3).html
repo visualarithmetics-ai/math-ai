@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lithuanian Laser Industry — Precision Photonics Hub of Europe (Extended Technical & Scientific Review)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0ea5e9;
+    --accent-dark: #0284c7;
+    --border: #e2e8f0;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    font-variant-ligatures: common-ligatures;
+  }
+  p, li, td, .section-intro, .person p, .card p { color: #1e293b; }
+  h1, h2, h3, h4 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0f172a;
+  }
+  a { color: var(--accent-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Auto-hide header ===== */
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    will-change: transform;
+  }
+  header.hidden { transform: translateY(-100%); }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding: 15px 0;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.18rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.94rem;
+    color: #475569;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--accent-dark); }
+
+  .hero {
+    padding: 70px 0 50px;
+    text-align: center;
+    background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 60%; height: 200%;
+    background: radial-gradient(circle, rgba(14,165,233,0.09) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    margin-bottom: 18px;
+    letter-spacing: -0.03em;
+  }
+  .hero p {
+    font-size: 1.18rem;
+    color: #334155;
+    max-width: 760px;
+    margin: 0 auto 36px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .stat {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .stat strong {
+    display: block;
+    font-size: 1.75rem;
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+  .stat span { font-size: 0.86rem; color: var(--muted); font-weight: 500; }
+
+  section { padding: 60px 0; scroll-margin-top: 72px; }
+  section h2 {
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .section-intro {
+    color: #334155;
+    margin-bottom: 36px;
+    max-width: 800px;
+  }
+  .accent-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), #38bdf8);
+    border-radius: 2px;
+    margin-bottom: 18px;
+    max-width: 70px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.22s, box-shadow 0.22s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  }
+  .card-img {
+    height: 190px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-img img {
+    max-width: 92%;
+    max-height: 155px;
+    object-fit: contain;
+  }
+  .card-img .brand {
+    color: #e2e8f0;
+    font-weight: 700;
+    font-size: 1.45rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .card .tag {
+    display: inline-block;
+    background: #e0f2fe;
+    color: var(--accent-dark);
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .card h3 { font-size: 1.28rem; margin-bottom: 8px; }
+  .card p { color: #334155; font-size: 0.94rem; margin-bottom: 14px; flex: 1; }
+  .card ul {
+    list-style: none;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+  }
+  .card ul li {
+    padding: 5px 0;
+    padding-left: 18px;
+    position: relative;
+    color: #334155;
+  }
+  .card ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .card-links a {
+    font-weight: 600;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-catalog {
+    background: #0ea5e9;
+    color: white !important;
+    padding: 7px 14px;
+    border-radius: 8px;
+    text-decoration: none !important;
+  }
+  .btn-catalog:hover { background: #0284c7; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 0.91rem;
+    margin: 24px 0;
+  }
+  th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #334155;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .person {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .person strong { display: block; font-size: 1.06rem; margin-bottom: 4px; color: #0f172a; }
+  .person .role { color: var(--accent-dark); font-size: 0.87rem; font-weight: 500; margin-bottom: 8px; }
+  .person p { font-size: 0.87rem; color: #334155; }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+  .gallery figure {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background: #0f172a;
+  }
+  .gallery figcaption {
+    padding: 12px 16px;
+    font-size: 0.86rem;
+    color: #334155;
+  }
+
+  .sources-list {
+    columns: 2;
+    column-gap: 40px;
+    list-style: none;
+  }
+  .sources-list li {
+    break-inside: avoid;
+    margin-bottom: 11px;
+    font-size: 0.92rem;
+    color: #1e293b;
+  }
+  .sources-list a { font-weight: 500; }
+
+  .note-box {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 16px 20px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 20px 0;
+    font-size: 0.94rem;
+    color: #78350f;
+  }
+
+  /* ===== Back-to-top links injected per section ===== */
+  .back-top-wrap {
+    text-align: right;
+    margin-top: 28px;
+  }
+  .back-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    transition: background 0.18s, border-color 0.18s, transform 0.18s;
+  }
+  .back-top-link:hover {
+    background: #e0f2fe;
+    border-color: var(--accent);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  /* ===== Floating back-to-top button ===== */
+  #backToTop {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(2,132,199,0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.28s, visibility 0.28s, transform 0.28s, background 0.2s;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  #backToTop:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  #backToTop:active { transform: translateY(0); }
+
+  footer {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 44px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  footer a { color: #7dd3fc; }
+
+  @media (max-width: 700px) {
+    .sources-list { columns: 1; }
+    .card-grid { grid-template-columns: 1fr; }
+    table { display: block; overflow-x: auto; }
+    #backToTop { bottom: 18px; right: 18px; width: 46px; height: 46px; font-size: 20px; }
+  }
+
+  /* Supplementary research sections — appended without replacing original styling */
+  .research-panel { background:#fff; border:1px solid #dbe3ec; border-radius:14px; padding:22px; margin:22px 0; box-shadow:0 4px 18px rgba(15,23,42,.045); }
+  .research-panel h3 { margin:0 0 12px; font-size:1.22rem; }
+  .research-panel p, .research-panel li { color:#263548; }
+  .research-table-wrap { overflow-x:auto; margin:18px 0; border:1px solid #dbe3ec; border-radius:12px; background:#fff; }
+  .research-table-wrap table { margin:0; box-shadow:none; min-width:720px; }
+  .research-table-wrap td, .research-table-wrap th { padding:12px 14px; }
+  .status-note { border-left:4px solid #0ea5e9; background:#eff8ff; padding:14px 18px; border-radius:0 10px 10px 0; margin:16px 0; color:#18324b; }
+  .warning-note { border-left:4px solid #d97706; background:#fff7ed; padding:14px 18px; border-radius:0 10px 10px 0; margin:16px 0; color:#713f12; }
+  .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+  .contact-card { background:#fff; border:1px solid #dbe3ec; border-radius:12px; padding:18px; }
+  .contact-card h3 { font-size:1.12rem; margin-bottom:8px; }
+  .contact-card p { margin:5px 0; font-size:.93rem; overflow-wrap:anywhere; }
+  .source-meta { color:#64748b; font-size:.84rem; }
+  .metric-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:20px 0; }
+  .metric-box { background:#fff; border:1px solid #dbe3ec; border-radius:12px; padding:16px; }
+  .metric-box strong { display:block; font-size:1.45rem; color:#0369a1; }
+  .metric-box span { color:#475569; font-size:.86rem; }
+  .chart-caption { font-size:.86rem; color:#64748b; margin-top:8px; }
+  @media(max-width:700px){ .research-panel{padding:16px} }
+
+
+  /* Added material, 29 November 2026 */
+  .added{margin-top:34px;min-width:0}.added h4{margin:22px 0 8px}.added p{margin:10px 0}.added a{overflow-wrap:anywhere}
+  .added .add-h{font-size:1.3rem;margin:0 0 12px}.added h3+p{margin-top:0}.added>h3:not(.add-h){margin:30px 0 8px}
+  .add-badge{display:inline-block;font-size:.7rem;font-weight:700;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:3px 9px;vertical-align:middle}
+  .add-ul{padding-left:22px;margin:8px 0}.add-ul li,.add-lit li{margin-bottom:9px}.add-lit{padding-left:24px}
+  .add-formula{background:#f1f5f9;border-radius:10px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;overflow-wrap:anywhere}
+  .add-chk{font-size:.72rem;border:1px solid #d97706;color:#92400e;border-radius:999px;padding:1px 7px;white-space:nowrap}.add-chk.ok{border-color:#15803d;color:#166534}
+  .added details summary{cursor:pointer;font-weight:700;color:#0369a1;padding:10px 0}
+  .add-bars{margin:10px 0}.add-bar{display:grid;grid-template-columns:150px 1fr 80px;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}
+  .add-bar i{background:#e2e8f0;border-radius:6px;height:14px}.add-bar b{display:block;height:100%;background:var(--accent-dark);border-radius:6px}.add-bar em{font-style:normal;text-align:right}
+  .added .add-table th{text-transform:none}
+  @media(max-width:700px){
+    .added details .add-table tr{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:0 6px;align-items:baseline;margin-bottom:4px}
+    .added details .add-table td::before{content:none}.added details .add-table td{padding:2px 6px;font-size:.84rem}
+    .add-bar{grid-template-columns:1fr auto;gap:2px 10px}.add-bar i{grid-column:1/-1;grid-row:2}
+    .added table.add-table,.added .add-table tbody,.added .add-table tr,.added .add-table td{display:block;width:auto}
+    .added table.add-table{overflow:visible;background:transparent;box-shadow:none;border:0}.added .add-table thead{display:none}
+    .added .add-table tr{background:#fff;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;padding:6px 0}
+    .added .add-table td{border:0;padding:4px 12px;text-align:left;white-space:normal}
+    .added .add-table td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;color:#64748b}
+  }
+
+  /* Language switcher */
+  .lang-switch {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-left: 12px;
+  }
+  .lang-switch button {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: #475569;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .lang-switch button.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .lang-switch button:hover:not(.active) {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  body.lang-ru .lang-en { display: none !important; }
+  body.lang-en .lang-ru { display: none !important; }
+  body.lang-ru .lang-both,
+  body.lang-en .lang-both { display: revert; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+</head>
+<body id="top" class="lang-en">
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="lang-en">Lithuanian Laser Industry</span>
+        <span class="lang-ru">Лазерная промышленность Литвы</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#overview"><span class="lang-en">Overview</span><span class="lang-ru">Обзор</span></a></li>
+        <li><a href="#history"><span class="lang-en">History</span><span class="lang-ru">История</span></a></li>
+        <li><a href="#science"><span class="lang-en">Science</span><span class="lang-ru">Наука</span></a></li>
+        <li><a href="#advantages"><span class="lang-en">Advantages</span><span class="lang-ru">Преимущества</span></a></li>
+        <li><a href="#companies"><span class="lang-en">Companies</span><span class="lang-ru">Компании</span></a></li>
+        <li><a href="#company-figures"><span class="lang-en">Figures</span><span class="lang-ru">Цифры</span></a></li>
+        <li><a href="#exports"><span class="lang-en">Exports</span><span class="lang-ru">Экспорт</span></a></li>
+        <li><a href="#specs"><span class="lang-en">Specs</span><span class="lang-ru">Характеристики</span></a></li>
+        <li><a href="#people"><span class="lang-en">People</span><span class="lang-ru">Специалисты</span></a></li>
+        <li><a href="#patents"><span class="lang-en">Patents</span><span class="lang-ru">Патенты</span></a></li>
+        <li><a href="#schemes"><span class="lang-en">Schemes</span><span class="lang-ru">Схемы</span></a></li>
+        <li><a href="#literature"><span class="lang-en">Literature</span><span class="lang-ru">Литература</span></a></li>
+        <li><a href="#sources"><span class="lang-en">Sources</span><span class="lang-ru">Источники</span></a></li>
+        <li><a href="#directory"><span class="lang-en">Contacts</span><span class="lang-ru">Контакты</span></a></li>
+        <li><a href="#new-research"><span class="lang-en">New research</span><span class="lang-ru">Новые материалы</span></a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" title="English">EN</button>
+        <button type="button" data-lang="ru" title="Русский">RU</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1 class="lang-en">Lithuania — Europe’s Precision Photonics Capital</h1>
+    <h1 class="lang-ru">Литва — европейская столица прецизионной фотоники</h1>
+    <p class="lang-en">From the first ruby laser in 1966 to a global leader in ultrashort-pulse lasers and OPCPA. Over 60 companies, thousands of specialists, and 90–95 % of production exported to more than 80 countries.</p>
+    <p class="lang-ru">От первого рубинового лазера 1966 года до мирового лидера в ультракороткоимпульсных лазерах и OPCPA. Более 60 компаний, тысячичи специалистов, 90–95 % продукции экспортируется в более чем 80 стран.</p>
+    <div class="stats">
+      <div class="stat"><strong>60+</strong><span class="lang-en">Companies</span><span class="lang-ru">Компаний</span></div>
+      <div class="stat"><strong>~2 250</strong><span class="lang-en">Specialists</span><span class="lang-ru">Специалистов</span></div>
+      <div class="stat"><strong>€345 M</strong><span class="lang-en">Annual turnover (sector est.)</span><span class="lang-ru">Оборот сектора (оценка)</span></div>
+      <div class="stat"><strong>16 %+</strong><span class="lang-en">Yearly growth</span><span class="lang-ru">Годовой рост</span></div>
+      <div class="stat"><strong>90–95 %</strong><span class="lang-en">Export share</span><span class="lang-ru">Доля экспорта</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2 class="lang-en">Industry Overview</h2>
+    <h2 class="lang-ru">Обзор отрасли</h2>
+    <p class="section-intro lang-en">
+      Lithuania’s laser ecosystem began in 1966 when physicists at Vilnius University built the country’s first ruby laser — only six years after the invention of the laser. Continuous scientific excellence, tight science–industry collaboration, and a focus on original ultrashort-pulse technologies turned a small nation into one of the world’s leading developers of femtosecond and picosecond lasers.
+    </p>
+    <p class="section-intro lang-ru">
+      Лазерная экосистема Литвы началась в 1966 году, когда физики Вильнюсского университета запустили первый литовский рубиновый лазер — всего через шесть лет после изобретения лазера. Непрерывное научное превосходство, тесная связь науки и промышленности и акцент на оригинальных технологиях ультракоротких импульсов превратили небольшую страну в одного из мировых лидеров в области фемтосекундных и пикосекундных лазеров.
+    </p>
+    <p class="lang-en" style="margin-bottom:24px;color:#334155">
+      Today Vilnius hosts a complete value chain: laser sources, high-damage-threshold optics, nonlinear crystals, optomechanics, electronics, and turnkey systems. Lithuanian lasers are used by NASA, CERN, ELI facilities, and 95 of the world’s top 100 universities. The sector is strongly dual-use oriented and increasingly active in defence, semiconductor manufacturing, medical devices, and space communications. Almost half of all laser sales now go directly to industrial companies rather than research laboratories.
+    </p>
+    <p class="lang-ru" style="margin-bottom:24px;color:#334155">
+      Сегодня Вильнюс располагает полной цепочкой создания стоимости: лазерные источники, оптика с высоким порогом повреждения, нелинейные кристаллы, оптомеханика, электроника и готовые системы. Литовские лазеры используются NASA, CERN, установками ELI и 95 из 100 ведущих университетов мира. Сектор имеет выраженный dual-use характер и всё активнее работает в обороне, производстве полупроводников, медицинских изделиях и космической связи. Почти половина продаж лазеров приходится на промышленные компании, а не только на научные лаборатории.
+    </p>
+    <p class="lang-ru" style="margin-bottom:12px;color:#64748b;font-size:0.9rem;">
+      <em>Названия компаний (Light Conversion, EKSPLA, Litilit, EKSMA Optics, Altechna и др.), моделей (PHAROS, CARBIDE, FemtoLux, Indylit, SYLOS), патентов и научных статей приведены на языке оригинала.</em>
+    </p>
+  </div>
+</section>
+
+<section id="history">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Timeline: 1966–2026</h2>
+    <p class="section-intro">From a university laboratory to an export industry.</p>
+    <div class="added"><table class="add-table"><thead><tr><th>Year</th><th>Event</th></tr></thead><tbody><tr><td data-label="Year">1966</td><td data-label="Event">J. V. Vaitkus and R. Baltramiejūnas at Vilnius University switch on the first Lithuanian ruby laser <span class="source-meta">[<a href="https://ltoptics.org/en/how-lithuania-became-a-global-leader-in-lasers-in-60-years/" target="_blank" rel="noopener">LLA history</a>, <a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank" rel="noopener">LRT</a>]</span></td></tr><tr><td data-label="Year">1983</td><td data-label="Event">Origins of Ekspla: the Eksma experimental production group takes up a picosecond laser <span class="source-meta">[<a href="https://ltoptics.org/en/how-lithuania-became-a-global-leader-in-lasers-in-60-years/" target="_blank" rel="noopener">LLA history</a>]</span></td></tr><tr><td data-label="Year">1987</td><td data-label="Event">That group’s picosecond laser is shown and sold in Munich (sources name it both PL1020 and PL2020) <span class="source-meta">[<a href="https://ltoptics.org/en/how-lithuania-became-a-global-leader-in-lasers-in-60-years/" target="_blank" rel="noopener">LLA history</a>, <a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank" rel="noopener">LRT</a>]</span></td></tr><tr><td data-label="Year">1992</td><td data-label="Event">A. Dubietis, G. Jonušauskas and A. Piskarskas demonstrate chirped-pulse parametric amplification, the method now known as OPCPA (see Literature)</td></tr><tr><td data-label="Year">1993</td><td data-label="Event">Two Ekspla lasers shipped to Japan <span class="source-meta">[<a href="https://ltoptics.org/en/how-lithuania-became-a-global-leader-in-lasers-in-60-years/" target="_blank" rel="noopener">LLA history</a>]</span></td></tr><tr><td data-label="Year">2004</td><td data-label="Event">Lithuanian Laser Association founded <span class="source-meta">[<a href="https://ltoptics.org/en/how-lithuania-became-a-global-leader-in-lasers-in-60-years/" target="_blank" rel="noopener">LLA history</a>]</span></td></tr><tr><td data-label="Year">2010 / 2024</td><td data-label="Event">Ekspla wins SPIE Prism Awards: NT200 (2010), FemtoLux 30 (2024) <span class="source-meta">[<a href="https://ekspla.com/news/femtolux-30-is-the-winner-of-spie-prism-awards-2024-in-laser-category/" target="_blank" rel="noopener">Ekspla</a>]</span></td></tr><tr><td data-label="Year">2017–2023</td><td data-label="Event">SYLOS laser generations developed for ELI-ALPS, Szeged <span class="source-meta">[<a href="https://epublications.vu.lt/object/elaba:91865374/91865374.pdf" target="_blank" rel="noopener">Toth et al. 2020</a>, <a href="https://optics.org/news/14/9/45" target="_blank" rel="noopener">optics.org</a>]</span></td></tr><tr><td data-label="Year">2023</td><td data-label="Event">Altechna acquires Alpine Research Optics (USA) <span class="source-meta">[<a href="https://www.altechna.com/resources/lithuanian-altechna-acquires-colorados-alpine-researchoptics-expanding-its-laser-optics-capabilities/" target="_blank" rel="noopener">Altechna</a>]</span></td></tr><tr><td data-label="Year">2025</td><td data-label="Event">L4 ATON in Czechia, built with Ekspla participation, reaches 5 PW <span class="source-meta">[<a href="https://ekspla.com/news/elis-l4-aton-laser-achieves-5-petawatt/" target="_blank" rel="noopener">Ekspla</a>]</span></td></tr><tr><td data-label="Year">2026</td><td data-label="Event">60th anniversary of the first laser; Light Conversion investment project and new LITILIT factory <span class="source-meta">[<a href="https://ltoptics.org/en/light-conversion-expands-high-tech-capacity-eur-47-3-million-to-be-invested-in-vilnius/" target="_blank" rel="noopener">LLA</a>, <a href="https://www.lrt.lt/en/news-in-english/19/3084168/new-laser-factory-opens-in-lithuania-with-ambition-to-become-one-of-world-s-largest" target="_blank" rel="noopener">LRT</a>]</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="science" style="background:#f1f5f9;">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Scientific & Technological Foundations</h2>
+    <p class="section-intro">
+      The global competitiveness of Lithuanian photonics rests on a small number of deep, original scientific contributions — above all, Optical Parametric Chirped-Pulse Amplification (OPCPA), a technique that underpins the world’s most intense few-cycle laser systems.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">Core Technology</span>
+          <h3>OPCPA — Optical Parametric Chirped-Pulse Amplification</h3>
+          <p>OPCPA was first demonstrated in 1992 by Vilnius University researchers <strong>Algis Petras Piskarskas, Audrius Dubietis, and Gediminas Jonušauskas</strong>. The technique amplifies chirped ultrashort pulses in a nonlinear crystal (typically BBO or LBO) pumped by a separate laser, avoiding the thermal loading and gain-narrowing limits of conventional amplifiers. It is the enabling architecture for multi-terawatt, few-cycle systems such as the SYLOS lasers at ELI-ALPS.</p>
+          <ul>
+            <li>Allows peak powers of 5–15 TW at 1 kHz repetition rate with pulse durations below 10 fs</li>
+            <li>Relies on Lithuanian-grown nonlinear crystals (BBO, LBO, KDP/DKDP) and precision pump lasers</li>
+            <li>Bridges quantum electronics, nonlinear optics, and ultrafast spectroscopy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">Materials Science</span>
+          <h3>Nonlinear Crystals & High-Damage-Threshold Optics</h3>
+          <p>Lithuanian companies — EKSMA Optics and 3photon in particular — polish and coat nonlinear crystals (BBO, LBO, KTP, KDP/DKDP, KTA, LiNbO₃, ZnGeP₂) and laser media to extremely high laser-damage thresholds. Ion Beam Sputtering (IBS) and magnetron sputtering produce dielectric coatings that survive the extreme fluences of femtosecond and petawatt-class systems.</p>
+          <ul>
+            <li>Crystals for harmonic generation (2nd–5th), OPO/OPA, and electro-optic Q-switching</li>
+            <li>Pockels cells with integrated drivers for nanosecond switching and pulse picking</li>
+            <li>Components used in laser-driven fusion research and the world’s most powerful lasers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">Ultrafast Processing</span>
+          <h3>Femtosecond Micromachining & Ablation Physics</h3>
+          <p>The FTMC Laser Technologies Department (headed by Prof. Gediminas Račiukaitis) and companies such as Workshop of Photonics / Femtika have turned ultrafast laser–matter interaction into industrial tools. Because femtosecond pulses deposit energy faster than heat can diffuse, they remove material with minimal collateral damage — critical for cutting stents, drilling fuel injectors, and structuring glass.</p>
+          <ul>
+            <li>“Cold ablation” regime: precise removal without melting or micro-cracking</li>
+            <li>Burst-mode and BiBurst processing (Light Conversion PHAROS/CARBIDE) improve efficiency and surface quality</li>
+            <li>Applications: transparent-glass micromachining, diamond processing, medical device manufacturing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">System Engineering</span>
+          <h3>Passive Cooling & Industrial Reliability</h3>
+          <p>Two distinct engineering philosophies have emerged. <strong>EKSPLA</strong> developed Direct Refrigerant Cooling (DRC) for the FemtoLux series: a water-free cooling loop that enables 24/7 maintenance-free operation in production environments. <strong>Litilit</strong> went further with a patented passively air-cooled architecture in which most of the light propagates in fibre rather than free space, eliminating wear-prone mirror alignments and enabling a compact, mass-manufacturable format.</p>
+          <ul>
+            <li>FemtoLux 50: 50 W industrial femtosecond laser, Laser World of Photonics innovation finalist</li>
+            <li>Indylit series: 10–20 W, 1030/515 nm, 400 fs – 4 ps, no chiller required</li>
+            <li>Designed for OEM integration and high-volume production lines</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">Physics in brief: the equations behind the products <span class="add-badge">Added 29 Nov 2026</span></h3><p>Simplified relations.</p><div class="research-panel"><h3>1. Pulse duration and spectrum</h3><p>The shorter the pulse, the broader its spectrum must be. For a Gaussian pulse (FWHM):</p><div class="add-formula">Δν · τ ≥ 0.441 &nbsp;⇒&nbsp; Δλ ≥ 0.441 λ² / (c τ)</div><p>A 100 fs pulse at 1030 nm needs at least 15.6 nm of bandwidth; an 8 fs pulse at 900 nm needs about 149 nm (calculated).</p></div><div class="research-panel"><h3>2. CPA and nonlinear phase</h3><p>The pulse is stretched in time, amplified at lower peak intensity and recompressed, which limits optical damage and nonlinear distortion. The method was introduced by D. Strickland and G. Mourou in 1985 (Nobel Prize in Physics 2018). Accumulated nonlinear phase is measured by the B-integral:</p><div class="add-formula">B = (2π/λ) ∫ n₂ I(z) dz</div></div><div class="research-panel"><h3>3. OPA and OPCPA equations</h3><p>In a nonlinear crystal a pump photon splits into signal and idler photons:</p><div class="add-formula">ω<sub>p</sub> = ω<sub>s</sub> + ω<sub>i</sub>; &nbsp; Δk = k<sub>p</sub> − k<sub>s</sub> − k<sub>i</sub></div><p>With perfect phase matching (Δk = 0), high gain and an undepleted pump:</p><div class="add-formula">G ≈ ¼ exp(2ΓL), &nbsp; Γ ∝ d<sub>eff</sub> √I<sub>p</sub></div><p>Benefits: broad bandwidth, high gain over a short length and little heating, since ideally no energy is stored in the crystal. Cost: a high-quality pump precisely synchronised with the seed.</p></div><div class="research-panel"><h3>4. SYLOS architecture and measured performance</h3><p>A femtosecond Yb laser forms a carrier-envelope-phase (CEP) stable seed, picosecond Nd:YAG lasers pump the OPCPA stages, and the output is recompressed <span class="source-meta">[<a href="https://www.electrooptics.com/news/4m-5tw-laser-developed-extreme-light-infrastructure-project" target="_blank" rel="noopener">Electro Optics</a>]</span>. Peer-reviewed values for SYLOS 2: 32 mJ, 6.6 fs, 4.8 TW, 891 nm, CEP noise 210 mrad at 1 kHz <span class="source-meta">[<a href="https://epublications.vu.lt/object/elaba:91865374/91865374.pdf" target="_blank" rel="noopener">Toth et al. 2020</a>]</span>. SYLOS 3 as reported at installation: 15 TW, 8 fs, 1 kHz, 120 mJ <span class="source-meta">[<a href="https://optics.org/news/14/9/45" target="_blank" rel="noopener">optics.org</a>]</span>. Uses include attosecond pulse generation and strong-field physics.</p></div><div class="research-panel"><h3>5. Seed generation without conventional mode-locking</h3><p>K. Regelskis and co-workers (FTMC, 2015) reported an ytterbium fibre generator based on self-phase modulation and alternating spectral filtering, with pulses near 1060 nm and up to 2.8 nJ in the experiments. Related devices are known in the literature as Mamyshev oscillators. See patent US10038297B2 under Literature.</p></div><div class="research-panel"><h3>6. Harmonics, tuning and supercontinuum</h3><p>Nonlinear crystals convert 1030 nm to 515 nm (2nd harmonic), 343 nm (3rd), about 257 nm (4th) and 206 nm (5th); OPAs provide continuously tunable wavelengths. A powerful femtosecond pulse in a transparent crystal can also create a very broad supercontinuum through self-focusing, self-phase modulation, plasma and dispersion, a stable seed source for OPAs.</p></div><div class="research-panel"><h3>7. Laser-induced damage threshold</h3><p>Coatings often set the energy limit. LIDT depends on wavelength, pulse duration, repetition rate, number of pulses and spot size, so values from different tests are comparable only under matching conditions.</p></div></div>
+  </div>
+</section>
+
+<section id="advantages">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Competitive Advantages of Lithuanian Laser Technology</h2>
+    <p class="section-intro">Why a country of fewer than three million people became a global force in precision photonics.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">Science Origin</span>
+          <h3>Original Physics, Not Licensed Designs</h3>
+          <p>OPCPA, proprietary pulse-generation methods (Litilit), high-power industrial femtosecond architectures and specialised cooling solutions were developed in Lithuania rather than licensed from abroad. This gives companies freedom to innovate and protect intellectual property.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">Ecosystem</span>
+          <h3>Tight Science–Industry Continuum</h3>
+          <p>Many founders and key engineers hold PhDs from Vilnius University or FTMC. R&D groups remain closely linked to academic laboratories, enabling rapid transfer of new physics into commercial products and continuous improvement of existing platforms.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">Supply Chain</span>
+          <h3>Vertical Integration in Optics & Crystals</h3>
+          <p>High-damage-threshold coatings, nonlinear crystals, Pockels cells, optomechanics and laser electronics can be sourced locally. This shortens development cycles, reduces geopolitical supply risk and allows tight quality control for the most demanding applications.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="tag">Market Position</span>
+          <h3>Export Culture & Premium Positioning</h3>
+          <p>From the early 1990s the companies targeted the most demanding markets (Japan, USA, Germany). Reputation was built on performance and reliability rather than lowest price. Today 90–95 % of output is exported and more than half of sales go to industrial customers.</p>
+        </div>
+      </div>
+    </div>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">Measured strengths, limitations and risks <span class="add-badge">Added 29 Nov 2026</span></h3><div class="research-panel"><h3>Reported strengths</h3><ul class="add-ul"><li>Profit per employee more than twice the national average <span class="source-meta">[<a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank" rel="noopener">LRT</a>]</span></li><li>Almost half of laser sales go directly to industrial customers <span class="source-meta">[<a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank" rel="noopener">LRT</a>]</span></li><li>Light Conversion exports 99% of its output <span class="source-meta">[<a href="https://ltoptics.org/en/light-conversion-expands-high-tech-capacity-eur-47-3-million-to-be-invested-in-vilnius/" target="_blank" rel="noopener">LLA</a>]</span></li><li>FemtoLux dry refrigerant cooling with a stated MTBF above 90,000 h (manufacturer claim) <span class="source-meta">[<a href="https://ekspla.com/products/femtolux-30/" target="_blank" rel="noopener">maker</a>]</span></li></ul></div><div class="warning-note"><strong>Limitations and risks.</strong><ul class="add-ul"><li>Strong dependence on foreign markets and export-control regimes.</li><li>China added Ekspla to its export control list on 24 July 2026; the company puts its Chinese-sourced purchases below 8% <span class="source-meta">[<a href="https://www.lrt.lt/en/news-in-english/19/3011250/china-adds-lithuanian-firm-to-export-control-list-in-possible-retaliation-for-eu-sanctions" target="_blank" rel="noopener">LRT</a>]</span></li><li>Concentration: Light Conversion UAB’s 2025 revenue (€140.5M) is of the order of 40% of the €345M sector indicator. This is a rough estimate: years and reporting perimeters may differ.</li><li>Competition with large international manufacturers and demand for qualified engineers (editorial assessment).</li></ul></div></div>
+  </div>
+</section>
+
+<section id="companies">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Key Companies</h2>
+    <p class="section-intro">Leading manufacturers of lasers, optics and photonic systems headquartered in Lithuania. Each card links to the official website and product catalog.</p>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,#0c4a6e,#0ea5e9);">
+          <img src="https://lightcon.com/wp-content/uploads/products/Femtosecond-Lasers/PHAROS/LC-product-photo-PH2-front-1440x900-251002.webp" alt="Light Conversion PHAROS" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=brand>LIGHT<br>CONVERSION</div>';">
+        </div>
+        <div class="card-body">
+          <span class="tag">Femtosecond Lasers</span>
+          <h3>Light Conversion</h3>
+          <p>Global leader in industrial and scientific femtosecond lasers. Founded 1994. ~600–800 employees, >€100 M revenue, >7 500–10 000 systems installed worldwide.</p>
+          <ul>
+            <li><strong>PHAROS</strong> — up to 5 mJ, &lt;100 fs – 20 ps, up to 20 W</li>
+            <li><strong>CARBIDE</strong> — up to 120 W / 1 mJ or 80 W / 2 mJ</li>
+            <li><strong>ORPHEUS</strong> — optical parametric amplifiers</li>
+            <li>Harmonics up to 5th (206 nm)</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://lightcon.com" target="_blank" rel="noopener">Website →</a>
+            <a class="btn-catalog" href="https://lightcon.com/products/" target="_blank" rel="noopener">Product Catalog</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,#064e3b,#10b981);">
+          <img src="https://ekspla.com/wp-content/uploads/Products/FemtoLux30/FemtoLux30-Industrial-Femtosecond-Laser-GTR65517.webp" alt="EKSPLA FemtoLux" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=brand>EKSPLA</div>';">
+        </div>
+        <div class="card-body">
+          <span class="tag">Ultrafast & High-Intensity</span>
+          <h3>EKSPLA</h3>
+          <p>Pioneer of picosecond and high-intensity systems. Exports to 80+ countries. Multiple SPIE Prism Awards. Strong in OPCPA and scientific lasers.</p>
+          <ul>
+            <li><strong>FemtoLux 50</strong> — 50 W industrial fs, DRC cooling, 24/7 operation</li>
+            <li>High-energy picosecond & nanosecond Nd:YAG systems</li>
+            <li>OPCPA systems (SYLOS for ELI-ALPS)</li>
+            <li>Tunable sources 193 nm – 17 µm</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://ekspla.com" target="_blank" rel="noopener">Website →</a>
+            <a class="btn-catalog" href="https://ekspla.com/products/" target="_blank" rel="noopener">Product Catalog</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6);">
+          <div class="brand">LITILIT</div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Industrial Scale Fs</span>
+          <h3>Litilit</h3>
+          <p>New generation of compact, passively air-cooled femtosecond lasers designed for mass production. New 4 000 m² factory opened October 2026 (nominal capacity up to 3 000 lasers/year). Target unit price: €70,000–80,000, versus €100,000–200,000 for comparable systems.</p>
+          <ul>
+            <li><strong>Indylit 10 / 20</strong> — 10–20 W, 1030/515 nm</li>
+            <li>Pulse duration 400 fs – 4 ps</li>
+            <li>Patented fibre-based, passively cooled architecture</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://www.litilit.com" target="_blank" rel="noopener">Website →</a>
+            <a class="btn-catalog" href="https://www.litilit.com/" target="_blank" rel="noopener">Products</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,#334155,#64748b);">
+          <div class="brand">EKSMA<br>Optics</div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Precision Optics & Crystals</span>
+          <h3>EKSMA Optics</h3>
+          <p>Manufacturer of high-precision laser optics, nonlinear crystals (BBO, LBO, KTP, KDP/DKDP, Nd:YAG), Pockels cells and optomechanics. Fully vertical integration in Vilnius. ISO 9001 & 14001.</p>
+          <ul>
+            <li>Laser mirrors, lenses, windows, polarizers, beamsplitters</li>
+            <li>IBS, magnetron & e-beam coatings</li>
+            <li>Pockels cells with integrated drivers</li>
+            <li>Components for laser fusion and high-power systems</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://eksmaoptics.com" target="_blank" rel="noopener">Website →</a>
+            <a class="btn-catalog" href="https://eksmaoptics.com/catalogues" target="_blank" rel="noopener">PDF Catalogs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,#1e293b,#475569);">
+          <div class="brand">Altechna</div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Custom Optics & Coatings</span>
+          <h3>Altechna</h3>
+          <p>High-damage-threshold optics and assemblies for the most demanding lasers. Acquired Alpine Research Optics (USA) in 2023. Strong in defence and semiconductor markets.</p>
+          <ul>
+            <li>Custom laser optics (193 nm – 3 µm)</li>
+            <li>High LIDT coatings</li>
+            <li>Optomechanical assemblies</li>
+            <li>Production in EU & USA</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://www.altechna.com" target="_blank" rel="noopener">Website →</a>
+            <a class="btn-catalog" href="https://www.altechna.com/products/" target="_blank" rel="noopener">Products</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,#4c1d95,#7c3aed);">
+          <div class="brand" style="font-size:1.2rem;">Ecosystem<br>Players</div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Broader Ecosystem</span>
+          <h3>Other Notable Companies</h3>
+          <ul>
+            <li><strong>Integrated Optics</strong> — compact lasers for space & quantum</li>
+            <li><strong>Aktyvus Photonics</strong> — laser targeting for tactical drones</li>
+            <li><strong>Astrolight</strong> — free-space laser communications</li>
+            <li><strong>Workshop of Photonics / Femtika</strong> — fs micromachining</li>
+            <li><strong>Standa</strong> — optomechanics & positioning</li>
+            <li><strong>Brolis Semiconductors</strong> — mid-IR & defence optoelectronics</li>
+            <li><strong>3photon</strong> — nonlinear crystals & crystal polishing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exports" style="background:#f1f5f9;">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Exports, Installations & Contract Values</h2>
+    <p class="section-intro">
+      Lithuania exports laser products to more than 80 countries. The United States, Germany and China are the largest markets, together accounting for roughly 52 % of export value. Average export price per laser unit was about $8,000 in 2024 (up 27 % year-on-year), reflecting a mix of components and complete systems. High-technology goods exports grew 7.2 % last year, and knowledge-intensive services grew 24 %.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Destination / Customer</th>
+          <th>What is supplied</th>
+          <th>Scale / value</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ELI-ALPS (Szeged, Hungary)</strong></td>
+          <td>SYLOS 1, SYLOS 2, SYLOS 3 — OPCPA systems (EKSPLA + Light Conversion consortium)</td>
+          <td>5 TW / 1 kHz / 10 fs; later 2.75 TW / 8 fs; SYLOS 3: 15 TW, 120 mJ, CEP-stabilised</td>
+          <td>Four SYLOS systems in operation at ELI-ALPS</td>
+        </tr>
+        <tr>
+          <td><strong>CERN</strong></td>
+          <td>Lasers, optics, optomechanics, electronics; Light Conversion, Altechna, EKSMA Optics, Optogama, 3photon among registered suppliers</td>
+          <td>Multiple framework contracts and component deliveries</td>
+          <td>Ongoing supplier relationships</td>
+        </tr>
+        <tr>
+          <td><strong>NASA, US Navy, US Air Force research centres</strong></td>
+          <td>EKSPLA scientific lasers; Light Conversion systems at top universities</td>
+          <td>Quotation-based; individual systems typically €50k–€500k+</td>
+          <td>Long-standing customer base</td>
+        </tr>
+        <tr>
+          <td><strong>Japan</strong></td>
+          <td>EKSPLA picosecond lasers (since 1993 — first Lithuanian laser products in Japan)</td>
+          <td>Historical market-opening contract; continuing scientific sales</td>
+          <td>Quality benchmark for US market entry</td>
+        </tr>
+        <tr>
+          <td><strong>Global industrial OEMs (electronics, automotive, medical)</strong></td>
+          <td>Femtosecond lasers for stent cutting, fuel-injector drilling, glass processing, vision correction</td>
+          <td>Litilit unit price €70k–80k; sector turnover €345 M; LITEK cluster members alone >€35 M annual turnover with ~490 employees</td>
+          <td>Almost 50 % of sales now industrial</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>Note on financial granularity.</strong> Lithuanian laser companies are mostly privately held and do not publish detailed contract values. The figures above combine official statements (e.g. ELI-ALPS installations, export statistics), trade-data estimates (IndexBox, Innovation Agency), and company disclosures where available. Individual large-system prices are typically quotation-based and can range from tens of thousands to several hundred thousand euros depending on configuration.
+    </div>
+
+    <h3 style="font-size:1.2rem;margin:32px 0 14px;">Quantitative Export Snapshot (HS 901320 — Lasers other than laser diodes, 2024)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Destination</th>
+          <th>Export value (USD)</th>
+          <th>Approx. share</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>United States</td><td>≈ $23.5 million</td><td>~18 %</td></tr>
+        <tr><td>2</td><td>Germany</td><td>≈ $23.3 million</td><td>~18 %</td></tr>
+        <tr><td>3</td><td>China</td><td>≈ $20.8 million</td><td>~16 %</td></tr>
+        <tr><td>4</td><td>Switzerland</td><td>≈ $11.0 million</td><td>~8 %</td></tr>
+        <tr><td>5</td><td>Japan</td><td>≈ $9.0 million</td><td>~7 %</td></tr>
+        <tr><td>6–10</td><td>Belgium, South Korea, Italy, France, United Kingdom</td><td>several million each</td><td>remaining</td></tr>
+        <tr><td></td><td><strong>World total</strong></td><td><strong>≈ $131.2 million</strong></td><td>100 %</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.9rem;color:#475569;margin-top:10px;">
+      Source: WITS / UN Comtrade 2024 data for product code 901320. Note that this code covers lasers other than laser diodes; complete high-end systems and optical components may appear under additional HS headings, so the true sector export value is higher. Sector-wide turnover estimates range €200–345 million with 16 %+ annual growth.
+    </p>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">Export trend, all 45 destinations and market shift <span class="add-badge">Added 29 Nov 2026</span></h3><h4>HS 901320 exports, 2022–2024 (US$)</h4><div class="add-bars"><div class="add-bar"><span>2022</span><i><b style="width:58.3%"></b></i><em>$76.5M</em></div><div class="add-bar"><span>2023</span><i><b style="width:81.6%"></b></i><em>$107.1M</em></div><div class="add-bar"><span>2024</span><i><b style="width:100.0%"></b></i><em>$131.2M</em></div></div><p>Growth: 2023 +40.0%, 2024 +22.4% (calculated). The 2023 figure comes from a different aggregator <span class="source-meta">[<a href="https://trendeconomy.com/data/commodity_h2/901320" target="_blank" rel="noopener">TrendEconomy</a>]</span> than 2022 <span class="source-meta">[<a href="https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2022/tradeflow/Exports/partner/WLD/product/901320" target="_blank" rel="noopener">WITS 2022</a>]</span> and 2024 <span class="source-meta">[<a href="https://wits.worldbank.org/trade/comtrade/en/country/LTU/year/2024/tradeflow/Exports/partner/ALL/product/901320" target="_blank" rel="noopener">WITS 2024</a>]</span>, so treat the rates as indicative. Lithuania’s share of world exports under this code in 2023 was 1.56% <span class="source-meta">[<a href="https://trendeconomy.com/data/commodity_h2/901320" target="_blank" rel="noopener">TrendEconomy</a>]</span>.</p><h4>First 12 destinations, 2024</h4><div class="add-bars"><div class="add-bar"><span>United States</span><i><b style="width:100.0%"></b></i><em>$23.5M</em></div><div class="add-bar"><span>Germany</span><i><b style="width:99.1%"></b></i><em>$23.3M</em></div><div class="add-bar"><span>China</span><i><b style="width:88.6%"></b></i><em>$20.8M</em></div><div class="add-bar"><span>Switzerland</span><i><b style="width:47.0%"></b></i><em>$11.0M</em></div><div class="add-bar"><span>Japan</span><i><b style="width:38.2%"></b></i><em>$9.0M</em></div><div class="add-bar"><span>Belgium</span><i><b style="width:28.2%"></b></i><em>$6.6M</em></div><div class="add-bar"><span>South Korea</span><i><b style="width:26.2%"></b></i><em>$6.1M</em></div><div class="add-bar"><span>Italy</span><i><b style="width:17.1%"></b></i><em>$4.0M</em></div><div class="add-bar"><span>France</span><i><b style="width:16.9%"></b></i><em>$4.0M</em></div><div class="add-bar"><span>United Kingdom</span><i><b style="width:12.8%"></b></i><em>$3.0M</em></div><div class="add-bar"><span>Singapore</span><i><b style="width:10.8%"></b></i><em>$2.5M</em></div><div class="add-bar"><span>Other Asia, nes</span><i><b style="width:10.4%"></b></i><em>$2.5M</em></div></div><p>The top five destinations account for 66.8% of the total <span class="source-meta">[<a href="https://wits.worldbank.org/trade/comtrade/en/country/LTU/year/2024/tradeflow/Exports/partner/ALL/product/901320" target="_blank" rel="noopener">WITS 2024</a>]</span>.</p><details><summary>Full table: all 45 destinations with a reported value (US$ million, share)</summary><table class="add-table"><thead><tr><th>Rank</th><th>Destination</th><th>US$ million</th><th>Share</th></tr></thead><tbody><tr><td data-label="Rank">1</td><td data-label="Destination">United States</td><td data-label="US$ million">23.494</td><td data-label="Share">17.91%</td></tr><tr><td data-label="Rank">2</td><td data-label="Destination">Germany</td><td data-label="US$ million">23.277</td><td data-label="Share">17.74%</td></tr><tr><td data-label="Rank">3</td><td data-label="Destination">China</td><td data-label="US$ million">20.822</td><td data-label="Share">15.87%</td></tr><tr><td data-label="Rank">4</td><td data-label="Destination">Switzerland</td><td data-label="US$ million">11.046</td><td data-label="Share">8.42%</td></tr><tr><td data-label="Rank">5</td><td data-label="Destination">Japan</td><td data-label="US$ million">8.972</td><td data-label="Share">6.84%</td></tr><tr><td data-label="Rank">6</td><td data-label="Destination">Belgium</td><td data-label="US$ million">6.637</td><td data-label="Share">5.06%</td></tr><tr><td data-label="Rank">7</td><td data-label="Destination">South Korea</td><td data-label="US$ million">6.145</td><td data-label="Share">4.68%</td></tr><tr><td data-label="Rank">8</td><td data-label="Destination">Italy</td><td data-label="US$ million">4.027</td><td data-label="Share">3.07%</td></tr><tr><td data-label="Rank">9</td><td data-label="Destination">France</td><td data-label="US$ million">3.961</td><td data-label="Share">3.02%</td></tr><tr><td data-label="Rank">10</td><td data-label="Destination">United Kingdom</td><td data-label="US$ million">3.018</td><td data-label="Share">2.30%</td></tr><tr><td data-label="Rank">11</td><td data-label="Destination">Singapore</td><td data-label="US$ million">2.536</td><td data-label="Share">1.93%</td></tr><tr><td data-label="Rank">12</td><td data-label="Destination">Other Asia, nes (usually Taiwan)</td><td data-label="US$ million">2.452</td><td data-label="Share">1.87%</td></tr><tr><td data-label="Rank">13</td><td data-label="Destination">Luxembourg</td><td data-label="US$ million">1.960</td><td data-label="Share">1.49%</td></tr><tr><td data-label="Rank">14</td><td data-label="Destination">Ukraine</td><td data-label="US$ million">1.896</td><td data-label="Share">1.45%</td></tr><tr><td data-label="Rank">15</td><td data-label="Destination">Israel</td><td data-label="US$ million">1.594</td><td data-label="Share">1.22%</td></tr><tr><td data-label="Rank">16</td><td data-label="Destination">Czechia</td><td data-label="US$ million">1.425</td><td data-label="Share">1.09%</td></tr><tr><td data-label="Rank">17</td><td data-label="Destination">Netherlands</td><td data-label="US$ million">1.045</td><td data-label="Share">0.80%</td></tr><tr><td data-label="Rank">18</td><td data-label="Destination">Spain</td><td data-label="US$ million">0.905</td><td data-label="Share">0.69%</td></tr><tr><td data-label="Rank">19</td><td data-label="Destination">Greece</td><td data-label="US$ million">0.736</td><td data-label="Share">0.56%</td></tr><tr><td data-label="Rank">20</td><td data-label="Destination">India</td><td data-label="US$ million">0.694</td><td data-label="Share">0.53%</td></tr><tr><td data-label="Rank">21</td><td data-label="Destination">Hungary</td><td data-label="US$ million">0.679</td><td data-label="Share">0.52%</td></tr><tr><td data-label="Rank">22</td><td data-label="Destination">Austria</td><td data-label="US$ million">0.653</td><td data-label="Share">0.50%</td></tr><tr><td data-label="Rank">23</td><td data-label="Destination">Hong Kong</td><td data-label="US$ million">0.571</td><td data-label="Share">0.44%</td></tr><tr><td data-label="Rank">24</td><td data-label="Destination">Canada</td><td data-label="US$ million">0.408</td><td data-label="Share">0.31%</td></tr><tr><td data-label="Rank">25</td><td data-label="Destination">Sweden</td><td data-label="US$ million">0.381</td><td data-label="Share">0.29%</td></tr><tr><td data-label="Rank">26</td><td data-label="Destination">Poland</td><td data-label="US$ million">0.304</td><td data-label="Share">0.23%</td></tr><tr><td data-label="Rank">27</td><td data-label="Destination">Denmark</td><td data-label="US$ million">0.299</td><td data-label="Share">0.23%</td></tr><tr><td data-label="Rank">28</td><td data-label="Destination">Slovenia</td><td data-label="US$ million">0.212</td><td data-label="Share">0.16%</td></tr><tr><td data-label="Rank">29</td><td data-label="Destination">Romania</td><td data-label="US$ million">0.185</td><td data-label="Share">0.14%</td></tr><tr><td data-label="Rank">30</td><td data-label="Destination">Armenia</td><td data-label="US$ million">0.133</td><td data-label="Share">0.10%</td></tr><tr><td data-label="Rank">31</td><td data-label="Destination">Turkey</td><td data-label="US$ million">0.132</td><td data-label="Share">0.10%</td></tr><tr><td data-label="Rank">32</td><td data-label="Destination">Estonia</td><td data-label="US$ million">0.124</td><td data-label="Share">0.09%</td></tr><tr><td data-label="Rank">33</td><td data-label="Destination">Philippines</td><td data-label="US$ million">0.118</td><td data-label="Share">0.09%</td></tr><tr><td data-label="Rank">34</td><td data-label="Destination">Thailand</td><td data-label="US$ million">0.109</td><td data-label="Share">0.08%</td></tr><tr><td data-label="Rank">35</td><td data-label="Destination">United Arab Emirates</td><td data-label="US$ million">0.063</td><td data-label="Share">0.05%</td></tr><tr><td data-label="Rank">36</td><td data-label="Destination">Slovakia</td><td data-label="US$ million">0.048</td><td data-label="Share">0.04%</td></tr><tr><td data-label="Rank">37</td><td data-label="Destination">Finland</td><td data-label="US$ million">0.035</td><td data-label="Share">0.03%</td></tr><tr><td data-label="Rank">38</td><td data-label="Destination">Latvia</td><td data-label="US$ million">0.022</td><td data-label="Share">0.02%</td></tr><tr><td data-label="Rank">39</td><td data-label="Destination">Mexico</td><td data-label="US$ million">0.018</td><td data-label="Share">0.01%</td></tr><tr><td data-label="Rank">40</td><td data-label="Destination">Ireland</td><td data-label="US$ million">0.015</td><td data-label="Share">0.01%</td></tr><tr><td data-label="Rank">41</td><td data-label="Destination">Chile</td><td data-label="US$ million">0.013</td><td data-label="Share">0.01%</td></tr><tr><td data-label="Rank">42</td><td data-label="Destination">Brazil</td><td data-label="US$ million">0.006</td><td data-label="Share">0.00%</td></tr><tr><td data-label="Rank">43</td><td data-label="Destination">Malaysia</td><td data-label="US$ million">0.005</td><td data-label="Share">0.00%</td></tr><tr><td data-label="Rank">44</td><td data-label="Destination">Croatia</td><td data-label="US$ million">0.004</td><td data-label="Share">0.00%</td></tr><tr><td data-label="Rank">45</td><td data-label="Destination">New Zealand</td><td data-label="US$ million">0.002</td><td data-label="Share">0.00%</td></tr></tbody></table></details><h4>How the market mix has changed</h4><table class="add-table"><thead><tr><th>Market</th><th>2020</th><th>2020–2024</th><th>2024, HS 901320</th></tr></thead><tbody><tr><td data-label="Market">China</td><td data-label="2020">31.6%</td><td data-label="2020–2024">12.2%</td><td data-label="2024, HS 901320">15.9%</td></tr><tr><td data-label="Market">United States</td><td data-label="2020">15.8%</td><td data-label="2020–2024">16.3%</td><td data-label="2024, HS 901320">17.9%</td></tr><tr><td data-label="Market">Germany</td><td data-label="2020">12.6%</td><td data-label="2020–2024">14.3%</td><td data-label="2024, HS 901320">17.7%</td></tr><tr><td data-label="Market">Japan</td><td data-label="2020">8.7%</td><td data-label="2020–2024">6%</td><td data-label="2024, HS 901320">6.8%</td></tr><tr><td data-label="Market">Switzerland</td><td data-label="2020">3.3%</td><td data-label="2020–2024">5%</td><td data-label="2024, HS 901320">8.4%</td></tr><tr><td data-label="Market">South Korea</td><td data-label="2020">6.5%</td><td data-label="2020–2024">—</td><td data-label="2024, HS 901320">4.7%</td></tr></tbody></table><p>The first two columns are Innovation Agency publications based on Statistics Lithuania data <span class="source-meta">[<a href="https://web-prod.inovacijuagentura.lt/wp-content/uploads/importedfiles/business-sectors/laser-technologies-in-lithuania.pdf" target="_blank" rel="noopener">Innovation Agency (2020 data)</a>, <a href="https://eksportas.inovacijuagentura.lt/upload/files/2025/08/18/laser-technologies-in-lithuania-one-pager-cocreate-07-29-1-1.pdf" target="_blank" rel="noopener">Innovation Agency</a>]</span>; the last is calculated from Comtrade <span class="source-meta">[<a href="https://wits.worldbank.org/trade/comtrade/en/country/LTU/year/2024/tradeflow/Exports/partner/ALL/product/901320" target="_blank" rel="noopener">WITS 2024</a>]</span>. Methods and product coverage may differ, so this is not a single time series.</p><h3>Published contract values and investments</h3><p>Only publicly stated amounts. Rows must not be added together: they differ in year, currency and type of transaction.</p><table class="add-table"><thead><tr><th>Project / recipient</th><th>What</th><th>Amount</th><th>Comment</th></tr></thead><tbody><tr><td data-label="Project / recipient">SYLOS first stage, ELI-ALPS, Hungary</td><td data-label="What">OPCPA, about 5 TW, 1 kHz; Ekspla + Light Conversion</td><td data-label="Amount">≈ €4M</td><td data-label="Comment">Development from November 2014 <span class="source-meta">[<a href="https://www.electrooptics.com/news/4m-5tw-laser-developed-extreme-light-infrastructure-project" target="_blank" rel="noopener">Electro Optics</a>]</span></td></tr><tr><td data-label="Project / recipient">SYLOS 3, ELI-ALPS, Hungary</td><td data-label="What">15 TW, 8 fs, 1 kHz; same consortium</td><td data-label="Amount">≈ €6M</td><td data-label="Comment">Built in Vilnius <span class="source-meta">[<a href="https://optics.org/news/14/9/45" target="_blank" rel="noopener">optics.org</a>]</span></td></tr><tr><td data-label="Project / recipient">L4, ELI Beamlines, Czechia</td><td data-label="What">10 PW design; National Energetics, Ekspla, Schott and others</td><td data-label="Amount">over US$40M</td><td data-label="Comment">Whole consortium; Ekspla’s share not disclosed <span class="source-meta">[<a href="https://optics.org/news/national-energetics-and-ekspla-to-build-prague-beamline" target="_blank" rel="noopener">optics.org</a>, <a href="https://ekspla.com/news/elis-l4-aton-laser-achieves-5-petawatt/" target="_blank" rel="noopener">Ekspla</a>]</span></td></tr><tr><td data-label="Project / recipient">Belgian Armed Forces</td><td data-label="What">Brolis electro-optical sights, 2026–2027</td><td data-label="Amount">several million €</td><td data-label="Comment">Quantity not disclosed <span class="source-meta">[<a href="https://lithuania.lt/news/business-and-innovations-in-lithuania/lithuanian-firm-brolis-semiconductors-to-supply-electro-optical-sights-to-belgian-armed-forces/" target="_blank" rel="noopener">Lithuania.lt</a>]</span></td></tr><tr><td data-label="Project / recipient">ESA HydRON</td><td data-label="What">Astrolight laser communication terminal ATLAS-X</td><td data-label="Amount">€2.2M of €18.5M</td><td data-label="Comment">Space programme <span class="source-meta">[<a href="https://ltoptics.org/en/astrolight-plays-a-strategic-role-in-esa-project-to-build-critical-communications-infrastructure/" target="_blank" rel="noopener">LLA</a>]</span></td></tr><tr><td data-label="Project / recipient">Astrolight, investors</td><td data-label="What">Funding round</td><td data-label="Amount">€2.8M</td><td data-label="Comment">Investment, not a sale <span class="source-meta">[<a href="https://www.datacenterdynamics.com/en/news/satellite-laser-communications-startup-astrolight-raises-28-million/" target="_blank" rel="noopener">DCD</a>]</span></td></tr><tr><td data-label="Project / recipient">Light Conversion, Vilnius</td><td data-label="What">13,000 m² centre, 2028–2031, +200 jobs; output from 1,000 to 2,700 systems a year</td><td data-label="Amount">€47.3M</td><td data-label="Comment">Planned investment and capacity <span class="source-meta">[<a href="https://ltoptics.org/en/light-conversion-expands-high-tech-capacity-eur-47-3-million-to-be-invested-in-vilnius/" target="_blank" rel="noopener">LLA</a>]</span></td></tr><tr><td data-label="Project / recipient">LITILIT, Vilnius</td><td data-label="What">Factory of about 4,000 m²</td><td data-label="Amount">≈ €6M (€8M ILTE loan for the R&amp;D project)</td><td data-label="Comment">As reported <span class="source-meta">[<a href="https://www.lrt.lt/en/news-in-english/19/3084168/new-laser-factory-opens-in-lithuania-with-ambition-to-become-one-of-world-s-largest" target="_blank" rel="noopener">LRT</a>, <a href="https://www.optica-opn.org/home/industry/2026/october/litilit_scales_up_femtosecond-laser_production_in_lithuania/" target="_blank" rel="noopener">Optics &amp; Photonics News</a>]</span></td></tr><tr><td data-label="Project / recipient">Altechna → Alpine Research Optics, USA</td><td data-label="What">Acquisition, 2023</td><td data-label="Amount">price not disclosed</td><td data-label="Comment">Expected combined 2023 revenue above €22M <span class="source-meta">[<a href="https://www.altechna.com/resources/lithuanian-altechna-acquires-colorados-alpine-researchoptics-expanding-its-laser-optics-capabilities/" target="_blank" rel="noopener">Altechna</a>]</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Visual Gallery — Products & Facilities</h2>
+    <p class="section-intro">Selected public images of Lithuanian laser systems and manufacturing environments.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="https://lightcon.com/wp-content/uploads/products/Femtosecond-Lasers/PHAROS/LC-product-photo-PH2-front-1440x900-251002.webp" alt="Light Conversion PHAROS" onerror="this.src='https://via.placeholder.com/400x190/0c4a6e/ffffff?text=PHAROS'">
+        <figcaption>Light Conversion — PHAROS high-energy femtosecond laser</figcaption>
+      </figure>
+      <figure>
+        <img src="https://photonicsolutions.co.uk/wp-content/uploads/prod/ct/CARBIDE-CB3-Femtosecond-Laser-_-9916-_-hero.jpg" alt="CARBIDE" onerror="this.src='https://via.placeholder.com/400x190/0c4a6e/ffffff?text=CARBIDE'">
+        <figcaption>Light Conversion — CARBIDE industrial femtosecond laser</figcaption>
+      </figure>
+      <figure>
+        <img src="https://ekspla.com/wp-content/uploads/Products/FemtoLux30/FemtoLux30-Industrial-Femtosecond-Laser-GTR65517.webp" alt="EKSPLA FemtoLux" onerror="this.src='https://via.placeholder.com/400x190/064e3b/ffffff?text=FemtoLux'">
+        <figcaption>EKSPLA — FemtoLux industrial femtosecond laser (Prism Award winner)</figcaption>
+      </figure>
+      <figure>
+        <img src="https://ekspla.com/wp-content/uploads/Products/PL2230/PL2230-Diode-Pumped-High-Energy-Picosecond-NdYAG-Laser-20161121.webp" alt="EKSPLA PL2230" onerror="this.src='https://via.placeholder.com/400x190/064e3b/ffffff?text=PL2230'">
+        <figcaption>EKSPLA — High-energy picosecond Nd:YAG laser</figcaption>
+      </figure>
+      <figure>
+        <img src="https://www.lrt.lt/img/2026/04/16/2368934-814741-1287x836.jpg" alt="Laser optics" onerror="this.src='https://via.placeholder.com/400x190/1e293b/ffffff?text=Optics'">
+        <figcaption>Precision laser optics and components (Lithuanian production)</figcaption>
+      </figure>
+      <figure>
+        <img src="https://www.lrt.lt/img/2026/06/12/2414824-206992-1287x836.jpg" alt="Laser laboratory" onerror="this.src='https://via.placeholder.com/400x190/1e293b/ffffff?text=Laboratory'">
+        <figcaption>High-power ultrafast laser system (Lithuanian technology)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="specs" style="background:#f1f5f9;">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Technical Characteristics — Selected Systems</h2>
+    <p class="section-intro">Representative specifications of flagship products (publicly available data as of 2025–2026).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Company</th>
+          <th>Type</th>
+          <th>Max Power / Energy</th>
+          <th>Pulse Duration</th>
+          <th>Key Features</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PHAROS</td>
+          <td>Light Conversion</td>
+          <td>Yb:KGW fs amplifier</td>
+          <td>up to 20 W / 5 mJ</td>
+          <td>&lt;100 fs – 20 ps</td>
+          <td>BiBurst, harmonics to 5th, CEP option</td>
+        </tr>
+        <tr>
+          <td>CARBIDE</td>
+          <td>Light Conversion</td>
+          <td>Industrial fs</td>
+          <td>120 W / 1 mJ or 80 W / 2 mJ</td>
+          <td>190 fs – 20 ps</td>
+          <td>Air- or water-cooled, high stability</td>
+        </tr>
+        <tr>
+          <td>FemtoLux 50</td>
+          <td>EKSPLA</td>
+          <td>Industrial fs</td>
+          <td>50 W class</td>
+          <td>sub-ps</td>
+          <td>Direct Refrigerant Cooling, 24/7 maintenance-free</td>
+        </tr>
+        <tr>
+          <td>Indylit 20</td>
+          <td>Litilit</td>
+          <td>Compact fs</td>
+          <td>20 W (1030 nm)</td>
+          <td>400 fs – 4 ps</td>
+          <td>Passive air cooling, fibre-based, OEM-friendly</td>
+        </tr>
+        <tr>
+          <td>SYLOS 1 / 2 / 3</td>
+          <td>EKSPLA + Light Conversion</td>
+          <td>OPCPA, high-intensity</td>
+          <td>5 TW / 2.75 TW / 15 TW peak</td>
+          <td>≤10 fs / ≤8 fs / ~8 fs</td>
+          <td>Installed at ELI-ALPS (Hungary)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.9rem;color:#475569;margin-top:12px;">
+      Note: Exact parameters depend on configuration. Prices are quotation-based and typically range from tens to several hundred thousand euros for complete systems. Litilit’s target price for its volume-produced Indylit model is €70,000–80,000.
+    </p>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">Detailed specifications from manufacturer pages <span class="add-badge">Added 29 Nov 2026</span></h3><p>As published on 29 November 2026. Maximum values in different columns are generally not reached simultaneously; check the current datasheet before selection.</p><table class="add-table"><thead><tr><th>Model</th><th>Average power</th><th>Pulse energy</th><th>Pulse duration</th><th>Repetition rate</th><th>Features</th></tr></thead><tbody><tr><td data-label="Model">PHAROS (1030 nm)</td><td data-label="Average power">10–20 W</td><td data-label="Pulse energy">0.2–5 mJ</td><td data-label="Pulse duration">from &lt;100 fs; tunable to 10 ps (some models)</td><td data-label="Repetition rate">single shot – 1 MHz</td><td data-label="Features">M² &lt;1.2–1.3; energy stability &lt;0.5% (8 h) <span class="source-meta">[<a href="https://lightcon.com/product/pharos" target="_blank" rel="noopener">maker</a>]</span></td></tr><tr><td data-label="Model">CARBIDE CB3</td><td data-label="Average power">20–120 W</td><td data-label="Pulse energy">0.4–2 mJ (by version)</td><td data-label="Pulse duration">&lt;250–350 fs … 10 ps</td><td data-label="Repetition rate">to 2 MHz (some versions higher)</td><td data-label="Features">water-cooled; 343 nm UV versions &gt;30 / 50 W <span class="source-meta">[<a href="https://lightcon.com/product/carbide" target="_blank" rel="noopener">maker</a>]</span></td></tr><tr><td data-label="Model">CARBIDE CB5</td><td data-label="Average power">up to 6 W</td><td data-label="Pulse energy">up to 100 µJ</td><td data-label="Pulse duration">&lt;190–290 fs … 20 ps</td><td data-label="Repetition rate">single shot – 1 MHz</td><td data-label="Features">air-cooled <span class="source-meta">[<a href="https://lightcon.com/product/carbide" target="_blank" rel="noopener">maker</a>]</span></td></tr><tr><td data-label="Model">FemtoLux 30 / 50 / HE</td><td data-label="Average power">≥30 / ≥45 / ≥30 W</td><td data-label="Pulse energy">≥100 µJ / ≥250 µJ / 1 mJ</td><td data-label="Pulse duration">&lt;400 fs – 1 ps (stretch option to 1 ns)</td><td data-label="Repetition rate">10 kHz – 2 MHz (4 MHz option)</td><td data-label="Features">MHz and GHz bursts; 515 and 343 nm; dry cooling <span class="source-meta">[<a href="https://ekspla.com/products/femtolux-30/" target="_blank" rel="noopener">maker</a>]</span></td></tr><tr><td data-label="Model">Indylit 10</td><td data-label="Average power">&gt;10 W at 1 MHz</td><td data-label="Pulse energy">&gt;100 µJ at 80 kHz</td><td data-label="Pulse duration">≈380 fs; 400 fs – 4 ps</td><td data-label="Repetition rate">80 kHz – 1.6 MHz</td><td data-label="Features">M² &lt;1.2; passively cooled head <span class="source-meta">[<a href="https://www.litilit.com/wp-content/uploads/2026/06/Litilit_Indylit10_v5.6.pdf" target="_blank" rel="noopener">datasheet</a>]</span></td></tr><tr><td data-label="Model">Indylit 20</td><td data-label="Average power">&gt;20 W at 1 MHz</td><td data-label="Pulse energy">&gt;200 µJ</td><td data-label="Pulse duration">380 ± 20 fs; 400 fs – 4 ps</td><td data-label="Repetition rate">80 kHz – 1 MHz</td><td data-label="Features">515 nm option; bursts of 1–12 pulses <span class="source-meta">[<a href="https://www.litilit.com/products/indylit20-femtosecond-laser/" target="_blank" rel="noopener">maker</a>]</span></td></tr><tr><td data-label="Model">UltraFlux FF401k</td><td data-label="Average power">40 W*</td><td data-label="Pulse energy">40 mJ</td><td data-label="Pulse duration">≤8 fs, 900 nm</td><td data-label="Repetition rate">1 kHz</td><td data-label="Features">&gt;5 TW; CEP ≤250 mrad (option) <span class="source-meta">[<a href="https://ekspla.com/products/multi-tw-khz-tunable-femtosecond-opcpa-system-ultraflux-custom/specifications/" target="_blank" rel="noopener">maker</a>]</span></td></tr><tr><td data-label="Model">UltraFlux FF1201k</td><td data-label="Average power">120 W*</td><td data-label="Pulse energy">120 mJ</td><td data-label="Pulse duration">≤8 fs, 900 nm</td><td data-label="Repetition rate">1 kHz</td><td data-label="Features">&gt;15 TW; ≤60 kVA; ISO 7 room <span class="source-meta">[<a href="https://ekspla.com/products/multi-tw-khz-tunable-femtosecond-opcpa-system-ultraflux-custom/specifications/" target="_blank" rel="noopener">maker</a>]</span></td></tr></tbody></table><p class="source-meta">* Calculated as energy × repetition rate.</p><h4>Order of magnitude of peak power (P ≈ E/τ)</h4><table class="add-table"><thead><tr><th>Operating point</th><th>P ≈ E/τ</th></tr></thead><tbody><tr><td data-label="Operating point">PHAROS, 5 mJ / 250 fs (assumed operating point)</td><td data-label="P ≈ E/τ">20.00 GW</td></tr><tr><td data-label="Operating point">FemtoLux HE, 1 mJ / 400 fs</td><td data-label="P ≈ E/τ">2.50 GW</td></tr><tr><td data-label="Operating point">Indylit 20, 200 µJ / 380 fs</td><td data-label="P ≈ E/τ">0.53 GW</td></tr><tr><td data-label="Operating point">SYLOS 3, 120 mJ / 8 fs</td><td data-label="P ≈ E/τ">15.0 TW</td></tr></tbody></table><p class="source-meta">The exact factor depends on pulse shape (about 0.94 for a Gaussian).</p></div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Key Specialists & Leaders</h2>
+    <p class="section-intro">Scientists, founders and industry leaders who shaped the Lithuanian laser sector.</p>
+
+    <div class="people-grid">
+      <div class="person">
+        <strong>Prof. Gediminas Račiukaitis</strong>
+        <div class="role">President, Lithuanian Laser Association · FTMC</div>
+        <p>Head of Laser Technologies Department at FTMC. Leading figure in laser micromachining research and industry–science coordination. Co-author of the Springer volume chapter on scaling of laser processing.</p>
+      </div>
+      <div class="person">
+        <strong>Prof. Algis Petras Piskarskas</strong>
+        <div class="role">Vilnius University · Pioneer of OPCPA</div>
+        <p>First demonstrated OPCPA in 1992 with Dubietis and Jonušauskas. Author of foundational monographs on parametric light generators and picosecond spectroscopy (1983, 1986, 1999). Over 600 scientific publications.</p>
+      </div>
+      <div class="person">
+        <strong>Dr. Andrejus Michailovas</strong>
+        <div class="role">Chief Scientist, EKSPLA</div>
+        <p>Co-recipient of the 2024 Lithuanian Science Prize for the research cycle on high-power multi-optical-cycle pulse sources (47 articles, 9 patents). Key contributor to high-intensity OPCPA pump lasers.</p>
+      </div>
+      <div class="person">
+        <strong>Kristina Ananičienė</strong>
+        <div class="role">Executive Director, Lithuanian Laser Association</div>
+        <p>Coordinates the national photonics ecosystem, international representation and cluster activities (LITEK).</p>
+      </div>
+      <div class="person">
+        <strong>Romualdas Danielius</strong>
+        <div class="role">Co-founder & major shareholder, Light Conversion</div>
+        <p>One of the pioneers who turned parametric light conversion research into a world-leading commercial company.</p>
+      </div>
+      <div class="person">
+        <strong>Kęstutis Jasiūnas</strong>
+        <div class="role">Chairman of the Board, EKSPLA</div>
+        <p>Co-founder. Instrumental in early international sales (Japan 1993) and long-term strategic development.</p>
+      </div>
+      <div class="person">
+        <strong>Nikolajus Gavrilinas</strong>
+        <div class="role">CEO & Co-founder, Litilit</div>
+        <p>Driving industrial-scale production of compact femtosecond lasers with the new automated Vilnius factory (nominal 3,000 units/year).</p>
+      </div>
+      <div class="person">
+        <strong>Kęstutis Regelskis</strong>
+        <div class="role">CSO & Co-founder, Litilit</div>
+        <p>Inventor of the patented ultrashort-pulse generation method commercialised by Litilit (originated at FTMC).</p>
+      </div>
+      <div class="person">
+        <strong>Audrius Dubietis</strong>
+        <div class="role">Vilnius University · OPCPA co-inventor</div>
+        <p>Co-author of the 2022 30-year retrospective on OPCPA and numerous highly cited papers on filamentation and parametric amplification.</p>
+      </div>
+    </div>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">Further researchers <span class="add-badge">Added 29 Nov 2026</span></h3><table class="add-table"><thead><tr><th>Researcher</th><th>Role and contribution</th></tr></thead><tbody><tr><td data-label="Researcher">Juozas Vidmantis Vaitkus, Remigijus Baltramiejūnas</td><td data-label="Role and contribution">First Lithuanian ruby laser, 1966 <span class="source-meta">[<a href="https://ltoptics.org/en/how-lithuania-became-a-global-leader-in-lasers-in-60-years/" target="_blank" rel="noopener">LLA history</a>]</span></td></tr><tr><td data-label="Researcher">Mangirdas Malinauskas, Saulius Juodkazis</td><td data-label="Role and contribution">Laser processing and 3D laser nanolithography; co-authors of the 2016 review listed under Literature</td></tr><tr><td data-label="Researcher">Andrejus Michailovas</td><td data-label="Role and contribution">Also affiliated with FTMC; named in the Photonics100 2025 list <span class="source-meta">[<a href="https://ekspla.com/news/eksplas-chief-scientist-in-the-photonics100-2025-list/" target="_blank" rel="noopener">Ekspla</a>]</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="company-figures">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Company Figures (Public / Reported Data)</h2>
+    <p class="section-intro">Key quantitative indicators for the leading manufacturers (latest publicly available figures as of 2025–2026).</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Revenue (latest)</th>
+          <th>Employees</th>
+          <th>Installed base / Capacity</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Light Conversion</strong></td>
+          <td>≈ €146 M (2025 consolidated)</td>
+          <td>~800–840 (2026)</td>
+          <td>&gt; 10 000 – 11 000 systems worldwide</td>
+          <td>New plant investment ~€47 M; target capacity 2 700 systems/year</td>
+        </tr>
+        <tr>
+          <td><strong>EKSPLA</strong></td>
+          <td>≈ €18.6 M (2025)</td>
+          <td>~150–160</td>
+          <td>Hundreds of scientific &amp; industrial systems; 4 SYLOS units at ELI-ALPS</td>
+          <td>SPIE Prism Award 2010 &amp; 2024; strong custom high-intensity capability</td>
+        </tr>
+        <tr>
+          <td><strong>Litilit</strong></td>
+          <td>Growing (private)</td>
+          <td>~30–50 (scaling)</td>
+          <td>&gt; 1 000 lasers in the field; new factory 1 000 → 3 000 units/year</td>
+          <td>€6 M factory (2026); target unit price €70–80 k</td>
+        </tr>
+        <tr>
+          <td><strong>EKSMA Optics / Altechna</strong></td>
+          <td>Not separately published</td>
+          <td>Significant local workforce</td>
+          <td>Optics &amp; crystals supplied into global high-end systems</td>
+          <td>Critical supplier to ELI, CERN and fusion-related projects</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.88rem;color:#475569;margin-top:10px;">
+      Sources: Lithuanian Register of Legal Entities / Sodra filings, company statements, LRT, LinkedIn and trade press. Exact private-company figures can vary by consolidation and reporting date.
+    </p>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">2025 financials from registry data <span class="add-badge">Added 29 Nov 2026</span></h3><p>Single legal entities (UAB) as shown by third-party registry aggregators, not consolidated group accounts. They differ from some figures in the table above.</p><table class="add-table"><thead><tr><th>Company (UAB)</th><th>Revenue 2025</th><th>Change</th><th>Profit 2025</th><th>Employees (Nov 2026)</th></tr></thead><tbody><tr><td data-label="Company (UAB)">Light Conversion</td><td data-label="Revenue 2025">€140.5M (2024: €123.7M)</td><td data-label="Change">+13.5%</td><td data-label="Profit 2025">€47.9M</td><td data-label="Employees (Nov 2026)">854 <span class="source-meta">[<a href="https://www.topimones.lt/registras/light-conversion-uab/2026" target="_blank" rel="noopener">registry data</a>]</span></td></tr><tr><td data-label="Company (UAB)">EKSMA Optics</td><td data-label="Revenue 2025">€19.8M (2024: €17.2M)</td><td data-label="Change">+14.7%</td><td data-label="Profit 2025">net €1.96M</td><td data-label="Employees (Nov 2026)">137 <span class="source-meta">[<a href="https://www.topimones.lt/registras/eksma-optics-uab/2026" target="_blank" rel="noopener">registry data</a>]</span></td></tr><tr><td data-label="Company (UAB)">Ekspla</td><td data-label="Revenue 2025">€18.6M (2024: €18.0M)</td><td data-label="Change">+3.1%</td><td data-label="Profit 2025">net €0.76M</td><td data-label="Employees (Nov 2026)">167 <span class="source-meta">[<a href="https://www.topimones.lt/registras/uzdaroji-akcine-bendrove-ekspla" target="_blank" rel="noopener">registry data</a>]</span></td></tr><tr><td data-label="Company (UAB)">LITILIT</td><td data-label="Revenue 2025">€3.04M</td><td data-label="Change">+34%</td><td data-label="Profit 2025">€1.56M</td><td data-label="Employees (Nov 2026)">56 <span class="source-meta">[<a href="https://scoris.lt/imone/304067266" target="_blank" rel="noopener">registry data</a>]</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="patents" style="background:#f1f5f9;">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Patents & Intellectual Property</h2>
+    <p class="section-intro">
+      Lithuanian companies and research groups hold a substantial portfolio of patents in ultrashort-pulse generation, OPCPA architectures, burst-mode operation, cooling methods and high-damage-threshold optics. Many inventions are jointly developed between industry and the Center for Physical Sciences and Technology (FTMC).
+    </p>
+
+    <h3 style="font-size:1.15rem;margin:20px 0 12px;">Selected Key Patents &amp; Families</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Patent / Family</th>
+          <th>Inventors / Owner</th>
+          <th>Subject</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>US 10 038 297 B2<br>EP 3 178 137<br>JP 6 276 471<br>CN 106575849 B<br>+ LT, DK, PL equivalents</td>
+          <td>K. Regelskis, G. Račiukaitis<br>(FTMC → Litilit)</td>
+          <td>Method and generator for generating ultra-short light pulses (core of Litilit Indylit architecture)</td>
+          <td>Granted (multiple jurisdictions)</td>
+        </tr>
+        <tr>
+          <td>WO 2021/059003<br>US 12 438 325 B2<br>CN 114830462 B<br>KR 10-2707843<br>EP 4 035 234</td>
+          <td>A. Michailovas, T. Bartulevičius et al. (EKSPLA)</td>
+          <td>Active Fibre Loop (AFL) method for ultra-high-rate (GHz) bursts of ultrashort pulses</td>
+          <td>Granted / published family</td>
+        </tr>
+        <tr>
+          <td>EP 2 827 461<br>EP 2 924 500</td>
+          <td>EKSPLA / related</td>
+          <td>OPCPA front-end designs used in UltraFlux and high-intensity systems</td>
+          <td>Granted</td>
+        </tr>
+        <tr>
+          <td>LT 6971 B</td>
+          <td>K. Regelskis (FTMC)</td>
+          <td>Method and apparatus for shaping a light pulse (regenerative pulse shaping)</td>
+          <td>Granted (Lithuania)</td>
+        </tr>
+        <tr>
+          <td>EP 2 621 032 B1</td>
+          <td>K. Regelskis, J. Želudevičius, G. Račiukaitis</td>
+          <td>Method and device for sum-frequency generation of light pulses</td>
+          <td>Granted</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box" style="margin-top:22px;">
+      <strong>Lithuanian Science Prize 2024</strong> — Research cycle “High-Power Multi-Optical-Cycle Pulse Sources for Extreme Light Technologies (2009–2023)” by A. Michailovas (EKSPLA), J. Adamonis (EKSPLA), R. Budriūnas &amp; T. Stanislauskas (Light Conversion) and A. Varanavičius (VU). Result: <strong>47 peer-reviewed articles + 9 patents</strong> registered at the European and Lithuanian patent offices.
+    </div>
+
+    <p style="font-size:0.9rem;color:#475569;margin-top:16px;">
+      Full texts and legal status: <a href="https://worldwide.espacenet.com" target="_blank" rel="noopener">Espacenet</a>, Google Patents, Lithuanian State Patent Bureau.
+    </p>
+  </div>
+</section>
+
+<section id="schemes">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Technical Schemes</h2>
+    <p class="section-intro">Simplified diagrams of the core Lithuanian technologies.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-body">
+          <h3 style="font-size:1.15rem;margin-bottom:12px;">OPCPA Principle (simplified)</h3>
+          <svg viewBox="0 0 520 220" width="100%" style="max-width:520px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+            <rect x="20" y="90" width="70" height="40" rx="6" fill="#0ea5e9"/>
+            <text x="55" y="115" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Seed</text>
+            <rect x="110" y="90" width="80" height="40" rx="6" fill="#0284c7"/>
+            <text x="150" y="115" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Stretcher</text>
+            <path d="M95 110 H105" stroke="#64748b" stroke-width="2"/>
+            <path d="M195 110 H205" stroke="#64748b" stroke-width="2"/>
+            <rect x="210" y="70" width="120" height="80" rx="8" fill="#0369a1"/>
+            <text x="270" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">OPCPA</text>
+            <text x="270" y="118" text-anchor="middle" fill="#bae6fd" font-size="10">Nonlinear crystal</text>
+            <text x="270" y="132" text-anchor="middle" fill="#bae6fd" font-size="10">(BBO / LBO)</text>
+            <rect x="230" y="20" width="80" height="32" rx="5" fill="#10b981"/>
+            <text x="270" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Pump laser</text>
+            <path d="M270 52 V68" stroke="#10b981" stroke-width="2"/>
+            <path d="M335 110 H345" stroke="#64748b" stroke-width="2"/>
+            <rect x="350" y="90" width="90" height="40" rx="6" fill="#0284c7"/>
+            <text x="395" y="115" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Compressor</text>
+            <path d="M445 110 H455" stroke="#64748b" stroke-width="2"/>
+            <rect x="460" y="90" width="50" height="40" rx="6" fill="#0ea5e9"/>
+            <text x="485" y="115" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">TW</text>
+          </svg>
+          <p style="font-size:0.88rem;color:#475569;margin-top:10px;">Chirped seed pulse is amplified in a nonlinear crystal pumped by a separate high-energy laser, then compressed back to few-cycle duration. Core Lithuanian contribution (Piskarskas, Dubietis et al., 1992 → SYLOS systems at ELI-ALPS).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 style="font-size:1.15rem;margin-bottom:12px;">Typical Industrial Femtosecond Architecture</h3>
+          <svg viewBox="0 0 520 200" width="100%" style="max-width:520px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+            <rect x="20" y="70" width="90" height="50" rx="6" fill="#0ea5e9"/>
+            <text x="65" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Oscillator</text>
+            <text x="65" y="108" text-anchor="middle" fill="#e0f2fe" font-size="9">Yb:KGW / fibre</text>
+            <path d="M115 95 H130" stroke="#64748b" stroke-width="2"/>
+            <rect x="135" y="70" width="100" height="50" rx="6" fill="#0284c7"/>
+            <text x="185" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Amplifier</text>
+            <text x="185" y="108" text-anchor="middle" fill="#e0f2fe" font-size="9">Regenerative / CPA</text>
+            <path d="M240 95 H255" stroke="#64748b" stroke-width="2"/>
+            <rect x="260" y="70" width="90" height="50" rx="6" fill="#0369a1"/>
+            <text x="305" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Compressor</text>
+            <text x="305" y="108" text-anchor="middle" fill="#bae6fd" font-size="9">Grating / chirped</text>
+            <path d="M355 95 H370" stroke="#64748b" stroke-width="2"/>
+            <rect x="375" y="55" width="120" height="80" rx="8" fill="#0f172a"/>
+            <text x="435" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Harmonics /</text>
+            <text x="435" y="102" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Burst / OPA</text>
+            <text x="435" y="120" text-anchor="middle" fill="#94a3b8" font-size="9">optional modules</text>
+          </svg>
+          <p style="font-size:0.88rem;color:#475569;margin-top:10px;">Common architecture of PHAROS, CARBIDE, FemtoLux and Indylit platforms. Litilit emphasises fibre-based passive-air-cooled designs; EKSPLA adds Direct Refrigerant Cooling and patented GHz-burst (AFL).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="literature">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Scientific Literature & Key Publications</h2>
+    <p class="section-intro">
+      A selection of foundational papers, reviews, and books by Lithuanian scientists and engineers. This list is intended for readers who wish to go beyond the industry overview into the underlying physics and engineering.
+    </p>
+
+    <h3 style="font-size:1.15rem;margin:24px 0 12px;">Books & Monographs</h3>
+    <ul class="sources-list">
+      <li>R. Danielius, A. P. Piskarskas, V. Sirutkaitis, A. Stabinis, J. Jasevičiūtė. <em>Parametriniai šviesos generatoriai ir pikosekundinė spektroskopija</em> (Parametric Light Generators and Picosecond Spectroscopy). Mokslas, Vilnius, 1983.</li>
+      <li>A. P. Piskarskas. <em>Lazeriai ir fotosintezė</em> (Lasers and Photosynthesis). 1986.</li>
+      <li>A. P. Piskarskas. <em>Šviesos sūkuriai</em> (Light Vortices). 1999.</li>
+      <li>G. Račiukaitis, M. Gedvilas. Chapter in <em>Scaling of Laser Processing</em> (Springer) — semi-empirical models of laser ablation and 3D micromachining.</li>
+      <li>G. Račiukaitis (ed.). <em>Laser Applications in Microelectronic and Optoelectronic Manufacturing (LAMOM) XXV</em>. SPIE Proceedings, 2020.</li>
+    </ul>
+
+    <h3 style="font-size:1.15rem;margin:28px 0 12px;">Key Review Papers & Journal Articles</h3>
+    <ul class="sources-list">
+      <li>A. Dubietis, A. Matijošius. “Thirty years of optical parametric chirped pulse amplification.” <em>Opto-Electronic Advances</em>, 2023. — Historical and technical retrospective on OPCPA by its co-inventors.</li>
+      <li>A. P. Piskarskas, R. Butkus. “20 Years of Progress in OPCPA.” <em>FiO/LS Technical Digest</em>, OSA, 2012.</li>
+      <li>R. Butkus, R. Danielius, A. Dubietis, A. Piskarskas, A. Stabinis. “Progress in chirped pulse optical parametric amplifiers.” <em>Applied Physics B</em>, 2004 (and related follow-ups).</li>
+      <li>A. Dubietis, G. Tamošauskas, P. Valiulis, H. Valma, D. Faccio, P. Di Trapani, A. Piskarskas. “Highly efficient four-wave parametric amplification in transparent bulk Kerr medium.” <em>Optics Express</em> 15, 11126–11132 (2007).</li>
+      <li>G. Račiukaitis et al. “Ultra-short pulse lasers for microfabrication: a review.” <em>IEEE Journal of Selected Topics in Quantum Electronics</em>, 2021.</li>
+      <li>I. Seres, E. Shestaev, M. Tschernajew, P. Jójárt, C. Gaida et al. “Over 400 W average power, sub-two-cycle, carrier-envelope phase-stable fiber laser system.” <em>High Power Laser Science and Engineering</em>, 2025.</li>
+      <li>J. I. Kim, Z. Ellsworth, E. L. Dunnington, B. S. Wong, N. R. Mehta et al. “4Pi stimulated Raman scattering for label-free super-resolution chemical imaging.” <em>Science Advances</em>, 2026. — Application of Light Conversion femtosecond systems in bio-imaging.</li>
+    </ul>
+
+    <h3 style="font-size:1.15rem;margin:28px 0 12px;">Conference Proceedings & Theses</h3>
+    <ul class="sources-list">
+      <li>J. Adamonis. <em>High Power Nd:YAG Laser for Pumping of OPCPA Systems</em>. Doctoral thesis, Vilnius University.</li>
+      <li>G. Račiukaitis, M. Brikas, V. Kazlauskienė, J. Miškinis. “Doping of silicon by carbon during laser ablation process.” <em>Publications of Vilnius University</em>.</li>
+      <li>EPJ Web of Conferences 243, 19001 (2020) — EKSPLA overview of high-intensity OPCPA installations, including the 5 TW / 1 kHz / 9 fs system at ELI-ALPS.</li>
+      <li>G. Račiukaitis. “A small country with high ambitions: The Lithuanian laser industry – 40 years of innovation.” <em>PhotonicsViews</em> 20(4), 2023.</li>
+      <li>G. Račiukaitis & P. Balkevičius. “Photonics in Lithuania.” <em>Photoniques</em> 116, 26–31 (2022).</li>
+      <li>Multiple papers by A. Michailovas, T. Bartulevičius et al. on GHz-burst femtosecond lasers and versatile industrial ultrafast sources (ASSL / Optica conferences 2023–2025).</li>
+    </ul>
+
+    <h3 style="font-size:1.15rem;margin:28px 0 12px;">Additional Recommended Reading</h3>
+    <ul class="sources-list">
+      <li>Google Scholar profiles of <strong>Gediminas Račiukaitis</strong>, <strong>Audrius Dubietis</strong>, <strong>Algis P. Piskarskas</strong> and <strong>Andrejus Michailovas</strong> for complete publication lists and citation metrics.</li>
+      <li>ELI-ALPS technical reports and user manuals describing the SYLOS beamlines.</li>
+      <li>SPIE Prism Award archives (EKSPLA FemtoLux series).</li>
+      <li>Lithuanian Science Prize 2024 citation for the cycle “High-Power Multi-Optical-Cycle Pulse Sources for Extreme Light Technologies (2009–2023)” — 47 articles + 9 patents.</li>
+    </ul>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">Linked reading list <span class="add-badge">Added 29 Nov 2026</span></h3><p>“Checked” means the record, page or file was opened during preparation; “search listing only” means it was located by search and should be verified with the publisher before citing.</p><h4>Research articles by or with Lithuanian authors</h4><ol class="add-lit"><li>A. Piskarskas, A. Stabinis, A. Yankauskas (1986). <a href="https://ufn.ru/en/articles/1986/9/c/" target="_blank" rel="noopener">Phase modulation of ultrashort pulses in parametric amplifiers</a>. Soviet Physics Uspekhi. <span class="add-chk">search listing only</span><br><span class="source-meta">Early theory of phase modulation in parametric amplifiers.</span></li><li>A. Dubietis, G. Jonušauskas, A. Piskarskas (1992). <a href="https://ui.adsabs.harvard.edu/abs/1992OptCo..88..437D/abstract" target="_blank" rel="noopener">Powerful femtosecond pulse generation by chirped and stretched pulse parametric amplification in BBO crystal</a>. Optics Communications 88, 437. <span class="add-chk ok">checked</span><br><span class="source-meta">The founding OPCPA paper: recompression to 70 fs, about 0.9 GW.</span></li><li>R. Danielius, A. Piskarskas, A. Stabinis et al. (1993). <a href="https://opg.optica.org/abstract.cfm?URI=josab-10-11-2222" target="_blank" rel="noopener">Traveling-wave parametric generation of widely tunable, highly coherent femtosecond light pulses</a>. J. Opt. Soc. Am. B 10, 2222. <span class="add-chk">search listing only</span><br><span class="source-meta">Tunable femtosecond pulses.</span></li><li>K. Regelskis, J. Želudevičius, K. Viskontas, G. Račiukaitis (2015). <a href="https://pubmed.ncbi.nlm.nih.gov/26565848/" target="_blank" rel="noopener">Ytterbium-doped fiber ultrashort pulse generator based on self-phase modulation and alternating spectral filtering</a>. Optics Letters. <span class="add-chk ok">checked</span><br><span class="source-meta">Seed-generation method.</span></li><li>R. Budriūnas, T. Stanislauskas, J. Adamonis et al. (2017). <a href="https://doi.org/10.1364/OE.25.005797" target="_blank" rel="noopener">53 W average power CEP-stabilized OPCPA system delivering 5.5 TW few cycle pulses at 1 kHz repetition rate</a>. Optics Express 25, 5797. <span class="add-chk">search listing only</span><br><span class="source-meta">SYLOS-class system.</span></li><li>S. Toth, T. Stanislauskas, I. Balciunas et al. (2020). <a href="https://epublications.vu.lt/object/elaba:91865374/91865374.pdf" target="_blank" rel="noopener">SYLOS lasers – the frontier of few-cycle, multi-TW, kHz lasers for ultrafast applications at ELI-ALPS</a>. J. Phys. Photonics 2, 045003; DOI 10.1088/2515-7647/ab9fe1. <span class="add-chk ok">checked</span><br><span class="source-meta">SYLOS 2 and the SEA alignment laser.</span></li><li>M. Beresna, M. Gecevičius, J. Zhang, T. Gertus, P. Kazansky (2014). <a href="https://eprints.soton.ac.uk/375861/" target="_blank" rel="noopener">Ultrafast laser nanostructuring of glass: from S-waveplate to multidimensional data storage</a>. LPM 2014 conference, Vilnius. <span class="add-chk ok">checked</span><br><span class="source-meta">Southampton–Lithuanian collaboration.</span></li></ol><h4>Reviews</h4><ol class="add-lit"><li>A. Dubietis, A. Matijošius (2023). <a href="https://epublications.vu.lt/object/elaba:160070247/index.html" target="_blank" rel="noopener">Table-top optical parametric chirped pulse amplifiers: past and present</a>. Opto-Electronic Advances 6, 220046; DOI 10.29026/oea.2023.220046. <span class="add-chk ok">checked</span><br><span class="source-meta">Recommended starting point on OPCPA.</span></li><li>A. Dubietis, R. Butkus, A. Piskarskas (2006). <a href="https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_28109892" target="_blank" rel="noopener">Trends in chirped pulse optical parametric amplification</a>. IEEE J. Sel. Top. Quantum Electron. <span class="add-chk">search listing only</span><br><span class="source-meta">The link is a library record.</span></li><li>A. Dubietis, G. Tamošauskas, R. Šuminas, V. Jukna, A. Couairon (2017). <a href="https://arxiv.org/pdf/1706.04356" target="_blank" rel="noopener">Ultrafast supercontinuum generation in bulk condensed media</a>. Lithuanian Journal of Physics 57(3); open preprint. <span class="add-chk ok">checked</span><br><span class="source-meta">Invited review.</span></li><li>M. Malinauskas, A. Žukauskas, S. Hasegawa et al. (2016). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5987357/" target="_blank" rel="noopener">Ultrafast laser processing of materials: from science to industry</a>. Light: Science &amp; Applications 5, e16133; DOI 10.1038/lsa.2016.133. <span class="add-chk ok">checked</span><br><span class="source-meta">Broad open-access review.</span></li><li>G. Račiukaitis (2021). <a href="https://ieeexplore.ieee.org/document/9484726" target="_blank" rel="noopener">Ultra-Short Pulse Lasers for Microfabrication: A Review</a>. IEEE J. Sel. Top. Quantum Electron. <span class="add-chk">search listing only</span><br><span class="source-meta">Link for the review cited above.</span></li><li>G. Cerullo, S. De Silvestri (2003). <a href="https://scilit.com/publications/8a62862901c1c72ccff39862e3b4763a" target="_blank" rel="noopener">Ultrafast optical parametric amplifiers</a>. Review of Scientific Instruments. <span class="add-chk">search listing only</span><br><span class="source-meta">International reference review.</span></li><li>C. Manzoni, G. Cerullo (2016). <a href="https://re.public.polimi.it/bitstream/11311/1014874/1/jopt_OPA_tutorial_2016.pdf" target="_blank" rel="noopener">Design criteria for ultrafast optical parametric amplifiers</a>. Journal of Optics 18, 103501. <span class="add-chk ok">checked</span><br><span class="source-meta">Design tutorial.</span></li><li>M. Fermann, I. Hartl (2013). <a href="https://dx.doi.org/10.1038/nphoton.2013.280" target="_blank" rel="noopener">Ultrafast fibre lasers</a>. Nature Photonics 7. <span class="add-chk">search listing only</span><br><span class="source-meta">Fibre-laser review.</span></li></ol><h4>Books, patents and reference works</h4><ol class="add-lit"><li>A. Dubietis, A. Couairon (2019). <a href="https://www.springer.com/978-3-030-14995-6" target="_blank" rel="noopener">Ultrafast Supercontinuum Generation in Transparent Solid-State Media</a>. Springer. <span class="add-chk ok">checked</span><br><span class="source-meta">Monograph.</span></li><li>A. Dubietis. <a href="https://www.patogupirkti.lt/knyga/netiesine-optika.html" target="_blank" rel="noopener">Netiesinė optika (Nonlinear Optics)</a>. Textbook in Lithuanian. <span class="add-chk">search listing only</span><br><span class="source-meta">Bookshop page.</span></li><li>J.-C. Diels, W. Rudolph et al. <a href="https://shop.elsevier.com/books/ultrashort-laser-pulse-phenomena/diels/978-0-08-054335-2" target="_blank" rel="noopener">Ultrashort Laser Pulse Phenomena</a>. Elsevier. <span class="add-chk">search listing only</span><br><span class="source-meta">International textbook.</span></li><li>Lithuanian Laser Association and partners (2009). <a href="https://ltoptics.org/wp-content/uploads/documents/Lazeriu%20technologijos%20Lietuvoje%202009.pdf" target="_blank" rel="noopener">Lazerių technologijos Lietuvoje: pramonė, mokslas, studijos</a>. PDF. <span class="add-chk">search listing only</span><br><span class="source-meta">Historical sector overview.</span></li><li>K. Regelskis, G. Račiukaitis. <a href="https://patents.google.com/patent/US10038297" target="_blank" rel="noopener">US10038297B2: Method and generator for generating ultra-short light pulses</a>. Patent; priority LT2014505, 6 August 2014. <span class="add-chk ok">checked</span><br><span class="source-meta">Verify legal status in the official register.</span></li></ol></div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Sources, Catalogs & Further Reading</h2>
+    <p class="section-intro">Official websites, product catalogs and key public sources.</p>
+
+    <h3 style="font-size:1.15rem;margin:24px 0 12px;">Official Company Sites & Catalogs</h3>
+    <ul class="sources-list">
+      <li><a href="https://lightcon.com" target="_blank" rel="noopener">Light Conversion</a> — <a href="https://lightcon.com/products/" target="_blank" rel="noopener">Products & Datasheets</a></li>
+      <li><a href="https://ekspla.com" target="_blank" rel="noopener">EKSPLA</a> — <a href="https://ekspla.com/products/" target="_blank" rel="noopener">Full Product Range</a></li>
+      <li><a href="https://www.litilit.com" target="_blank" rel="noopener">Litilit</a> — Industrial femtosecond lasers</li>
+      <li><a href="https://eksmaoptics.com" target="_blank" rel="noopener">EKSMA Optics</a> — <a href="https://eksmaoptics.com/catalogues" target="_blank" rel="noopener">PDF Catalogs</a></li>
+      <li><a href="https://www.altechna.com" target="_blank" rel="noopener">Altechna</a> — Custom laser optics</li>
+      <li><a href="https://www.integratedoptics.com" target="_blank" rel="noopener">Integrated Optics</a></li>
+      <li><a href="https://astrolight.com" target="_blank" rel="noopener">Astrolight</a> — Laser communications</li>
+      <li><a href="https://litek.lt" target="_blank" rel="noopener">LITEK</a> — Laser & Engineering Technologies Cluster</li>
+    </ul>
+
+    <h3 style="font-size:1.15rem;margin:28px 0 12px;">Articles, Reports & Overviews</h3>
+    <ul class="sources-list">
+      <li><a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank" rel="noopener">LRT — Rise of Lithuania’s laser industry</a></li>
+      <li><a href="https://lithuania.lt/news/business-and-innovations-in-lithuania/lithuanias-laser-industry-marks-60-years-of-global-impact/" target="_blank" rel="noopener">Lithuania.lt — 60 years of global impact (2026)</a></li>
+      <li><a href="https://www.emsnow.com/laser-nation-how-one-of-europes-smallest-countries-became-natos-precision-photonics-capital/" target="_blank" rel="noopener">EMSNow — Laser Nation (defence perspective)</a></li>
+      <li><a href="https://ekspla.com/news/eksplas-employees-among-the-lithuanian-science-prize-winners/" target="_blank" rel="noopener">EKSPLA — Lithuanian Science Prize 2024 (47 articles, 9 patents)</a></li>
+      <li><a href="https://www.indexbox.io/indicators/901390/440/" target="_blank" rel="noopener">IndexBox — Lithuania laser & optical device trade data</a></li>
+      <li><a href="https://lithuania-tech.com/article/rac-iukaitis-apie-nauja-lazeriu-gamykla-jeigu-pasauline-rinka-yra-kode-l-jos-neuz-e-mus-562f651c" target="_blank" rel="noopener">Lithuania Tech — Litilit’s new plant and mass-production strategy (2026)</a></li>
+      <li><a href="https://litek.lt/pranesimai-lt/litek-klasterio-nariu-pasiekimai-2025-tarptautinis-pripazinimas-inovatyvus-produktai/" target="_blank" rel="noopener">LITEK — Cluster members’ achievements 2025</a></li>
+      <li><a href="https://www.ftmc.lt" target="_blank" rel="noopener">FTMC — Center for Physical Sciences and Technology</a></li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="fact-check" style="background:#f1f5f9;">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Critical Fact Check & Editorial Notes — Added 29 November 2026</h2>
+    <p class="section-intro">This section does not replace or delete any original statement. It identifies where the existing text is well-supported, where definitions are mixed, and where a claim needs a primary source before it should be treated as established fact.</p>
+
+    <div class="research-panel">
+      <h3>What is independently supported</h3>
+      <ul>
+        <li><strong>Sector scale:</strong> the Lithuanian Laser Association currently describes an ecosystem of 60+ companies, about 2,250 specialists and annual turnover of approximately €345 million. These are association-level sector indicators, not audited national-accounts totals. <a href="https://ltoptics.org/en/about-laser-sector-in-lithuania/" target="_blank" rel="noopener">LLA — About the laser sector</a>.</li>
+        <li><strong>2025 growth:</strong> LLA reports preliminary company-survey sales growth of 21.5% for 2025 and a 2020–2025 compound annual growth rate (CAGR) of 16.7%. The survey basis and final audited totals should be distinguished from statutory company accounts. <a href="https://ltoptics.org/en/lithuanian-companies-featured-on-the-european-laser-technology-map/" target="_blank" rel="noopener">LLA — 2025 sector survey</a>.</li>
+        <li><strong>Export orientation:</strong> LLA states that more than 90% of output is exported. Older LLA materials use “over 80%”; this is a time-series change, not necessarily a contradiction. <a href="https://ltoptics.org/en/lithuanian-lasers-turn-60-from-the-first-laser-to-a-globally-recognised-high-tech-ecosystem/" target="_blank" rel="noopener">LLA — 60 years of lasers</a>.</li>
+        <li><strong>OPCPA origin:</strong> LRT’s 2026 historical review identifies the 1992 Vilnius University work by A. P. Piskarskas, A. Dubietis and G. Jonušauskas. It also documents earlier Lithuanian laser research and the 1972 work on tunable-frequency ultrashort parametric generation. <a href="https://www.lrt.lt/naujienos/mokslas-ir-it/11/3052184/ka-per-60-metu-lietuvai-dave-lazeriai" target="_blank" rel="noopener">LRT — What have lasers given Lithuania in 60 years?</a>.</li>
+        <li><strong>LITILIT factory:</strong> the €6 million, approximately 4,000 m² Vilnius factory opened on 16 October 2026. The public announcement says about 1,000 units are expected in its first operating year, with a designed ramp-up to 3,000 annually. This is capacity/plan, not evidence that 3,000 units have already been sold or shipped. <a href="https://lithuania.lt/news/business-and-innovations-in-lithuania/lithuania-expands-laser-production-with-new-e6-million-factory/" target="_blank" rel="noopener">Lithuania.lt — factory announcement, 19 October 2026</a>.</li>
+      </ul>
+    </div>
+
+    <div class="research-panel">
+      <h3>Claims in the original document that need qualification</h3>
+      <div class="research-table-wrap">
+        <table>
+          <thead><tr><th>Original claim</th><th>Critical assessment</th><th>How it is treated here</th></tr></thead>
+          <tbody>
+            <tr><td>“€345 M annual turnover” and “16%+ yearly growth”</td><td>€345 M is an LLA sector headline indicator; the 2025 survey reports 21.5% preliminary sales growth and 16.7% CAGR for 2020–2025. Different periods and measures must not be conflated.</td><td>Retain original figure; add period, survey and definition notes.</td></tr>
+            <tr><td>“€146 M Light Conversion (2025 consolidated)”</td><td>The original HTML does not identify the legal entities included, a filed report, or a consolidation perimeter. Light Conversion’s corporate structure/reorganisation makes this especially important.</td><td>Keep as an unverified reported estimate, not an audited single-company figure. Check the Lithuanian Register of Legal Entities and the relevant group accounts before citing it as fact.</td></tr>
+            <tr><td>“Average export price per laser unit was about $8,000”</td><td>WITS/UN Comtrade HS 901320 2024 page reports value but no aggregate quantity for Lithuania’s exports. It therefore does not support a unit-price calculation.</td><td>Flag as unsupported by the cited trade table. Do not divide export value by an assumed number of lasers.</td></tr>
+            <tr><td>“US, Germany and China = 52%”</td><td>Their HS 901320 values sum to $67.594 M of $131.181 M, or about 51.5%.</td><td>Numerically consistent for this customs code and year only; not necessarily the entire photonics sector.</td></tr>
+            <tr><td>“95 of the world’s top 100 universities”</td><td>This is an LLA promotional/customer-reach statement and should be attributed to the Association. It is not a disclosed audited customer list.</td><td>Retain with attribution, not as a verified census.</td></tr>
+            <tr><td>“NASA, CERN, US Navy and US Air Force research centres”</td><td>Institutional use, procurement, supplier registration and a purchase by a particular laboratory are different things. The original table does not supply contract numbers or award notices.</td><td>Keep the original wording but label customer-specific claims “public attribution / contract not independently quantified”. Avoid implying a direct purchase by the agency without a procurement record.</td></tr>
+            <tr><td>“Four SYLOS systems in operation”</td><td>The original text combines SYLOS generations and a count of systems. A specific system count, commissioning status and output specification should be checked against ELI-ALPS facility documentation.</td><td>Retain as a claim to verify; link ELI-ALPS and the suppliers’ technical material before using it as a definitive inventory.</td></tr>
+            <tr><td>“BBO/LBO/KDP/DKDP are Lithuanian-grown crystals”</td><td>Crystal growth, procurement, cutting, polishing, coating and integration are separate industrial steps. Local optics firms’ ability to process a material does not prove that the raw crystal was grown in Lithuania.</td><td>Use “processed, polished, coated or integrated in Lithuania” unless a company explicitly documents domestic crystal growth.</td></tr>
+            <tr><td>“Cold ablation without melting or micro-cracking”</td><td>Femtosecond ablation can reduce the heat-affected zone, but “cold” is shorthand. Threshold, repetition rate, pulse overlap, material and heat accumulation determine the actual result.</td><td>Read as a process regime, not a universal guarantee of zero heat or cracks.</td></tr>
+            <tr><td>“24/7 maintenance-free”</td><td>Marketing shorthand does not mean zero maintenance, unlimited lifetime or guaranteed uninterrupted production.</td><td>Require the manufacturer’s duty-cycle, service interval, warranty and MTBF statements for procurement decisions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warning-note"><strong>Important distinction:</strong> sector turnover, customs exports, company revenue, installed base, annual manufacturing capacity, units delivered and units sold are six different indicators. They should never be combined into one “industry output” number without a clear reconciliation.</div>
+    </div>
+  
+<!-- added -->
+<div class="added"><h3 class="add-h">Further discrepancies found in the original text <span class="add-badge">Added 29 Nov 2026</span></h3><p>The original wording is left unchanged; use the values in the second column with their stated sources.</p><table class="add-table"><thead><tr><th>Text above</th><th>What the source checked shows</th><th>Suggested action</th></tr></thead><tbody><tr><td data-label="Text above">Literature: Dubietis &amp; Matijošius, “Thirty years of optical parametric chirped pulse amplification”</td><td data-label="What the source checked shows">The 2023 paper is titled “Table-top optical parametric chirped pulse amplifiers: past and present”; “Thirty years…” is the title of a Vilnius University announcement about it <span class="source-meta">[<a href="https://epublications.vu.lt/object/elaba:160070247/index.html" target="_blank" rel="noopener">VU record</a>]</span></td><td data-label="Suggested action">Correct the title</td></tr><tr><td data-label="Text above">PHAROS: &lt;100 fs – 20 ps</td><td data-label="What the source checked shows">The manufacturer page gives tunability up to 10 ps for some models <span class="source-meta">[<a href="https://lightcon.com/product/pharos" target="_blank" rel="noopener">maker</a>]</span></td><td data-label="Suggested action">Use 10 ps unless a datasheet shows otherwise</td></tr><tr><td data-label="Text above">SYLOS 2: 2.75 TW / 8 fs</td><td data-label="What the source checked shows">The 2020 peer-reviewed paper gives 4.8 TW, 6.6 fs, 32 mJ and does not mention 2.75 TW <span class="source-meta">[<a href="https://epublications.vu.lt/object/elaba:91865374/91865374.pdf" target="_blank" rel="noopener">Toth et al. 2020</a>]</span></td><td data-label="Suggested action">Replace, or cite the source and date of the 2.75 TW stage</td></tr><tr><td data-label="Text above">Light Conversion: ~600–800 employees, &gt;€100M (company card); ≈€146M (figures table)</td><td data-label="What the source checked shows">Registry data for the UAB: €140.5M revenue (2025), 854 employees <span class="source-meta">[<a href="https://www.topimones.lt/registras/light-conversion-uab/2026" target="_blank" rel="noopener">registry data</a>]</span></td><td data-label="Suggested action">Use one figure and state the perimeter</td></tr><tr><td data-label="Text above">Installed base &gt;7,500–10,000 (card) and &gt;10,000–11,000 (table)</td><td data-label="What the source checked shows">The two ranges in this document differ; neither was re-verified</td><td data-label="Suggested action">Cite one dated company statement</td></tr><tr><td data-label="Text above">“More than half” (Advantages) and “almost 50%” (Exports) of sales are industrial</td><td data-label="What the source checked shows">LRT reports almost half <span class="source-meta">[<a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank" rel="noopener">LRT</a>]</span></td><td data-label="Suggested action">Use “almost half”</td></tr><tr><td data-label="Text above">95 of the world’s top 100 universities</td><td data-label="What the source checked shows">Current association and agency materials say 96 <span class="source-meta">[<a href="https://ltoptics.org/en/about-laser-sector-in-lithuania/" target="_blank" rel="noopener">LLA</a>, <a href="https://eksportas.inovacijuagentura.lt/upload/files/2025/08/18/laser-technologies-in-lithuania-one-pager-cocreate-07-29-1-1.pdf" target="_blank" rel="noopener">Innovation Agency</a>]</span>; an older one says 90 <span class="source-meta">[<a href="https://web-prod.inovacijuagentura.lt/wp-content/uploads/importedfiles/business-sectors/laser-technologies-in-lithuania.pdf" target="_blank" rel="noopener">Innovation Agency (2020 data)</a>]</span></td><td data-label="Suggested action">Attribute and date the figure</td></tr><tr><td data-label="Text above">SPIE Prism Awards 2010 and 2024</td><td data-label="What the source checked shows">Confirmed: NT200 (2010), FemtoLux 30 (2024) <span class="source-meta">[<a href="https://ekspla.com/news/femtolux-30-is-the-winner-of-spie-prism-awards-2024-in-laser-category/" target="_blank" rel="noopener">Ekspla</a>]</span></td><td data-label="Suggested action">No change</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="market-data">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Additional Market, Export & Production Data</h2>
+    <p class="section-intro">New figures from the Lithuanian Laser Association, World Bank WITS/UN Comtrade and public company announcements. Values are kept in their original units and customs scope.</p>
+
+    <div class="metric-strip">
+      <div class="metric-box"><strong>€345 M</strong><span>LLA-reported annual sector turnover indicator</span></div>
+      <div class="metric-box"><strong>+21.5%</strong><span>Preliminary 2025 sector sales growth, LLA survey</span></div>
+      <div class="metric-box"><strong>16.7%</strong><span>2020–2025 sector sales CAGR, LLA survey</span></div>
+      <div class="metric-box"><strong>&gt;90%</strong><span>Export share stated by LLA in 2026</span></div>
+      <div class="metric-box"><strong>15 / 87</strong><span>Lithuanian firms on the cited European laser technology landscape</span></div>
+    </div>
+
+    <div class="research-panel">
+      <h3>Customs exports: HS 901320, 2024</h3>
+      <p>WITS, using UN Comtrade data, reports Lithuanian exports of “lasers, other than laser diodes” at <strong>US$131.181 million</strong>. The table below recalculates the leading destinations’ approximate shares from the reported values. The code excludes laser diodes and does not capture every laser-related component, optical element or complete photonics system.</p>
+      <div class="research-table-wrap">
+        <table>
+          <thead><tr><th>Destination</th><th>Export value (US$ million)</th><th>Share of HS 901320 total</th></tr></thead>
+          <tbody>
+            <tr><td>United States</td><td>23.494</td><td>17.9%</td></tr>
+            <tr><td>Germany</td><td>23.277</td><td>17.7%</td></tr>
+            <tr><td>China</td><td>20.822</td><td>15.9%</td></tr>
+            <tr><td>Switzerland</td><td>11.046</td><td>8.4%</td></tr>
+            <tr><td>Japan</td><td>8.972</td><td>6.8%</td></tr>
+            <tr><td>Belgium</td><td>6.637</td><td>5.1%</td></tr>
+            <tr><td>South Korea</td><td>6.144</td><td>4.7%</td></tr>
+            <tr><td>Italy</td><td>4.027</td><td>3.1%</td></tr>
+            <tr><td>France</td><td>3.961</td><td>3.0%</td></tr>
+            <tr><td>United Kingdom</td><td>3.018</td><td>2.3%</td></tr>
+            <tr><td><strong>World</strong></td><td><strong>131.181</strong></td><td><strong>100%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-meta">Source: <a href="https://wits.worldbank.org/trade/comtrade/en/country/LTU/year/2024/tradeflow/Exports/partner/ALL/product/901320" target="_blank" rel="noopener">World Bank WITS / UN Comtrade, Lithuania, 2024, HS 901320</a>. Values are rounded; shares are calculated from the source values. The source does not report a national total quantity, so an average unit export price cannot be derived from this table.</p>
+    </div>
+
+    <div class="research-panel">
+      <h3>How to interpret “sales”, “shipments” and “installed base”</h3>
+      <ul>
+        <li><strong>Company sales / revenue:</strong> value recognised in accounts during a financial year. It may include lasers, optics, service, engineering, subsidiaries and intra-group transactions.</li>
+        <li><strong>Orders:</strong> contracts booked; not necessarily manufactured or delivered in that year.</li>
+        <li><strong>Shipments / deliveries:</strong> units physically dispatched or accepted by customers. Public sources rarely disclose annual model-level totals.</li>
+        <li><strong>Installed base:</strong> cumulative units in operation or delivered over many years; it is not annual production.</li>
+        <li><strong>Factory capacity:</strong> designed maximum output under specified assumptions; it is not actual output or sales.</li>
+      </ul>
+      <p>For LITILIT, the public factory announcement gives a plan of approximately 1,000 units in the first year and up to 3,000 per year at full capacity. It does not disclose actual November 2026 shipments, customer names, order book, realised average selling price or production yield. Those figures remain “not publicly disclosed” until supported by a company statement or accounts.</p>
+      <p>For Light Conversion, the LLA reports a planned €47 million expansion of the Vilnius manufacturing and R&amp;D centre. The association announcement describes a planned investment, not completed capex or a verified annual unit output. <a href="https://ltoptics.org/en/lithuanian-companies-featured-on-the-european-laser-technology-map/" target="_blank" rel="noopener">LLA announcement</a>.</p>
+    </div>
+
+    <div class="research-panel">
+      <h3>European market context — attributed estimate</h3>
+      <p>The LLA’s April 2026 article reproduces a market overview attributed to Andreas Riegler / APEX Ventures: European laser market USD 6.06 billion in 2025, USD 6.47 billion in 2026 and projected USD 10.94 billion by 2034. It reports overall CAGR 6.79%, with faster cited growth in medical/cosmetic applications (14.1%), diode lasers (13.3%), automotive/transportation (13.1%) and pulsed lasers (12.2%). These are market-research estimates cited by LLA, not official Eurostat statistics; scope and methodology should be checked in the original market study before using them in investment analysis.</p>
+      <p><a href="https://ltoptics.org/en/lithuanian-companies-featured-on-the-european-laser-technology-map/" target="_blank" rel="noopener">LLA article and attribution</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="directory" style="background:#f1f5f9;">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>Lithuanian Laser & Photonics Company Directory</h2>
+    <p class="section-intro">Addresses, telephone numbers, websites and product/catalog entry points. Official company contact pages take precedence; where an address or phone was found only in a business directory, that provenance is explicitly marked and should be reconfirmed before a visit.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Light Conversion, UAB</h3>
+        <p><strong>Focus:</strong> femtosecond lasers, OPCPA, OPA, spectroscopy and microscopy systems</p>
+        <p><strong>Address:</strong> Keramiku St. 2B, LT-10232, Vilnius, Lithuania</p>
+        <p><strong>Sales:</strong> +370 5 247 2232</p>
+        <p><strong>Service:</strong> +370 5 249 1837</p>
+        <p><strong>General:</strong> +370 5 249 1830</p>
+        <p><strong>Email:</strong> <a href="mailto:sales@lightcon.com">sales@lightcon.com</a></p>
+        <p><a href="https://lightcon.com/contacts/" target="_blank" rel="noopener">Official contacts</a> · <a href="https://lightcon.com/products/" target="_blank" rel="noopener">Products & catalogs</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>EKSPLA, UAB</h3>
+        <p><strong>Focus:</strong> scientific and industrial picosecond, femtosecond, nanosecond and tunable lasers; high-intensity systems</p>
+        <p><strong>Address:</strong> Savanorių Ave. 237, LT-02300, Vilnius, Lithuania</p>
+        <p><strong>Telephone:</strong> +370 5 264 96 29</p>
+        <p><strong>Sales:</strong> <a href="mailto:sales@ekspla.com">sales@ekspla.com</a></p>
+        <p><strong>Service:</strong> +370 5 264 9623 · <a href="mailto:service@ekspla.com">service@ekspla.com</a></p>
+        <p><a href="https://ekspla.com/contacts/" target="_blank" rel="noopener">Official contacts</a> · <a href="https://ekspla.com/products/" target="_blank" rel="noopener">Products & datasheets</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>LITILIT, UAB</h3>
+        <p><strong>Focus:</strong> compact industrial femtosecond lasers, Indylit, Biolit and Neolit product families</p>
+        <p><strong>Address:</strong> Savanorių Ave. 235, LT-02300, Vilnius, Lithuania (company datasheet; verify current registered/production address)</p>
+        <p><strong>Telephone:</strong> +370 669 79833</p>
+        <p><strong>Email:</strong> <a href="mailto:info@litilit.com">info@litilit.com</a></p>
+        <p><a href="https://www.litilit.com/" target="_blank" rel="noopener">Official website</a> · <a href="https://www.litilit.com/products/indylit20-femtosecond-laser/" target="_blank" rel="noopener">Indylit 20 specifications</a> · <a href="https://www.litilit.com/wp-content/uploads/2025/05/Litilit_Indylit20_v5.4.pdf" target="_blank" rel="noopener">Indylit 20 PDF datasheet</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>EKSMA Optics, UAB</h3>
+        <p><strong>Focus:</strong> precision optics, laser crystals, coatings, optomechanics and Pockels cells</p>
+        <p><strong>Address:</strong> Mokslininkų g. 11, LT-08412, Vilnius, Lithuania</p>
+        <p><strong>Telephone:</strong> +370 5 272 9900</p>
+        <p><strong>Website:</strong> <a href="https://eksmaoptics.com/" target="_blank" rel="noopener">eksmaoptics.com</a></p>
+        <p><a href="https://eksmaoptics.com/catalogues" target="_blank" rel="noopener">Catalogues</a></p>
+        <p class="source-meta">Address/phone cross-checked against Lithuanian business-directory listings; reconfirm with company before visiting.</p>
+      </div>
+      <div class="contact-card">
+        <h3>Altechna, UAB</h3>
+        <p><strong>Focus:</strong> custom laser optics, high-damage-threshold coatings, assemblies and crystals</p>
+        <p><strong>Address:</strong> Mokslininkų g. 6A, LT-08412, Vilnius, Lithuania</p>
+        <p><strong>Telephone:</strong> +370 5 272 5738</p>
+        <p><strong>Website:</strong> <a href="https://www.altechna.com/" target="_blank" rel="noopener">altechna.com</a></p>
+        <p><a href="https://www.altechna.com/products/" target="_blank" rel="noopener">Products</a></p>
+        <p class="source-meta">Address/phone cross-checked against Lithuanian business-directory listings; reconfirm with company before visiting.</p>
+      </div>
+      <div class="contact-card">
+        <h3>STANDA, UAB</h3>
+        <p><strong>Focus:</strong> optomechanics, motorised positioning, optical tables, laser beam delivery and measurement products</p>
+        <p><strong>Address:</strong> Vilnius, Lithuania; company site publishes P.O. Box 2684, 03001 Vilnius 9</p>
+        <p><strong>Telephone:</strong> +370 5 265 1474</p>
+        <p><strong>Email:</strong> <a href="mailto:sales@standa.lt">sales@standa.lt</a></p>
+        <p><a href="https://www.standa.lt/products/" target="_blank" rel="noopener">Product catalogue</a> · <a href="https://www.standa.lt/support/download" target="_blank" rel="noopener">PDF catalog downloads</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>Integrated Optics, UAB</h3>
+        <p><strong>Focus:</strong> compact diode and single-frequency laser modules, OEM and photonics solutions</p>
+        <p><strong>Address:</strong> Kalvarijų g. 125, Vilnius, Lithuania</p>
+        <p><strong>Telephone:</strong> +370 5 219 6393</p>
+        <p><strong>Website:</strong> <a href="https://www.integratedoptics.com/" target="_blank" rel="noopener">integratedoptics.com</a></p>
+        <p class="source-meta">Address/phone from Lithuanian laser-industry directory; confirm current details on company website.</p>
+      </div>
+      <div class="contact-card">
+        <h3>Optogama, UAB</h3>
+        <p><strong>Focus:</strong> laser and optoelectronic systems, beam steering, imaging and defence/industrial photonics</p>
+        <p><strong>Address:</strong> Mokslininkų g. 6B, Vilnius, Lithuania</p>
+        <p><strong>Telephone:</strong> +370 5 219 4884</p>
+        <p><strong>Website:</strong> <a href="https://www.optogama.com/" target="_blank" rel="noopener">optogama.com</a></p>
+        <p class="source-meta">Address/phone from Lithuanian business directory; verify current contact details directly.</p>
+      </div>
+      <div class="contact-card">
+        <h3>FTMC — Centre for Physical Sciences and Technology</h3>
+        <p><strong>Focus:</strong> laser technology R&amp;D, coatings, high-energy fibre lasers, micromachining and nanophotonics</p>
+        <p><strong>Address:</strong> Savanorių st. 231, LT-02300, Vilnius, Lithuania</p>
+        <p><strong>General:</strong> +370 645 15550 · <a href="mailto:info@ftmc.lt">info@ftmc.lt</a></p>
+        <p><strong>Laser Technologies Department:</strong> Dr Gediminas Račiukaitis · +370 687 25672 · <a href="mailto:gediminas.raciukaitis@ftmc.lt">gediminas.raciukaitis@ftmc.lt</a></p>
+        <p><a href="https://ftmc.lt/department-of-laser-technologies-about-the-department/" target="_blank" rel="noopener">Department overview</a> · <a href="https://www.ftmc.lt/department-of-laser-technologies-equipment/" target="_blank" rel="noopener">Research equipment</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>Lithuanian Laser Association</h3>
+        <p><strong>Role:</strong> industry association, ecosystem statistics, members and cluster links</p>
+        <p><strong>Address:</strong> Savanorių pr. 235, LT-02300, Vilnius, Lithuania</p>
+        <p><strong>Telephone:</strong> +370 607 76641</p>
+        <p><strong>Email:</strong> <a href="mailto:info@ltoptics.org">info@ltoptics.org</a></p>
+        <p><a href="https://ltoptics.org/en/" target="_blank" rel="noopener">Official website</a> · <a href="https://ltoptics.org/en/contacts/" target="_blank" rel="noopener">Contacts</a> · <a href="https://ltoptics.org/en/members/" target="_blank" rel="noopener">Members</a></p>
+      </div>
+    </div>
+
+    <div class="research-panel">
+      <h3>Additional ecosystem companies and technology developers</h3>
+      <p>The Lithuanian Laser Association’s current membership directory includes 3photon, Akoneer, Aktyvus Photonics, Altechna, Astrolight, Beamera, BEXPER, Direct Machining Control, EKSMA Optics, EKSPLA, EssentOptics Europe, Femtika, I-Photonics, Integrated Optics, Kurokesu, Lidaris, Light Conversion, LITILIT, Optoman, Optonas, QS Lasers, Quantum Light Instruments, Rasting, Teravil, Toolas, Vital3D and Workshop of Photonics, as well as Vilnius University and FTMC. Membership is not a claim that every organisation manufactures complete lasers; many specialise in components, metrology, process equipment, applications or R&amp;D.</p>
+      <p><a href="https://ltoptics.org/en/members/" target="_blank" rel="noopener">LLA official members directory</a> · <a href="https://litek.lt/" target="_blank" rel="noopener">LITEK cluster</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="new-research">
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h2>New Technical, Scientific & Industrial Material</h2>
+    <p class="section-intro">Additional primary sources, technical catalogues, facility information and recent developments that extend the original literature and product sections.</p>
+
+    <div class="research-panel">
+      <h3>OPCPA, ultrafast science and the Lithuanian research lineage</h3>
+      <ul>
+        <li><a href="https://www.lrt.lt/naujienos/mokslas-ir-it/11/3052184/ka-per-60-metu-lietuvai-dave-lazeriai" target="_blank" rel="noopener">LRT, 2026 — 60-year history of Lithuanian lasers</a>: discusses the 1965 publications, early parametric amplification work, the 1972 paper and the 1992 OPCPA method.</li>
+        <li><a href="https://ltoptics.org/en/laser-technologies/" target="_blank" rel="noopener">Lithuanian Laser Association — Laser technologies in Lithuania</a>: historical ecosystem profile and customer-reach claims.</li>
+        <li><a href="https://www.eli-alps.hu/" target="_blank" rel="noopener">ELI-ALPS, Szeged</a>: facility overview, research infrastructure and user access. Use facility publications and beamline documentation for exact SYLOS configuration and commissioning claims.</li>
+        <li><a href="https://opg.optica.org/oe/fulltext.cfm?uri=oe-15-17-11126&id=140487" target="_blank" rel="noopener">Optics Express — Highly efficient four-wave parametric amplification in transparent bulk Kerr medium</a>: technical literature cited in the original bibliography.</li>
+        <li><a href="https://www.optica.org/" target="_blank" rel="noopener">Optica</a> and <a href="https://spie.org/" target="_blank" rel="noopener">SPIE Digital Library</a>: searchable proceedings and peer-reviewed photonics papers.</li>
+      </ul>
+    </div>
+
+    <div class="research-panel">
+      <h3>New product and facility evidence</h3>
+      <ul>
+        <li><strong>LITILIT Indylit 20 official live specifications:</strong> 20 W at 1030 nm; optional 515 nm output above 10 W; pulse duration 380 fs nominal with tunability from 400 fs to 4 ps; repetition rate 80 kHz–1 MHz (down to 30 kHz in Burst Mode); maximum pulse energy above 200 µJ; M² below 1.2; RMS power stability below 0.5% for the 1030 nm output. <a href="https://www.litilit.com/products/indylit20-femtosecond-laser/" target="_blank" rel="noopener">Product specification page</a>.</li>
+        <li><strong>LITILIT factory announcement:</strong> €6 million, around 4,000 m²; approximately 1,000 units in the first year and a planned ramp-up to 3,000 annually. First deliveries were announced as expected from November 2026. <a href="https://lithuania.lt/news/business-and-innovations-in-lithuania/lithuania-expands-laser-production-with-new-e6-million-factory/" target="_blank" rel="noopener">Lithuania.lt announcement</a>.</li>
+        <li><strong>Light Conversion:</strong> official product navigation includes PHAROS, CARBIDE, FLINT, ORPHEUS, TOPAS, ORPHEUS-OPCPA, OPCPA-HE, HARPIA and CRONUS platforms. <a href="https://lightcon.com/products/" target="_blank" rel="noopener">Official product catalogue</a>.</li>
+        <li><strong>EKSPLA:</strong> current downloadable product literature includes scientific nanosecond lasers (revision 260828), high-intensity systems (revision 260708), tunable-wavelength systems (revision 260924), UltraFlux HE and other platforms. <a href="https://ekspla.com/products/" target="_blank" rel="noopener">Official products and datasheets</a>.</li>
+        <li><strong>STANDA:</strong> public downloadable catalogues include Motion Control 2025, Planar Stages 2025, Direct Drive Rotation Stages 2025, Linear Modules 2025 and Motion Control for Space 2025. <a href="https://www.standa.lt/support/download" target="_blank" rel="noopener">Catalogue downloads</a>.</li>
+      </ul>
+    </div>
+
+    <div class="research-panel">
+      <h3>Technical note: interpreting ultrashort laser specifications</h3>
+      <ul>
+        <li><strong>Average power (W)</strong> is pulse energy multiplied by repetition rate. A 200 µJ pulse at 100 kHz corresponds to 20 W average power, before accounting for operating conditions and measurement definitions.</li>
+        <li><strong>Peak power</strong> is approximately pulse energy divided by pulse duration for a simple rectangular-pulse estimate. Real pulse shape and temporal wings change the exact value.</li>
+        <li><strong>Fluence</strong> depends on pulse energy and focal spot area; it is not determined by average power alone.</li>
+        <li><strong>Wavelength conversion:</strong> second-harmonic generation halves the wavelength (1030 nm → 515 nm); conversion efficiency and output power depend on the operating point.</li>
+        <li><strong>Pulse duration range:</strong> a tunable pulse stretcher/compressor range is not the same as the shortest transform-limited pulse duration delivered at maximum energy.</li>
+        <li><strong>Industrial readiness:</strong> beam quality, pointing stability, power stability, warm-up, environmental limits, service interval, uptime, process recipe and integration interface are as important as headline watts.</li>
+      </ul>
+    </div>
+
+    <div class="research-panel">
+      <h3>Additional public reports and sector material</h3>
+      <ul>
+        <li><a href="https://ltoptics.org/wp-content/uploads/documents/Laser%20Technologies%20in%20Lithuania_2019.pdf" target="_blank" rel="noopener">Laser Technologies in Lithuania — Lithuanian Laser Association, 2019, fifth revised edition (PDF)</a>. This is a valuable historical company and research-centre directory; it is not a current membership list.</li>
+        <li><a href="https://ltoptics.org/en/lithuanian-lasers-turn-60-from-the-first-laser-to-a-globally-recognised-high-tech-ecosystem/" target="_blank" rel="noopener">Lithuanian lasers turn 60 — LLA, September 2026</a>.</li>
+        <li><a href="https://ltoptics.org/en/lithuanian-companies-featured-on-the-european-laser-technology-map/" target="_blank" rel="noopener">Lithuanian companies on the European Laser Technology Map — LLA, April 2026</a>.</li>
+        <li><a href="https://litek.lt/posts/litek-member-litilit-building-one-worlds-largest-femtosecond-laser-factories-vilnius/" target="_blank" rel="noopener">LITEK — LITILIT factory project, June 2026</a>.</li>
+        <li><a href="https://wits.worldbank.org/trade/comtrade/en/country/LTU/year/2024/tradeflow/Exports/partner/ALL/product/901320" target="_blank" rel="noopener">World Bank WITS / UN Comtrade — Lithuania HS 901320 exports, 2024</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Lithuanian Laser Industry Overview · Extended Technical & Scientific Review · Original overview compiled November 2026 · Critical supplement and source checks: 29 November 2026 · Extended with history, physics, export, contract, financial, specification and literature material: 29 November 2026</p>
+    <p style="margin-top:8px;font-size:0.85rem;">
+      Information based on public company materials, Lithuanian Laser Association data, LRT, Photonics Spectra, ELI-ALPS, CERN supplier records, IndexBox trade data and peer-reviewed literature.
+      Product images are linked from official or public sources for illustrative purposes. Prices and exact specifications are subject to change — contact manufacturers for current quotations and catalogs.
+    </p>
+  </div>
+</footer>
+
+<!-- Floating back-to-top button -->
+<button id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+(function () {
+  const header    = document.querySelector('header');
+  const backToTop = document.getElementById('backToTop');
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener('scroll', function () {
+    const y = window.scrollY;
+
+    // Auto-hide header: hide on scroll-down past 100px, show on scroll-up or near top
+    if (y > 100 && y > lastScrollY) {
+      header.classList.add('hidden');
+    } else {
+      header.classList.remove('hidden');
+    }
+
+    // Show floating back-to-top button after 400px
+    if (y > 400) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+
+    lastScrollY = y;
+  }, { passive: true });
+
+  // Smooth scroll to top
+  backToTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Inject "↑ Back to top" links at the end of each content section
+  document.querySelectorAll('section[id]').forEach(function (section) {
+    const container = section.querySelector('.container');
+    if (!container) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'back-top-wrap';
+    const link = document.createElement('a');
+    link.href = '#top';
+    link.className = 'back-top-link';
+    link.textContent = '↑ Back to top';
+    wrap.appendChild(link);
+    container.appendChild(wrap);
+  });
+})();
+</script>
+
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})})</script>
+
+<script>
+(function () {
+  const body = document.body;
+  const buttons = document.querySelectorAll('.lang-switch button');
+  const stored = localStorage.getItem('laserLang') || 'en';
+  function setLang(lang) {
+    body.classList.remove('lang-en', 'lang-ru');
+    body.classList.add('lang-' + lang);
+    buttons.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    localStorage.setItem('laserLang', lang);
+    document.documentElement.lang = lang === 'ru' ? 'ru' : 'en';
+  }
+  setLang(stored);
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(btn.getAttribute('data-lang'));
+    });
+  });
+})();
+</script>
+</body>
+</html>
