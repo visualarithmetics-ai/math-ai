@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Riemann Hypothesis Proof — From Machine Formalisation to Human Exposition</title>
+<style>
+:root{
+  --bg:#f7f9fc;--paper:#ffffff;--ink:#17243a;--muted:#5e6b80;
+  --line:#dce4ef;--blue:#2457a6;--blue-soft:#eaf1fc;--teal:#087e78;
+  --gold:#a96b08;--gold-soft:#fff5df;--purple:#6850a4;
+  --shadow:0 8px 26px rgba(27,48,78,.07);--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:linear-gradient(135deg,#edf4ff 0%,#f8fbff 62%,#eff8f7 100%);border-bottom:1px solid var(--line)}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.hero{padding:58px 0 42px}
+.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--blue)}
+h1{font-size:clamp(2rem,4.2vw,3.55rem);line-height:1.08;letter-spacing:-.04em;max-width:900px;margin:12px 0 16px}
+.lead{font-size:1.12rem;color:#42516a;max-width:820px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.pill{display:inline-flex;align-items:center;border:1px solid #d5e0ef;background:#fff;border-radius:999px;padding:5px 11px;font-size:.82rem;color:#43536c}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{display:flex;gap:18px;align-items:center;overflow-x:auto;padding:12px 0;white-space:nowrap}
+.navinner a{font-size:.88rem;font-weight:650;color:#40516b}
+main{padding:30px 0 70px}
+section{margin:28px 0;scroll-margin-top:78px}
+h2{font-size:1.55rem;letter-spacing:-.02em;margin:0 0 12px}
+h3{font-size:1.08rem;margin:0 0 7px}
+p{margin:8px 0 13px}
+.small{font-size:.9rem;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}
+.metric strong{display:block;font-size:1.5rem;line-height:1.2;letter-spacing:-.03em}
+.metric span{font-size:.8rem;color:var(--muted)}
+.note{border-left:4px solid var(--teal);background:#eff8f7;padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.caution{border-left-color:var(--gold);background:var(--gold-soft)}
+.timeline{position:relative;margin:20px 0 0 10px;padding-left:28px;border-left:2px solid #cbd8e9}
+.event{position:relative;padding:0 0 24px}
+.event:before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 0 0 4px var(--bg)}
+.event .date{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--blue)}
+.event h3{margin:3px 0 5px}
+.event p{margin:4px 0 8px}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:.73rem;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--blue-soft);color:#31578f}
+.tag.check{background:#e8f5f2;color:#08776e}.tag.draft{background:#fff3dc;color:#94600a}.tag.read{background:#f0ecfa;color:#624c9c}
+.barrow{display:grid;grid-template-columns:150px 1fr 112px;gap:12px;align-items:center;margin:13px 0}
+.barlabel{font-size:.88rem;font-weight:650}
+.track{height:13px;background:#edf1f7;border-radius:99px;overflow:hidden}
+.bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#4778c5,#36a49b)}
+.bar.gold{background:linear-gradient(90deg,#d9a13b,#e5c16e)}
+.bar.purple{background:linear-gradient(90deg,#8872c4,#b0a1df)}
+.barvalue{text-align:right;font-size:.83rem;color:var(--muted);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.91rem}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#53627a;font-size:.77rem;text-transform:uppercase;letter-spacing:.06em}
+td:first-child{font-weight:700;white-space:nowrap}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.linkitem{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.linkitem a{font-weight:750}
+.linkitem p{font-size:.86rem;color:var(--muted);margin:5px 0 0}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.step{position:relative;padding:16px 16px 16px 52px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.step:before{counter-increment:step;content:counter(step);position:absolute;left:15px;top:15px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-weight:800}
+footer{border-top:1px solid var(--line);padding:25px 0 42px;color:var(--muted);font-size:.85rem}
+.backtop{position:fixed;right:18px;bottom:18px;background:#203d68;color:#fff;padding:10px 14px;border-radius:999px;font-size:.82rem;font-weight:750;box-shadow:var(--shadow)}
+.backtop:hover{color:#fff;text-decoration:none;background:#142b4d}
+@media(max-width:760px){
+ .span-8,.span-4,.span-6{grid-column:span 12}
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .links,.steps{grid-template-columns:1fr}
+ .barrow{grid-template-columns:112px 1fr 82px;gap:8px}
+ .hero{padding:42px 0 32px}
+ .card{padding:17px}
+ table{font-size:.82rem}
+ td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="wrap hero">
+  <div class="eyebrow">Research timeline · updated 4 December 2026</div>
+  <h1>The Riemann Hypothesis Proof: From Machine Formalisation to Human Exposition</h1>
+  <p class="lead">A source-linked chronology of the Alpöge–Claude announcement, independent formal checks, Lean compression, human-readable reconstructions, and Olga Holtz’s short note.</p>
+  <div class="meta">
+   <span class="pill">English research overview</span><span class="pill">Chronology and document scale</span><span class="pill">Primary links included</span>
+  </div>
+ </div>
+</header>
+<nav><div class="wrap navinner">
+ <a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#status">Current status</a><a href="#scale">Document scale</a><a href="#ideas">Mathematical stages</a><a href="#holtz">Holtz note</a><a href="#sources">Sources</a>
+</div></nav>
+<main class="wrap">
+<section id="overview">
+ <div class="grid">
+  <div class="card span-8">
+   <h2>What this chronology shows</h2>
+   <p>The story is not simply “17 million lines reduced to six pages.” Several different outputs must be distinguished: a machine-checkable formal proof, a shorter formal reorganisation, expository guides that explain only parts of the argument, and a short conditional derivation that isolates a remaining arithmetic estimate.</p>
+   <div class="note caution"><strong>Status note.</strong> The formal Lean theorem was reported as checked by the Lean kernel and independent checkers. That does not mean that every mathematical idea has already been independently understood and rewritten in a conventional paper. The expository documents listed below explicitly leave some deep inputs to the formal development.</div>
+  </div>
+  <div class="card span-4">
+   <h2>Central distinction</h2>
+   <p><strong>Formal verification</strong> asks whether the encoded proof follows the rules of the proof assistant.</p>
+   <p><strong>Human understanding</strong> asks whether mathematicians can explain the strategy, identify its essential ideas, and assess the difficult inputs in ordinary mathematical language.</p>
+  </div>
+ </div>
+ <div class="metrics">
+  <div class="metric"><strong>17,374,215</strong><span>lines in Alpöge’s original Lean archive</span></div>
+  <div class="metric"><strong>112,827</strong><span>lines in Sernau’s compact Lean edition</span></div>
+  <div class="metric"><strong>45 pages</strong><span>Rubinstein’s outline of the shortened proof</span></div>
+  <div class="metric"><strong>6 pages</strong><span>Holtz, “The Riemann Hypothesis for humans”</span></div>
+ </div>
+</section>
+
+<section id="timeline">
+ <h2>Chronology: the work day by day</h2>
+ <p class="small">Dates refer to public announcements or document versions, not necessarily to the date the underlying research began.</p>
+ <div class="timeline">
+  <article class="event">
+   <div class="date">4 September 2026 · Context</div>
+   <h3>Claude’s Lean formalisation of Fermat’s Last Theorem</h3>
+   <p>Anthropic publishes a large Lean formalisation of Fermat’s Last Theorem. It is relevant background for the growing use of AI-assisted formal proof, but it is not part of the Riemann proof itself.</p>
+   <div class="tags"><span class="tag">AI + Lean context</span></div>
+   <p><a href="https://www.anthropic.com/news/claude-proves-fermat" target="_blank" rel="noopener">Anthropic announcement</a></p>
+  </article>
+  <article class="event">
+   <div class="date">4 September 2026 · Source update</div>
+   <h3>Fermat formalisation: details and direct link</h3>
+   <p>Anthropic reports that Claude agents wrote about 13 million lines of Lean in 11 days, building on Mathlib and earlier community projects. It formalises the theorem Wiles proved in the 1990s.</p>
+   <div class="tags"><span class="tag ">AI + Lean context</span></div>
+   <p><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener">Formalizing Fermat’s Last Theorem</a></p>
+  </article>
+  <article class="event">
+   <div class="date">6 October – 16 November 2026 · Research development</div>
+   <h3>Alpöge’s reported route from a Stepanov-type determinant to GRH</h3>
+   <p>The timeline published with the project records a key determinant step on 6 October and reaching the generalised hypothesis on 16 November.</p>
+   <div class="tags"><span class="tag">Research development</span></div>
+   <p><a href="https://alpo.ge/" target="_blank" rel="noopener">Levent Alpöge’s project page</a></p>
+  </article>
+  <article class="event">
+   <div class="date">20 November 2026 · Original announcement</div>
+   <h3>Levent Alpöge announces the RH and Dirichlet-GRH formal proofs</h3>
+   <p>A four-page note accompanies a Lean archive of 175,187 files and 17,374,215 lines. The claim covers the Riemann Hypothesis and the generalised Riemann Hypothesis for Dirichlet L-functions.</p>
+   <div class="tags"><span class="tag">Original formalisation</span></div>
+   <p><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Four-page announcement (PDF)</a> · <a href="https://github.com/leanprover-community/riemann-hypothesis" target="_blank" rel="noopener">Community Lean repository</a></p>
+  </article>
+  <article class="event">
+   <div class="date">20 November 2026 · Parallel claim</div>
+   <h3>A human-written GRH manuscript by Alessandro Masullo</h3>
+   <p>Hours after the first announcement, Ravi Vakil posted a draft of about 940 pages, “The Music of the Primes”, written without AI and claiming GRH. It is an unrefereed draft; problems were reported soon after release and revisions were promised.</p>
+   <div class="tags"><span class="tag draft">Separate claim · Draft</span></div>
+   <p><a href="https://riemannzeros.com/alessandro-masullo-riemann-hypothesis" target="_blank" rel="noopener">Overview of the manuscript</a> · <a href="https://www.effortlessmath.com/blog/riemann-hypothesis-two-proofs/" target="_blank" rel="noopener">Comparison of the two claims</a></p>
+  </article>
+  <article class="event">
+   <div class="date">21 November 2026 · Community certification</div>
+   <h3>Lean FRO and the Mathlib Initiative certify the RH proof</h3>
+   <p>A joint statement certifies both the statement and the proof of the Riemann Hypothesis: the theorem matches Mathlib’s definition, the library compiles, and several independent checkers accept the exported proof. The statement is about RH; the Dirichlet-GRH checks are reported separately by Andrew Sutherland.</p>
+   <div class="tags"><span class="tag check">Certification</span></div>
+   <p><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Joint statement</a> · <a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">Sutherland’s verification record</a></p>
+  </article>
+  <article class="event">
+   <div class="date">21 November 2026 · Formal checks and first exposition</div>
+   <h3>Independent checking; Rubinstein publishes a 164-page guide (v1)</h3>
+   <p>Michael Rubinstein reports compilation and kernel replay of the original archive, plus a check by the independent kernel nanoda. He also publishes the first working guide focused on the zeta-function case.</p>
+   <div class="tags"><span class="tag check">Machine checks reported</span><span class="tag draft">Working draft</span></div>
+   <p><a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">Rubinstein’s document hub and verification reports</a></p>
+  </article>
+  <article class="event">
+   <div class="date">22 November 2026 · Expanded exposition</div>
+   <h3>Rubinstein’s guide grows to 265 pages (v2)</h3>
+   <p>The guide adds the objects in the construction, reduces the main inequality to thirteen numbered hypotheses, works out the simplest lemniscate case, and inventories literature used by the Lean development. The main inequality itself is not proved in this guide.</p>
+   <div class="tags"><span class="tag draft">Working draft · 265 pages</span></div>
+   <p><a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">Open v2 and the earlier v1 from the document hub</a></p>
+  </article>
+  <article class="event">
+   <div class="date">23 November 2026 · Early mathematical note</div>
+   <h3>Robin Zhang’s preliminary overview</h3>
+   <p>By this date a second working guide is available: Robin Zhang traces the mathematical sources and outlines the argument for Dirichlet L-functions, describing it as a provisional reconstruction.</p>
+   <div class="tags"><span class="tag read">Preliminary note</span></div>
+   <p><a href="https://www.ihes.fr/~rzhang/files/GRH%20note.pdf" target="_blank" rel="noopener">Zhang’s note (PDF)</a></p>
+  </article>
+  <article class="event">
+   <div class="date">25 November 2026 · Verification milestone</div>
+   <h3>End-to-end Comparator run on the original proof passes</h3>
+   <p>Sutherland’s full run on Alpöge’s original export passes statement matching, the axiom check and all three kernel checks.</p>
+   <div class="tags"><span class="tag check">Machine check</span></div>
+   <p><a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">MIT record</a></p>
+  </article>
+  <article class="event">
+   <div class="date">25 November 2026 · Formal compression</div>
+   <h3>Luke Sernau and colleagues publish a shorter Lean development</h3>
+   <p>The same five theorem statements are reorganised into readable and compact editions. The compact edition is reported at 112,827 total lines; its proof-specific component is measured separately from background library material.</p>
+   <div class="tags"><span class="tag">Lean refactoring</span></div>
+   <p><a href="https://github.com/lsernau/grh-lean" target="_blank" rel="noopener">Sernau’s grh-lean repository</a> · <a href="https://github.com/leanprover-community/riemann-hypothesis" target="_blank" rel="noopener">Community repository</a></p>
+  </article>
+  <article class="event">
+   <div class="date">26 November 2026 · Compact proof checks and reading project</div>
+   <h3>Compact edition passes reported independent checks; riemann-rev begins a human-readable map</h3>
+   <p>Rubinstein and Andrew Sutherland report successful checks of the compact edition. A separate reading project starts translating its structure into notes, while explicitly warning that its AI-generated exposition has not yet been refereed by a human mathematician.</p>
+   <div class="tags"><span class="tag check">Formal checks reported</span><span class="tag read">Reading aid</span></div>
+   <p><a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">Verification links at Waterloo</a> · <a href="https://nasqret.github.io/riemann-rev/" target="_blank" rel="noopener">riemann-rev dashboard and guide</a></p>
+  </article>
+  <article class="event">
+   <div class="date">27 November 2026 · Written proof claimed</div>
+   <h3>Baiying Liu posts a complete written account on arXiv</h3>
+   <p>Liu states that the paper follows Sernau’s arrangement of Alpöge’s construction and gives a complete written proof from existing literature, without reference to the Lean code. A version covering Dirichlet L-functions is listed with a 1 December revision. This is the author’s claim in a preprint; no journal peer review is reported.</p>
+   <div class="tags"><span class="tag draft">arXiv preprint</span></div>
+   <p><a href="https://arxiv.org/abs/2611.38136" target="_blank" rel="noopener">arXiv:2611.38136</a></p>
+  </article>
+  <article class="event">
+   <div class="date">27 November 2026 · Short mathematical outline</div>
+   <h3>Rubinstein publishes a 45-page outline (v1.5)</h3>
+   <p>The outline arranges the shortened proof in fifteen steps. It proves the initial reductions and the deduction from three Lean theorems A, B and C, but those three deep theorems are stated and outlined rather than proved in the exposition.</p>
+   <div class="tags"><span class="tag draft">45-page outline</span></div>
+   <p><a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">45-page PDF and LaTeX source</a></p>
+  </article>
+  <article class="event">
+   <div class="date">29 November 2026 · Update and extension</div>
+   <h3>Outline reaches version 1.5.7 (49 pages); Axiom releases an ERH development</h3>
+   <p>Rubinstein’s outline, listed above as 45 pages (v1.5, 27 November), is cited in its later version 1.5.7 as 49 pages. Separately, Axiom Math releases a Lean development of the Extended Riemann Hypothesis for totally real and CM fields, which assumes three results from the literature as axioms.</p>
+   <div class="tags"><span class="tag ">Update · Extension</span></div>
+   <p><a href="https://riemannhypothesissolved.com/guides/" target="_blank" rel="noopener">Guide list</a> · <a href="https://github.com/AxiomMath/erh-totally-real" target="_blank" rel="noopener">Axiom repository</a> · <a href="https://kingy.ai/blog/levent-alpoge-claude-riemann-hypothesis-proof/" target="_blank" rel="noopener">Summary of assumptions</a></p>
+  </article>
+  <article class="event">
+   <div class="date">28 November – 3 December 2026 · Layered reading materials</div>
+   <h3>riemann-rev expands its proof map and layered write-up</h3>
+   <p>The project adds a browsable proof map and successive working editions. These are navigation and explanation aids, not a peer-reviewed conventional proof paper.</p>
+   <div class="tags"><span class="tag read">Working reading project</span></div>
+   <p><a href="https://nasqret.github.io/riemann-rev/" target="_blank" rel="noopener">Latest riemann-rev materials</a> · <a href="https://riemannatlas.org/en/history/" target="_blank" rel="noopener">Riemann Atlas timeline</a></p>
+  </article>
+  <article class="event">
+   <div class="date">1 December 2026 · Study of methods</div>
+   <h3>Leonidas Askianakis analyses the techniques in the proof</h3>
+   <p>The preprint reports that each of 58 examined steps uses at least one substantive technique documented earlier; in 48 an earlier argument performs the complete inference for a comparable purpose.</p>
+   <div class="tags"><span class="tag read">arXiv preprint</span></div>
+   <p><a href="https://arxiv.org/abs/2612.00887" target="_blank" rel="noopener">arXiv:2612.00887</a></p>
+  </article>
+  <article class="event">
+   <div class="date">2 December 2026 · Olga Holtz</div>
+   <h3>“The Riemann Hypothesis for humans” appears on arXiv</h3>
+   <p>Holtz gives a short derivation from a one-sided average of a weighted inert-prime sum sampled at integers j⁴. The sampling is designed to preserve poles of a Mellin transform in Re(s) &gt; 1/2; a quadratic large sieve supplies a twist that retains a proposed zeta zero. For iterated theta lifts, the remaining arithmetic estimate is expressed on one space of columns, invariant under change of basis.</p>
+   <div class="tags"><span class="tag draft">6-page note · v1</span><span class="tag read">Conditional reduction</span></div>
+   <p><a href="https://arxiv.org/abs/2612.03144" target="_blank" rel="noopener">Holtz paper on arXiv</a> · <a href="https://arxiv.org/pdf/2612.03144" target="_blank" rel="noopener">Download PDF</a></p>
+  </article>
+  <article class="event">
+   <div class="date">3 December 2026 · First comparison with Lean</div>
+   <h3>Naskręcki measures what Holtz’s criterion replaces</h3>
+   <p>Bartosz Naskręcki reports that Holtz’s analytic step corresponds to a small final part of the compact Lean dependency graph (351 lines, 0.42%): it gives a short readable account of that step, not a shorter formal proof. He notes that the analysis was computed by Claude and only briefly checked.</p>
+   <div class="tags"><span class="tag read">Early analysis</span></div>
+   <p><a href="https://x.com/nasqret/status/2128407717471568073" target="_blank" rel="noopener">Naskręcki’s thread</a></p>
+  </article>
+ </div>
+</section>
+
+<section id="status">
+ <h2>Where things stand on 4 December 2026</h2>
+ <div class="card"><div style="overflow-x:auto"><table>
+  <thead><tr><th>Question</th><th>Current position</th></tr></thead>
+  <tbody>
+   <tr><td>Formal RH proof</td><td>Certified by Lean FRO and the Mathlib Initiative; independently rebuilt and checked.</td></tr>
+   <tr><td>Dirichlet GRH</td><td>Covered by the same formal development; independent checks reported by Sutherland.</td></tr>
+   <tr><td>Shorter proof</td><td>Two Sernau editions: about 300,000 and 76,000 lines of code (477,124 and 112,827 total lines).</td></tr>
+   <tr><td>Written mathematics</td><td>Guides, outlines and preprints exist, including Liu’s claimed complete account; journal peer review is not yet reported.</td></tr>
+   <tr><td>Clay Millennium Prize</td><td>Clay’s rules require publication in a qualifying outlet, at least two years afterwards, and general acceptance. The problem was still listed as unsolved when checked on 21 November.</td></tr>
+  </tbody></table></div>
+  <p class="small"><a href="https://kingy.ai/blog/levent-alpoge-claude-riemann-hypothesis-proof/" target="_blank" rel="noopener">Verification and prize-rule summary</a> · <a href="https://www.claymath.org/millennium-problems/rules/" target="_blank" rel="noopener">Clay rules</a></p>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="card span-6"><h3>Early reactions</h3>
+   <p>Nature quotes James Maynard: “I suspect that the proof will turn out to be correct.” Terence Tao’s initial reading was that the argument draws on the Langlands programme and arithmetic geometry, and that understanding how the pieces fit will take time.</p>
+   <p><a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener">Nature</a> · <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" target="_blank" rel="noopener">Tao’s blog post</a></p></div>
+  <div class="card span-6"><h3>What to watch next</h3>
+   <ul><li>Expert review of the written accounts.</li><li>The exposition Alpöge has said he intends to write.</li><li>New versions of the Holtz, Liu and Rubinstein texts.</li><li>Whether the arithmetic estimate receives a shorter human proof.</li></ul></div>
+ </div>
+</section>
+
+<section id="scale">
+ <h2>Document and code scale</h2>
+ <div class="card">
+  <p>The bars use a logarithmic visual scale because the line counts differ by more than two orders of magnitude. Page counts and line counts are different measures and should not be read as equivalent amounts of mathematical content.</p>
+  <div class="barrow"><div class="barlabel">Alpöge Lean archive</div><div class="track"><div class="bar" style="width:100%"></div></div><div class="barvalue">17.37 million lines</div></div>
+  <div class="barrow"><div class="barlabel">Sernau readable edition</div><div class="track"><div class="bar" style="width:47%"></div></div><div class="barvalue">477,124 lines</div></div>
+  <div class="barrow"><div class="barlabel">Sernau compact edition</div><div class="track"><div class="bar" style="width:35%"></div></div><div class="barvalue">112,827 lines</div></div>
+  <div class="barrow"><div class="barlabel">Rubinstein guide v1</div><div class="track"><div class="bar gold" style="width:19%"></div></div><div class="barvalue">164 pages</div></div>
+  <div class="barrow"><div class="barlabel">Rubinstein guide v2</div><div class="track"><div class="bar gold" style="width:21%"></div></div><div class="barvalue">265 pages</div></div>
+  <div class="barrow"><div class="barlabel">Rubinstein outline</div><div class="track"><div class="bar purple" style="width:13%"></div></div><div class="barvalue">45 pages</div></div>
+  <div class="barrow"><div class="barlabel">Holtz note</div><div class="track"><div class="bar purple" style="width:8%"></div></div><div class="barvalue">6 pages</div></div>
+  <p class="small">The bars are illustrative, not a single common quantitative axis: code lines and paper pages are intentionally labelled separately. The Sernau line counts above are total repository-edition counts; the compact proof-specific code is about 24,850 lines, with background material counted separately.</p>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>At-a-glance comparison</h3>
+  <div style="overflow-x:auto">
+   <table>
+    <thead><tr><th>Work</th><th>Format / size</th><th>What it contributes</th><th>What it does not do</th></tr></thead>
+    <tbody>
+     <tr><td>Alpöge + Claude</td><td>Lean archive: 17,374,215 lines; four-page note</td><td>Machine-formalised RH and Dirichlet-GRH statements</td><td>Does not by itself provide a conventional human-readable exposition</td></tr>
+     <tr><td>Sernau et al.</td><td>Compact Lean: 112,827 lines; readable: 477,124</td><td>Reorganises the same five theorem statements in a much smaller development</td><td>Compression is not the same as a complete textbook-style explanation</td></tr>
+     <tr><td>Rubinstein, v1/v2</td><td>164 / 265 pages</td><td>Explains the original zeta-function argument and exposes intermediate hypotheses</td><td>The central inequality is not proved outright in the guide</td></tr>
+     <tr><td>Rubinstein, outline</td><td>45 pages</td><td>Gives a 15-step route through the shortened proof</td><td>Theorems A, B and C remain supported by the formal development</td></tr>
+     <tr><td>Holtz</td><td>6 pages, arXiv v1</td><td>Isolates a short analytic route and a remaining arithmetic estimate</td><td>Does not prove the remaining arithmetic bound, so it is not a standalone RH proof</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="ideas">
+ <h2>The main mathematical stages — in plain language</h2>
+ <div class="steps">
+  <div class="step"><h3>1. Translate zeros into prime information</h3><p>The argument connects a hypothetical zero of the zeta function to the behaviour of weighted sums over primes. A one-sided bound can be enough because the relevant weights are non-negative.</p></div>
+  <div class="step"><h3>2. Choose primes with a controlled splitting pattern</h3><p>Inert primes in a suitable imaginary quadratic field provide an arithmetic sequence whose weighted sums can be studied.</p></div>
+  <div class="step"><h3>3. Build unusually strong divisibility</h3><p>The theta-lift construction produces arithmetic objects with high divisibility or multiplicity properties. This is the deep arithmetic engine in the formal proof.</p></div>
+  <div class="step"><h3>4. Control auxiliary characters</h3><p>Suitable auxiliary primes and character estimates help control the twists that arise in the argument. The quadratic large sieve appears in the shorter analytic route.</p></div>
+  <div class="step"><h3>5. Convert the arithmetic bound into a zero-free region</h3><p>Mellin-transform arguments connect the prime sums to poles. A zero to the right of the critical line would conflict with the required one-sided estimate.</p></div>
+  <div class="step"><h3>6. Identify the remaining hard estimate</h3><p>The human expositions make the bottleneck more visible: a deep arithmetic estimate associated with the iterated theta-lift construction must still be justified in ordinary mathematical exposition.</p></div>
+ </div>
+ <div class="note"><strong>Interpretation:</strong> The reduction from zeros to prime sums is comparatively legible. The hard part is obtaining the strong arithmetic estimate from the theta-lift construction. That is why a short conditional derivation is not the same thing as a short proof.</div>
+</section>
+
+<section id="holtz">
+ <h2>What is distinctive about Olga Holtz’s note?</h2>
+ <div class="grid">
+  <div class="card span-6">
+   <h3>What the paper isolates</h3>
+   <ul>
+    <li>A one-sided average of a weighted inert-prime sum at the integer samples j⁴.</li>
+    <li>A Mellin-transform argument whose sampling preserves the relevant poles for Re(s) &gt; 1/2.</li>
+    <li>A quadratic large-sieve twist that keeps a proposed zeta zero visible.</li>
+    <li>A basis-invariant formulation of the remaining arithmetic estimate for iterated theta lifts.</li>
+   </ul>
+  </div>
+  <div class="card span-6">
+   <h3>What remains open in the exposition</h3>
+   <p>The arithmetic bound needed at the end is formulated, not proved. Consequently, the note is best read as a compact reduction and a diagnosis of the remaining bottleneck—not as an independent proof of RH.</p>
+   <p><a href="https://arxiv.org/abs/2612.03144" target="_blank" rel="noopener">Read the abstract and version history</a> · <a href="https://arxiv.org/pdf/2612.03144" target="_blank" rel="noopener">Read the PDF</a></p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Questions for a mathematical reading</h3>
+  <ol>
+   <li>Is Holtz’s remaining estimate genuinely equivalent to the hard arithmetic input in the Alpöge–Claude proof, or is it a stronger/weaker reformulation?</li>
+   <li>Can the estimate be proved by established methods in analytic number theory or arithmetic geometry?</li>
+   <li>Does the basis-invariant formulation reveal a simpler invariant or a new route to the estimate?</li>
+   <li>Which parts of the argument are classical, which are adapted, and which are genuinely new?</li>
+  </ol>
+ </div>
+</section>
+
+<section id="sources">
+ <h2>Primary sources and further reading</h2>
+ <div class="links">
+  <div class="linkitem"><a href="https://alpo.ge/" target="_blank" rel="noopener">Levent Alpöge — project page</a><p>Original announcement, project chronology, and links to the formal proof.</p></div>
+  <div class="linkitem"><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Alpöge — four-page note (PDF)</a><p>The short announcement accompanying the original Lean archive.</p></div>
+  <div class="linkitem"><a href="https://github.com/leanprover-community/riemann-hypothesis" target="_blank" rel="noopener">Lean community — Riemann Hypothesis repository</a><p>Community-maintained formalisation; repository history preserves earlier branches.</p></div>
+  <div class="linkitem"><a href="https://github.com/lsernau/grh-lean" target="_blank" rel="noopener">Luke Sernau et al. — grh-lean</a><p>Readable and compact versions of the formal development.</p></div>
+  <div class="linkitem"><a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">Michael Rubinstein — document and verification hub</a><p>Links to the 164-page v1, 265-page v2, 45-page outline, LaTeX sources, and checks.</p></div>
+  <div class="linkitem"><a href="https://nasqret.github.io/riemann-rev/" target="_blank" rel="noopener">riemann-rev — proof map and reading aid</a><p>Layered guide, source-linked proof map, and verification status dashboard.</p></div>
+  <div class="linkitem"><a href="https://rh-lean-roadmap.github.io/rh-lean-roadmap/" target="_blank" rel="noopener">RH Lean Roadmap</a><p>Human-readable guide connecting statements to the Lean archive.</p></div>
+  <div class="linkitem"><a href="https://riemannatlas.org/en/history/" target="_blank" rel="noopener">Riemann Atlas — dated timeline</a><p>Independent timeline with public source links and change history.</p></div>
+  <div class="linkitem"><a href="https://arxiv.org/abs/2612.03144" target="_blank" rel="noopener">Olga Holtz — The Riemann Hypothesis for humans</a><p>arXiv record, abstract, versions, and bibliographic information.</p></div>
+  <div class="linkitem"><a href="https://arxiv.org/pdf/2612.03144" target="_blank" rel="noopener">Olga Holtz — PDF</a><p>Direct access to the six-page paper.</p></div>
+  <div class="linkitem"><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean and Mathlib — joint statement</a><p>Certification of the RH statement and proof.</p></div>
+  <div class="linkitem"><a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">Andrew Sutherland — verification record</a><p>Rebuilds, kernel checks and logs.</p></div>
+  <div class="linkitem"><a href="https://arxiv.org/abs/2611.38136" target="_blank" rel="noopener">Baiying Liu — written account</a><p>arXiv preprint.</p></div>
+  <div class="linkitem"><a href="https://arxiv.org/abs/2612.00887" target="_blank" rel="noopener">L. Askianakis — techniques in the proof</a><p>arXiv preprint.</p></div>
+  <div class="linkitem"><a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener">Nature — news report</a><p>Reactions from mathematicians.</p></div>
+  <div class="linkitem"><a href="https://kingy.ai/blog/levent-alpoge-claude-riemann-hypothesis-proof/" target="_blank" rel="noopener">Kingy AI — evidence summary</a><p>Secondary summary with links to checks.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="card">
+  <h2>How to read this timeline responsibly</h2>
+  <p>Line counts, page counts, and proof status are taken from the linked project pages as reported on 4 December 2026. A “checked” Lean development means the encoded theorem has passed the stated machine checks; it does not imply that every expository explanation has been peer-reviewed or that all mathematical details have been independently reconstructed by humans.</p>
+  <p class="small">This page is a research guide, not a claim that the Riemann Hypothesis has received a universally accepted conventional mathematical proof.</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Prepared 4 December 2026 · English-language research timeline · All external links open in a new tab.</div></footer>
+<a class="backtop" href="#top" aria-label="Back to top">↑ Back to top</a>
+</body>
+</html>
