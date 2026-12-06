@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lithuania Technology & Photonics Ecosystem (2026–2035): Comprehensive Analytical Report</title>
+<style>
+:root{
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --surface-alt:#f1f5f9;
+  --text:#1e293b;
+  --muted:#475569;
+  --border:#cbd5e1;
+  --accent:#0f4c81;
+  --accent-light:#e0f2fe;
+  --accent-hover:#0369a1;
+  --green:#15803d;
+  --green-bg:#f0fdf4;
+  --amber:#b45309;
+  --amber-bg:#fffbeb;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --shadow:0 2px 10px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+}
+header.hero-header{
+  background:linear-gradient(135deg,#ffffff 0%,#e0f2fe 100%);
+  border-bottom:2px solid var(--border);
+  padding:44px 24px 36px;
+}
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 20px;
+}
+h1{
+  font-size:36px;
+  line-height:1.18;
+  margin:0 0 12px;
+  color:#0f172a;
+  letter-spacing:-0.02em;
+}
+.subtitle{
+  font-size:18px;
+  color:var(--muted);
+  max-width:920px;
+  margin-bottom:18px;
+}
+.meta-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.meta-tag{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:4px 10px;
+  font-weight:600;
+}
+nav.sticky-nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 6px rgba(0,0,0,0.03);
+}
+nav.sticky-nav .nav-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:10px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  align-items:center;
+}
+nav.sticky-nav a{
+  color:var(--accent);
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:600;
+  padding:4px 8px;
+  border-radius:5px;
+  transition:background 0.15s;
+}
+nav.sticky-nav a:hover{
+  background:var(--accent-light);
+  color:var(--accent-hover);
+}
+main{
+  padding:28px 0 80px;
+}
+section{
+  margin-top:46px;
+  scroll-margin-top:68px;
+}
+.sec-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:12px;
+  border-bottom:2px solid #0f172a;
+  padding-bottom:8px;
+  margin-bottom:20px;
+}
+h2{
+  font-size:26px;
+  margin:0;
+  color:#0f172a;
+}
+.return-flag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-light);
+  border:1px solid #bae6fd;
+  padding:4px 10px;
+  border-radius:999px;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:all 0.15s;
+}
+.return-flag:hover{
+  background:var(--accent);
+  color:#ffffff;
+  text-decoration:none;
+}
+h3{
+  font-size:20px;
+  margin:26px 0 12px;
+  color:#1e3a5f;
+}
+h4{
+  font-size:17px;
+  margin:20px 0 8px;
+  color:#334155;
+}
+p{
+  margin:10px 0 14px;
+}
+a{
+  color:var(--accent);
+  text-decoration:none;
+}
+a:hover{
+  text-decoration:underline;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px 24px;
+  margin:18px 0;
+  box-shadow:var(--shadow);
+}
+.card.pro{border-top:4px solid var(--green)}
+.card.con{border-top:4px solid var(--red)}
+.card.strat{border-top:4px solid var(--accent)}
+.card.warn{border-top:4px solid var(--amber)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin:18px 0;
+}
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+  margin:20px 0;
+}
+.metric{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+.metric b{
+  display:block;
+  font-size:26px;
+  line-height:1.15;
+  color:#0f172a;
+  margin-bottom:4px;
+}
+.metric span{
+  font-size:13.5px;
+  color:var(--muted);
+}
+.toc-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px 26px;
+  box-shadow:var(--shadow);
+}
+.toc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:8px 24px;
+}
+.toc-grid a{
+  display:block;
+  padding:4px 0;
+  font-weight:500;
+}
+.table-wrap{
+  overflow-x:auto;
+  margin:18px 0;
+  border-radius:8px;
+  border:1px solid var(--border);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--surface);
+  font-size:14.5px;
+}
+th,td{
+  border-bottom:1px solid var(--border);
+  border-right:1px solid var(--border);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+}
+th:last-child,td:last-child{border-right:none}
+tr:last-child td{border-bottom:none}
+th{
+  background:var(--surface-alt);
+  font-weight:700;
+  color:#0f172a;
+}
+tr:hover td{background:#f8fafc}
+.num{
+  text-align:right;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  font-weight:600;
+}
+.note{
+  background:var(--accent-light);
+  border-left:4px solid var(--accent);
+  padding:14px 18px;
+  border-radius:0 8px 8px 0;
+  margin:18px 0;
+}
+.good{
+  background:var(--green-bg);
+  border-left:4px solid var(--green);
+  padding:14px 18px;
+  border-radius:0 8px 8px 0;
+  margin:18px 0;
+}
+.warn-box{
+  background:var(--amber-bg);
+  border-left:4px solid var(--amber);
+  padding:14px 18px;
+  border-radius:0 8px 8px 0;
+  margin:18px 0;
+}
+.formula{
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px 18px;
+  text-align:center;
+  font-size:16px;
+  margin:16px 0;
+}
+.badge{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:4px;
+  font-size:12px;
+  font-weight:700;
+  background:var(--accent-light);
+  color:var(--accent);
+}
+.badge.green{background:#dcfce7;color:var(--green)}
+.badge.amber{background:#fef3c7;color:var(--amber)}
+.source-footnote{
+  font-size:13.5px;
+  color:var(--muted);
+  border-top:1px dashed var(--border);
+  padding-top:10px;
+  margin-top:16px;
+}
+.ref-list{
+  padding-left:22px;
+}
+.ref-list li{
+  margin-bottom:10px;
+}
+.controls-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin:16px 0;
+  align-items:center;
+}
+.controls-row label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:13.5px;
+  font-weight:600;
+}
+select,input[type="number"]{
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:14px;
+  background:#ffffff;
+  color:var(--text);
+}
+.timeline{
+  border-left:3px solid var(--accent);
+  padding-left:20px;
+  margin:20px 0 20px 8px;
+}
+.timeline-item{
+  margin-bottom:16px;
+  position:relative;
+}
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-27px;
+  top:5px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--accent);
+  border:2px solid #ffffff;
+}
+.timeline-item time{
+  font-weight:700;
+  color:var(--accent);
+  font-size:14.5px;
+}
+.floating-top{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:var(--accent);
+  color:#ffffff;
+  padding:10px 15px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(15,76,129,0.28);
+  text-decoration:none;
+  z-index:99;
+}
+.floating-top:hover{
+  background:var(--accent-hover);
+  color:#ffffff;
+  text-decoration:none;
+}
+footer{
+  background:var(--surface-alt);
+  border-top:1px solid var(--border);
+  padding:32px 20px;
+  color:var(--muted);
+  font-size:14px;
+}
+@media print{
+  nav.sticky-nav,.floating-top,.return-flag{display:none}
+  body{background:#ffffff}
+  .card{box-shadow:none;border:1px solid #ccc}
+}
+@media(max-width:700px){
+  h1{font-size:28px}
+  h2{font-size:22px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="hero-header">
+<div class="container">
+<h1>Lithuania’s High-Tech &amp; Photonics Ecosystem (2026–2035)</h1>
+<div class="subtitle">
+Comprehensive Analytical Report: Science, Photonics &amp; Lasers, Semiconductors, Electronics, Digital Economy, Defence &amp; Space Technologies, Human Capital, and Export Strategy
+</div>
+<div class="meta-bar">
+<span class="meta-tag">Edition: December 2026 (Consolidated &amp; Audited)</span>
+<span class="meta-tag">Scope: National Tech &amp; Industrial Ecosystem</span>
+<span class="meta-tag">Horizon: 2026–2035 Strategic Outlook</span>
+</div>
+</div>
+</header>
+
+<nav class="sticky-nav" aria-label="Primary sections">
+<div class="nav-inner">
+<a href="#toc">Contents</a>
+<a href="#sec-1">1. Executive Summary</a>
+<a href="#sec-2">2. Macro &amp; Digital</a>
+<a href="#sec-3">3. Photonics &amp; Lasers</a>
+<a href="#sec-4">4. Semiconductors &amp; IoT</a>
+<a href="#sec-5">5. Defence &amp; Space</a>
+<a href="#sec-6">6. Biotech &amp; Fintech</a>
+<a href="#sec-7">7. R&amp;D &amp; Human Capital</a>
+<a href="#sec-8">8. Company Profiles</a>
+<a href="#sec-9">9. Investment &amp; Export</a>
+<a href="#sec-10">10. Scenarios &amp; Risks</a>
+<a href="#sec-11">11. Interactive Dashboard</a>
+<a href="#sec-12">12. References</a>
+</div>
+</nav>
+
+<main class="container">
+
+<div class="warn-box">
+<strong>Editorial &amp; Methodological Audit Note:</strong> This report consolidates and reconciles three earlier draft fragments (<em>reportlt1</em>, <em>reportlt2</em>, and <em>reportlt3</em>). Truncated sections, duplicate chapters, broken numbering sequences (which previously jumped erratically across 1–142), and mixed Russian/English texts have been resolved into a single coherent structure. Throughout this study, <strong>documented facts</strong>, <strong>announced/planned investments</strong>, and <strong>analytical scenario estimates</strong> are strictly separated to avoid double-counting.
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<section id="toc">
+<div class="sec-header">
+<h2>Table of Contents</h2>
+<a class="return-flag" href="#top">&#8593; Top</a>
+</div>
+<div class="toc-box">
+<div class="toc-grid">
+<div>
+<a href="#sec-1">1. Executive Summary &amp; Core Thesis</a>
+<a href="#sec-2">2. Macroeconomic Context &amp; Digital Economy (Digital Decade 2026)</a>
+<a href="#sec-3">3. Photonics &amp; Laser Industry: 60 Years from Lab to Global Market</a>
+<a href="#sec-4">4. Semiconductors, Electronics &amp; Industrial IoT</a>
+<a href="#sec-5">5. Defence, Autonomous Systems, Counter-UAS &amp; Space</a>
+<a href="#sec-6">6. Life Sciences, Biotechnology &amp; Fintech Clusters</a>
+</div>
+<div>
+<a href="#sec-7">7. Science, R&amp;D Funding, STEM Education &amp; Human Capital</a>
+<a href="#sec-8">8. Deep-Dive Profiles of Key Lithuanian Technology Champions</a>
+<a href="#sec-9">9. 2026 Investment Ledger, Accounting Rules &amp; Export Matrix</a>
+<a href="#sec-10">10. Strategic Bottlenecks, Risks &amp; 2026–2035 Scenarios</a>
+<a href="#sec-11">11. Interactive Analytics Dashboard &amp; Export Calculator</a>
+<a href="#sec-12">12. Comprehensive Bibliography: Literature, Ministries &amp; Reports</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 1 -->
+<section id="sec-1">
+<div class="sec-header">
+<h2>1. Executive Summary &amp; Core Thesis</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card strat">
+<p>
+Lithuania’s technology sector cannot be accurately reduced to a single niche such as "lasers" or "fintech." Instead, by late 2026, Lithuania has emerged as a compact, export-driven European high-technology ecosystem built around specialized industrial clusters: <strong>ultrafast lasers and photonics, industrial electronics and IoT, specialized semiconductors, defence electro-optics, autonomous systems, small satellites, life sciences, and digital services</strong>.
+</p>
+<p>
+Unlike large industrial powers that rely on domestic scale or low-cost mass assembly, Lithuania’s competitive model converts fundamental university physics and engineering talent into high-margin, intellectual-property-rich components and integrated systems exported globally.
+</p>
+<div class="formula">
+<strong>Lithuanian Value Chain:</strong> Fundamental Research &rarr; Photonics &amp; Optics &rarr; Compound Semiconductors &rarr; Sensors &amp; Electronics &rarr; AI &amp; Autonomy &rarr; Defence / Space / Industrial Systems &rarr; Global Export
+</div>
+</div>
+
+<div class="kpi-grid">
+<div class="metric"><b>60+</b><span>Active laser &amp; photonics companies (2026)</span></div>
+<div class="metric"><b>2,000–2,250</b><span>High-skilled specialists in the laser ecosystem</span></div>
+<div class="metric"><b>&gt;90%</b><span>Share of laser &amp; photonics output exported (80+ countries)</span></div>
+<div class="metric"><b>16.7%</b><span>Laser sector CAGR (2020–2025); +21.5% sales growth in 2025</span></div>
+<div class="metric"><b>&euro;1.5B</b><span>National Digital Decade Roadmap budget (26 policy measures)</span></div>
+<div class="metric"><b>&euro;690.7M</b><span>Gross domestic R&amp;D expenditure (up from &euro;426.3M in 2018)</span></div>
+</div>
+
+<div class="card">
+<h3>1.1 Structural Architecture of Lithuania’s Technology Sector</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Strategic Maturity</th>
+<th>Core Specialization &amp; Export Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lasers &amp; Photonics</strong></td>
+<td><span class="badge green">Global Niche Leader</span></td>
+<td>Full value chain from optical crystals/coatings to femtosecond laser systems; 90–99% export share.</td>
+</tr>
+<tr>
+<td><strong>Industrial Electronics &amp; IoT</strong></td>
+<td><span class="badge green">Established Exporter</span></td>
+<td>Telematics, cellular networking, smart metering, and EMS (led by Teltonika, Kitron, Axioma).</td>
+</tr>
+<tr>
+<td><strong>ICT, Software &amp; Cybersecurity</strong></td>
+<td><span class="badge green">Core Digital Pillar</span></td>
+<td>Enterprise software, 3 unicorns (2025), strong national &amp; military cyber defence posture.</td>
+</tr>
+<tr>
+<td><strong>Fintech &amp; RegTech</strong></td>
+<td><span class="badge green">European Hub</span></td>
+<td>Licensed payment/EMI ecosystem under Bank of Lithuania supervision, cross-border digital banking.</td>
+</tr>
+<tr>
+<td><strong>Life Sciences &amp; Biotech</strong></td>
+<td><span class="badge green">High-Value Export</span></td>
+<td>Gene editing, molecular biology reagents, biopharma manufacturing, and medtech diagnostics.</td>
+</tr>
+<tr>
+<td><strong>Defence &amp; Dual-Use Tech</strong></td>
+<td><span class="badge amber">Rapidly Scaling</span></td>
+<td>SWIR/thermal sights, laser target designators, FPV/autonomous UAVs, C-UAS, and ammunition.</td>
+</tr>
+<tr>
+<td><strong>Space Technologies</strong></td>
+<td><span class="badge amber">Established Niche</span></td>
+<td>Small-satellite buses, mission integration, and optical payloads (Kongsberg NanoAvionics).</td>
+</tr>
+<tr>
+<td><strong>Semiconductors &amp; AI</strong></td>
+<td><span class="badge amber">Emerging Strategic</span></td>
+<td>Compound semiconductors, IR detectors, power modules, and LitAI national AI Factory infrastructure.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="source-footnote">
+Sources: <a href="https://ltoptics.org/en/lithuanian-lasers-turn-60-from-the-first-laser-to-a-globally-recognised-high-tech-ecosystem/" target="_blank">Lithuanian Laser Association (2026)</a>; <a href="https://digital-strategy.ec.europa.eu/en/factpages/lithuanias-2026-digital-decade-country-report" target="_blank">European Commission Digital Decade 2026</a>; <a href="https://investlithuania.com/" target="_blank">Invest Lithuania</a>.
+</div>
+</div>
+</section>
+
+<!-- SECTION 2 -->
+<section id="sec-2">
+<div class="sec-header">
+<h2>2. Macroeconomic Context &amp; Digital Economy (Digital Decade 2026)</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>2.1 Macroeconomic Backdrop (2026–2028)</h3>
+<p>
+Lithuania’s high-tech export clusters operate within a resilient, open small-economy framework. According to the European Commission’s economic forecast, Lithuania’s real GDP is projected to grow by <strong>2.7% in 2026</strong>, <strong>2.2% in 2027</strong>, and <strong>2.3% in 2028</strong>, supported by rising domestic investment, EU structural and recovery funds, and recovering external demand in Northern and Western Europe. Consumer price inflation is projected at <strong>5.1% in 2026</strong>, moderating toward <strong>3.3% in 2027</strong> and <strong>2.9% in 2028</strong>.
+</p>
+<div class="source-footnote">
+Source: <a href="https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/lithuania/economic-forecast-lithuania_en" target="_blank">European Commission — Economic Forecast for Lithuania</a>.
+</div>
+</div>
+
+<div class="card">
+<h3>2.2 Digital Decade 2026 Performance &amp; Public Digital Investments</h3>
+<p>
+The European Commission’s <em>2026 Digital Decade Country Report</em> highlights Lithuania’s strong connectivity infrastructure, near-universal 5G coverage, robust cybersecurity governance, and dynamic startup ecosystem (including 3 unicorns and 75 edge nodes estimated by 2025). However, the report identifies persistent structural gaps in basic digital skills among the general population, SME digital adoption, and Very High Capacity Network (VHCN) coverage in rural areas.
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Digital Decade / RRP Indicator</th>
+<th>Value</th>
+<th>Analytical Context &amp; Policy Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>National Digital Decade Roadmap Scope</td>
+<td class="num">26 measures</td>
+<td>Comprehensive national digital transformation portfolio.</td>
+</tr>
+<tr>
+<td>Total Roadmap Budget</td>
+<td class="num">&euro;1.5 billion</td>
+<td>Equivalent to approximately <strong>1.9%</strong> of Lithuania’s 2024 GDP.</td>
+</tr>
+<tr>
+<td>Measures Concluding by End-2026</td>
+<td class="num">42% (&euro;468M)</td>
+<td>Accounts for ~32% of total public roadmap financing.</td>
+</tr>
+<tr>
+<td>Recovery and Resilience Plan (RRP) Digital Share</td>
+<td class="num">&euro;0.7 billion</td>
+<td>EU RRF allocation dedicated to digital public services, AI, and connectivity.</td>
+</tr>
+<tr>
+<td>Estimated Economic Impact of RRP Digital Spend</td>
+<td class="num">&euro;767 million</td>
+<td>Comprises &euro;622M direct national RRP impact + &euro;145M EU cross-border spillover.</td>
+</tr>
+<tr>
+<td>Digital Decade Eurobarometer 2026 Sentiment</td>
+<td class="num">80% / 94%</td>
+<td>80% view digital policy as a key EU priority; 94% prioritize privacy &amp; security; 91% confirm accessibility of digital tools; 89% cite simplification of daily life/business; 74% back reducing non-EU tech dependence; 53% willing to switch to EU providers even at slightly higher cost.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="source-footnote">
+Source: <a href="https://digital-strategy.ec.europa.eu/en/factpages/lithuanias-2026-digital-decade-country-report" target="_blank">European Commission — Lithuania’s 2026 Digital Decade Country Report</a>.
+</div>
+</div>
+
+<div class="card">
+<h3>2.3 Artificial Intelligence &amp; Cybersecurity Infrastructure</h3>
+<p>
+Rather than competing in capital-intensive frontier foundation models against US or Chinese hyperscalers, Lithuania focuses on <strong>applied AI embedded in physical systems, public administration, fintech compliance, and defence</strong>. Key national initiatives include the <strong>LitAI AI Factory</strong> infrastructure, sensor-fusion algorithms for unmanned systems, predictive maintenance in industrial IoT, and automated cyber-threat detection.
+</p>
+<p>
+Cybersecurity remains a strategic national strength, anchored by the National Cyber Security Centre (NKSC) under the Ministry of National Defence, NATO Cooperative Cyber Defence participation, and private-sector leaders (such as Nord Security).
+</p>
+</div>
+</section>
+
+<!-- SECTION 3 -->
+<section id="sec-3">
+<div class="sec-header">
+<h2>3. Photonics &amp; Laser Industry: 60 Years from Lab to Global Market</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>3.1 Historical Evolution (1962–2026)</h3>
+<p>
+Lithuania’s laser industry emerged almost simultaneously with the invention of the laser itself. In <strong>1962</strong>, Professor Povilas Brazdžiūnas initiated the training of young Lithuanian physicists in quantum electronics at Vilnius University. In <strong>1966</strong>, researchers Juozas Vidmantis Vaitkus, Jurgis Viščakas, and Remigijus Baltramiejūnas launched the first Lithuanian laser at Vilnius University—originally designed not for commercial sale, but to investigate semiconductor physics.
+</p>
+<p>
+Following the restoration of Lithuania’s independence in 1990, academic spin-offs rapidly transitioned into export-oriented technology enterprises: <strong>EKSPLA</strong> (founded 1992), <strong>Light Conversion</strong> (founded 1994), and <strong>EKSMA Optics</strong> (over three decades of optical component engineering), alongside <strong>Altechna</strong> and newer industrial entrants such as <strong>LITILIT</strong>. Unlike contract assembly hubs, Lithuanian photonics firms retain end-to-end R&amp;D, crystal growth/coating, optical engineering, and system integration domestically.
+</p>
+</div>
+
+<div class="card">
+<h3>3.2 Market Scale, Growth Dynamics &amp; Export Geography</h3>
+<p>
+In 2026—marking 60 years since the first Lithuanian laser—the Lithuanian Laser Association (LLA) reports an ecosystem of <strong>over 60 companies</strong> employing <strong>2,000 to 2,250 specialists</strong>. Preliminary LLA data indicate that sector sales rose by <strong>21.5% in 2025</strong>, maintaining a compound annual growth rate (CAGR) of <strong>16.7% over 2020–2025</strong>. Between 90% and 95% of industry output (and up to 99% for flagship producers such as Light Conversion) is exported to more than <strong>80 countries</strong>.
+</p>
+
+<div class="grid">
+<div>
+<h4>Top Lithuanian Laser Export Destinations (2020–2024 Share)</h4>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Export Market</th><th>Share</th><th>Primary Demand Drivers</th></tr>
+</thead>
+<tbody>
+<tr><td>United States</td><td class="num">16.3%</td><td>University labs, semiconductor metrology, medtech</td></tr>
+<tr><td>China</td><td class="num">16.3%</td><td>Industrial micromachining, display &amp; electronics</td></tr>
+<tr><td>Germany</td><td class="num">14.3%</td><td>Automotive, precision manufacturing, R&amp;D institutes</td></tr>
+<tr><td>Japan, UK, France, Nordics &amp; Others</td><td class="num">53.1%</td><td>Scientific instrumentation, defence optics, space</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<h4>European Laser Market Context (2025–2034 Projections)</h4>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Market / Segment</th><th>Metric / Forecast</th><th>CAGR</th></tr>
+</thead>
+<tbody>
+<tr><td>European Laser Market (2025 &rarr; 2026)</td><td class="num">$6.06B &rarr; $6.47B</td><td class="num">6.79%</td></tr>
+<tr><td>European Laser Market Forecast (2034)</td><td class="num">$10.94B</td><td class="num">6.79%</td></tr>
+<tr><td>Medical &amp; Cosmetic Laser Applications</td><td>Fastest-growing end-use</td><td class="num">14.1%</td></tr>
+<tr><td>Diode Lasers</td><td>Core pumping &amp; industrial source</td><td class="num">13.3%</td></tr>
+<tr><td>Automotive &amp; Transport Processing</td><td>EV battery &amp; precision welding</td><td class="num">13.1%</td></tr>
+<tr><td>Pulsed-Mode Lasers</td><td>Lithuania’s core global strength</td><td class="num">12.2%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>
+On the <em>European Laser Technology Startup &amp; Ecosystem Landscape</em> mapped by LLA and APEX Ventures, <strong>15 out of 87 featured European companies</strong> are Lithuanian—an extraordinary concentration for a nation of ~2.9 million inhabitants. Furthermore, Vilnius’s global standing in physics was underscored by hosting CERN’s <strong>LHCb Week</strong> (~600 total participants, ~300 on-site from 100+ international institutes).
+</p>
+<div class="source-footnote">
+Sources: <a href="https://ltoptics.org/en/lithuanian-companies-featured-on-the-european-laser-technology-map/" target="_blank">Lithuanian Laser Association — European Laser Map</a>; <a href="https://www.govilnius.lt/media-news/vilnius-emerges-as-a-global-hub-for-laser-and-photonics-in-2026-" target="_blank">Go Vilnius (2026)</a>; <a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank">LRT News</a>.
+</div>
+</div>
+</section>
+
+<!-- SECTION 4 -->
+<section id="sec-4">
+<div class="sec-header">
+<h2>4. Semiconductors, Electronics &amp; Industrial IoT</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>4.1 Industrial Scale of Hardware &amp; Electronics Manufacturers</h3>
+<p>
+While photonics delivers high-margin scientific and industrial systems, Lithuania’s electronics and industrial IoT manufacturers provide mass production scale, global distribution channels, and embedded software integration. Several Lithuanian hardware firms generate annual revenues in the tens or hundreds of millions of euros:
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Company / Group</th>
+<th>2025 Revenue*</th>
+<th>Core Technology Domain</th>
+<th>Strategic Role in Ecosystem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Teltonika EMS</strong></td>
+<td class="num">&euro;221.55M</td>
+<td>Electronics Manufacturing Services</td>
+<td>Large-scale automated PCB assembly &amp; hardware production</td>
+</tr>
+<tr>
+<td><strong>Teltonika Networks</strong></td>
+<td class="num">&euro;165.23M</td>
+<td>Industrial Networking / 5G / IoT</td>
+<td>Global B2B connectivity hardware exported to 160+ countries</td>
+</tr>
+<tr>
+<td><strong>Teltonika Telematics</strong></td>
+<td class="num">&euro;156.04M</td>
+<td>Fleet Telematics &amp; Mobility IoT</td>
+<td>High-volume connected vehicle tracking &amp; software platforms</td>
+</tr>
+<tr>
+<td><strong>Light Conversion</strong></td>
+<td class="num">&euro;140.49M</td>
+<td>Ultrafast Lasers &amp; Photonics</td>
+<td>Global leader in femtosecond laser sources (~99% exported)</td>
+</tr>
+<tr>
+<td><strong>Kitron Lithuania</strong></td>
+<td class="num">&euro;113.81M</td>
+<td>Contract Electronics Manufacturing</td>
+<td>Nordic-Baltic industrial, medical, and defence EMS capacity</td>
+</tr>
+<tr>
+<td><strong>Axioma Metering</strong></td>
+<td class="num">&euro;82.23M</td>
+<td>Ultrasonic Smart Metering</td>
+<td>Automated utility IoT infrastructure &amp; telemetry</td>
+</tr>
+<tr>
+<td><strong>Elgama-Elektronika</strong></td>
+<td class="num">&euro;63.78M</td>
+<td>Smart Electricity Metering</td>
+<td>Grid-level electronic metering and energy management systems</td>
+</tr>
+<tr>
+<td><strong>Yukon Advanced Optics</strong></td>
+<td class="num">&euro;60.19M</td>
+<td>Thermal &amp; Digital Electro-Optics</td>
+<td>International civilian &amp; dual-use observation optics (Pulsar)</td>
+</tr>
+<tr>
+<td><strong>Brolis Semiconductors</strong></td>
+<td class="num">&euro;48.50M</td>
+<td>Compound Semiconductors &amp; IR Sensors</td>
+<td>GaSb/InP molecular beam epitaxy, SWIR/thermal defence sights</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="source-footnote">
+*Note: Company revenue figures serve as scale indicators based on available 2025 corporate disclosures and do not represent aggregate national sector turnover. Sources: Corporate filings; <a href="https://investlithuania.com/" target="_blank">Invest Lithuania</a>; <a href="https://eimin.lrv.lt/en/" target="_blank">Ministry of the Economy and Innovation (EIMIN)</a>.
+</p>
+</div>
+
+<div class="card">
+<h3>4.2 Realistic Semiconductor Strategy: Niche Sovereignty Over Commodity Fabs</h3>
+<p>
+Lithuania cannot—and should not attempt to—compete with Taiwan, South Korea, or mega-fabs in leading-edge sub-3nm CMOS logic fabrication. Instead, Lithuania’s viable semiconductor strategy focuses on high-value, specialized segments aligned with European Chips Act priorities:
+</p>
+<ul>
+<li><strong>Compound semiconductors &amp; molecular beam epitaxy (MBE):</strong> Gallium antimonide (GaSb) and indium phosphide (InP) structures for mid- and short-wave infrared sensing (exemplified by Brolis Semiconductors).</li>
+<li><strong>Power electronics &amp; power modules:</strong> Assembly, packaging, and testing for industrial, EV, and grid applications (anchored by Teltonika’s High-Tech Hill programme accelerated by EIMIN).</li>
+<li><strong>Photonic integrated circuits (PICs) &amp; optoelectronics:</strong> Hybrid semiconductor-photonic chips and GaN nanostructures under development at FTMC and national competence centres.</li>
+<li><strong>Secure European supply chains:</strong> Providing EU/NATO-traceable electronics, firmware, and sensor components for critical infrastructure and defence.</li>
+</ul>
+<div class="source-footnote">
+Source: <a href="https://eimin.lrv.lt/en/structure-and-contacts/news-1/eimin-initiative-accelerates-implementation-of-teltonikas-strategic-semiconductor-factory-project-yD12/" target="_blank">Ministry of the Economy and Innovation — Teltonika Strategic Semiconductor Project</a>.
+</div>
+</div>
+</section>
+
+<!-- SECTION 5 -->
+<section id="sec-5">
+<div class="sec-header">
+<h2>5. Defence, Autonomous Systems, Counter-UAS &amp; Space</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>5.1 Convergence of Photonics, AI, and Defence Electronics</h3>
+<p>
+Since 2022, European rearmament and lessons from the war in Ukraine have transformed Lithuania’s defence technology sector from a niche R&amp;D activity into a strategic industrial pillar. Lithuania’s advantage lies in <strong>dual-use electronics, electro-optical sensors, unmanned aerial vehicles (UAVs), counter-UAS (C-UAS), and tactical communications</strong> rather than heavy armoured platforms.
+</p>
+
+<div class="grid">
+<div class="card strat">
+<h4>Nordic Electro-Optics Breakthrough (Nov 2026)</h4>
+<p>
+On 23 November 2026, <strong>Brolis</strong> announced a long-term defence procurement agreement involving Sweden and Norway, with an initial Swedish order valued at approximately <strong>&euro;14 million</strong> for laser target designators, thermal imaging, and SWIR sights—validating Lithuanian deep-tech against strict NATO/Nordic military standards.
+</p>
+</div>
+<div class="card strat">
+<h4>Autonomous UAVs &amp; Counter-UAS Ecosystem</h4>
+<p>
+Companies such as <strong>RSI Europe</strong> (planning up to &euro;50M manufacturing expansion), <strong>Granta Autonomy</strong>, <strong>Unmanned Defense Systems (UDS)</strong>, <strong>Aktyvus Photonics</strong>, <strong>NT Service</strong>, <strong>Luna Robotics</strong>, and <strong>DBOX / IT logika</strong> integrate airframes, RF/optical C-UAS sensors, electronic warfare resilience, and edge AI navigation.
+</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>5.2 Space Technologies &amp; Dual-Use Synergies</h3>
+<p>
+Lithuania’s space industry is anchored by <strong>Kongsberg NanoAvionics</strong> (a Vilnius-founded small-satellite bus and mission-integration leader acquired by Norway’s Kongsberg group), supported by national membership in the European Space Agency (ESA) as an Associate Member. Space engineering shares critical supply chains with defence and photonics: radiation-tolerant embedded electronics, optical payloads, attitude control, and high-throughput satellite data analytics.
+</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Space Technology Capability</th><th>Civilian Commercial Market</th><th>Defence &amp; Security Dual-Use Application</th></tr>
+</thead>
+<tbody>
+<tr><td>Small-Satellite Buses (NanoAvionics)</td><td>IoT constellations, climate &amp; Earth observation</td><td>Distributed tactical ISR &amp; resilient comms</td></tr>
+<tr><td>Optical &amp; Multispectral Payloads</td><td>Precision agriculture, maritime &amp; forestry monitoring</td><td>Battlefield reconnaissance &amp; target tracking</td></tr>
+<tr><td>Laser &amp; RF Communications</td><td>High-bandwidth LEO-to-ground data downlinks</td><td>Jam-resistant military command &amp; control</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- SECTION 6 -->
+<section id="sec-6">
+<div class="sec-header">
+<h2>6. Life Sciences, Biotechnology &amp; Fintech Clusters</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>6.1 Life Sciences &amp; Biophotonics</h3>
+<p>
+Lithuania’s life sciences sector—spanning molecular biology, gene-editing tools (pioneered globally by Vilnius University researchers led by Prof. Virginijus Šikšnys), biopharmaceutical manufacturing, and medical diagnostics—represents one of the highest value-added export pillars of the economy.
+</p>
+<p>
+Crucially, life sciences increasingly converge with photonics: <strong>biophotonics, laser micro-surgery, flow cytometry, and optical medical imaging</strong> represent the fastest-growing global laser application segment (14.1% projected CAGR).
+</p>
+</div>
+<div class="card">
+<h3>6.2 Fintech &amp; Financial Infrastructure</h3>
+<p>
+Enabled by a forward-leaning regulatory sandbox at the <strong>Bank of Lithuania (Lietuvos bankas)</strong> and direct SEPA/CENTROlink payment infrastructure access, Vilnius became one of the European Union’s largest hubs for licensed Electronic Money Institutions (EMIs) and Payment Institutions.
+</p>
+<p>
+By 2026, the sector has matured from licensing volume toward compliance-first RegTech, anti-money-laundering (AML) AI analytics, embedded finance, and core banking software exports across the EEA.
+</p>
+</div>
+</div>
+</section>
+
+<!-- SECTION 7 -->
+<section id="sec-7">
+<div class="sec-header">
+<h2>7. Science, R&amp;D Funding, STEM Education &amp; Human Capital</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>7.1 R&amp;D Expenditure &amp; Institutional Anchors</h3>
+<p>
+Lithuania’s research ecosystem is anchored by <strong>Vilnius University (VU)</strong>, the <strong>Center for Physical Sciences and Technology (FTMC)</strong>, <strong>VILNIUS TECH</strong>, and <strong>Kaunas University of Technology (KTU)</strong>. According to the Lithuanian Laser Association, approximately <strong>70% of specialists in Lithuanian laser companies are graduates of Vilnius University’s Faculty of Physics</strong>, creating an exceptionally tight talent and knowledge network.
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Total R&amp;D Expenditure (&euro;M)</th>
+<th>Sector &amp; Research Type Breakdown (Latest Official Structure)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>2018</td><td class="num">&euro;426.3M</td><td rowspan="5"><strong>By Performing Sector (2022):</strong> Business enterprises &euro;334.9M (48.5%); Higher education &euro;251.7M (36.4%); Government &euro;104.1M (15.1%).<br><br><strong>By R&amp;D Activity Type:</strong> Basic research 21.9%; Applied research 45.3%; Experimental development 32.8%.</td></tr>
+<tr><td>2019</td><td class="num">&euro;486.0M</td></tr>
+<tr><td>2020</td><td class="num">&euro;564.9M</td></tr>
+<tr><td>2021</td><td class="num">&euro;623.7M</td></tr>
+<tr><td>2022</td><td class="num">&euro;690.7M</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+In 2026, the Research Council of Lithuania (LMT) and LINO expanded national Competence Centres focusing on <strong>terahertz frequencies, hybrid semiconductor chips, GaN nanostructures, structured light for wireless communications, and autonomous systems</strong>, alongside European COST actions in biomedical photonics and laser inertial fusion target supply chains.
+</p>
+<div class="source-footnote">
+Sources: <a href="https://osp.stat.gov.lt/moksliniai-tyrimai-ir-eksperimentine-pletra1" target="_blank">Official Statistics Portal of Lithuania (R&amp;D)</a>; <a href="https://lino.lmt.lt/en/bulletin-board/principal-researchers-lithuanian-competence-centres/" target="_blank">Research Council of Lithuania / LINO</a>; <a href="https://informacija.lmt.lt/COST/" target="_blank">LMT COST Projects</a>.
+</div>
+</div>
+
+<div class="card">
+<h3>7.2 The STEM Bottleneck &amp; Human Capital Reproduction Chain</h3>
+<p>
+Human capital—not physical factory floor space—is the primary binding constraint on Lithuania’s high-tech expansion. European Commission STEM analyses note that nearly <strong>80% of European SMEs</strong> struggle to recruit specialists in ICT, AI, quantum, and engineering fields, while secondary-school mathematics and science proficiency faces demographic and educational headwinds.
+</p>
+<div class="kpi-grid">
+<div class="metric"><b>1. School</b><span>Mathematics, physics &amp; digital literacy foundations</span></div>
+<div class="metric"><b>2. University</b><span>VU, KTU, VILNIUS TECH physics, optics &amp; CS</span></div>
+<div class="metric"><b>3. R&amp;D Labs</b><span>FTMC &amp; Competence Centres prototyping</span></div>
+<div class="metric"><b>4. Industry</b><span>High-value engineering &amp; serial production</span></div>
+<div class="metric"><b>5. Global Export</b><span>Scaling beyond the 2.9M domestic market</span></div>
+</div>
+<p>
+<strong>Broader Human Capital &amp; Health-Tech Context (Sport Satellite Account):</strong> In broader national productivity analysis, Eurostat’s <em>EU Sport Satellite Account</em> illustrates how health, physical activity, and sports services contribute to human capital quality and emerging sensor/biotech markets: in Lithuania, sport generates <strong>&euro;0.78 billion</strong> in direct and indirect GDP impact (<strong>1.45% of GDP</strong>, &euro;0.64B gross value added) and supports <strong>31,416 jobs</strong> (2.14% of total employment), with specialized sports-sector employment growing by 22.9% in 2024 and 27.6% in 2025 (~10,000 core NACE workers), creating downstream demand for wearable sensors, biomechanics, and sports diagnostics.
+</p>
+<div class="source-footnote">
+Sources: <a href="https://education.ec.europa.eu/focus-topics/stem" target="_blank">European Commission — STEM Education</a>; <a href="https://ec.europa.eu/eurostat/documents/3888793/22121382/KS-01-25-041-EN-N.pdf" target="_blank">Eurostat — EU Sport Satellite Account</a>; <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Employment_in_sport" target="_blank">Eurostat — Employment in Sport</a>.
+</div>
+</div>
+</section>
+
+<!-- SECTION 8 -->
+<section id="sec-8">
+<div class="sec-header">
+<h2>8. Deep-Dive Profiles of Key Lithuanian Technology Champions</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="grid">
+<div class="card strat">
+<h3>1. Brolis Semiconductors <span class="badge green">Score: 9.6/10</span></h3>
+<p><strong>Domain:</strong> Compound Semiconductors, Infrared (SWIR/Thermal) &amp; Defence Electro-Optics.</p>
+<p><strong>Strategic Profile:</strong> Operates at the deep semiconductor epitaxy layer (GaSb/InP) rather than simple assembly. Its November 2026 agreement with Sweden and Norway (initial &euro;14M Swedish order for laser target designators and thermal/SWIR sights) proves NATO-tier procurement scalability.</p>
+</div>
+
+<div class="card strat">
+<h3>2. Light Conversion <span class="badge green">Score: 9.5/10</span></h3>
+<p><strong>Domain:</strong> Femtosecond &amp; Ultrashort-Pulse Laser Systems.</p>
+<p><strong>Strategic Profile:</strong> Over 10,000 laser systems installed worldwide and ~99% export share. Its &euro;47.3M ViPalace expansion in Vilnius (13,000 m&sup2;, ~200 new jobs in 2028–2031) scales annual capacity from ~1,000 to ~2,700 laser systems (+170%).</p>
+</div>
+
+<div class="card strat">
+<h3>3. Teltonika <span class="badge green">Score: 9.5/10</span></h3>
+<p><strong>Domain:</strong> Industrial IoT, Networking, Telematics, EMS &amp; Semiconductor Assembly.</p>
+<p><strong>Strategic Profile:</strong> Exports to 160+ countries with capacity exceeding 30 million devices/year. Vertical integration via High-Tech Hill (semiconductor/power modules, PCB manufacturing, AI data centre) bridges industrial scale with component sovereignty.</p>
+</div>
+
+<div class="card strat">
+<h3>4. EKSPLA <span class="badge green">Score: 9.4/10</span></h3>
+<p><strong>Domain:</strong> Picosecond/Nanosecond Lasers, Tunable Systems &amp; Spectroscopy.</p>
+<p><strong>Strategic Profile:</strong> Pioneer of Lithuania’s commercial laser sector (1992). Supplies bespoke high-energy scientific lasers and industrial micromachining sources globally, anchoring cluster engineering talent.</p>
+</div>
+
+<div class="card strat">
+<h3>5. Kongsberg NanoAvionics <span class="badge green">Score: 9.0/10</span></h3>
+<p><strong>Domain:</strong> Small-Satellite Buses &amp; Space Mission Integration.</p>
+<p><strong>Strategic Profile:</strong> Lithuanian-founded global smallsat manufacturer integrated into Norway’s Kongsberg group, linking domestic avionics, propulsion, and optical engineering to commercial and defence space constellations.</p>
+</div>
+
+<div class="card">
+<h3>6. Altechna &amp; EKSMA Optics <span class="badge">Scores: 9.0 &amp; 8.9/10</span></h3>
+<p><strong>Domain:</strong> Precision Laser Optics, Coatings &amp; Nonlinear Crystals.</p>
+<p><strong>Strategic Profile:</strong> Critical domestic component suppliers ensuring that beam-delivery optics, high-damage-threshold coatings, and crystals remain inside Lithuania’s photonics value chain, including components used in international inertial fusion research.</p>
+</div>
+
+<div class="card">
+<h3>7. LITILIT <span class="badge">Score: 8.4/10</span></h3>
+<p><strong>Domain:</strong> Industrial Femtosecond Lasers.</p>
+<p><strong>Strategic Profile:</strong> Opened a &euro;6M manufacturing facility in Vilnius in 2026 engineered for repeatable industrial production of up to ~3,000 femtosecond lasers annually for European, US, and Asian industrial OEMs.</p>
+</div>
+
+<div class="card">
+<h3>8. RSI Europe, Granta Autonomy &amp; UDS <span class="badge amber">Scores: 8.7–9.0/10</span></h3>
+<p><strong>Domain:</strong> Defence Electronics, Autonomous UAVs &amp; Counter-UAS.</p>
+<p><strong>Strategic Profile:</strong> Rapidly scaling defence-tech firms transitioning from battlefield-validated prototypes to serial production (including RSI Europe’s planned expansion of up to &euro;50M).</p>
+</div>
+</div>
+</section>
+
+<!-- SECTION 9 -->
+<section id="sec-9">
+<div class="sec-header">
+<h2>9. 2026 Investment Ledger, Accounting Rules &amp; Export Matrix</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="note">
+<strong>Strict Financial Accounting Rule (Anti-Double-Counting):</strong> In public policy and media reporting, <em>capital investments</em> (CapEx in factories/R&amp;D), <em>customer procurement orders</em> (revenue contracts), <em>public budget allocations</em>, and <em>analytical scenario estimates</em> are frequently conflated. In this ledger, these flows are strictly separated and must never be summed into a single headline figure.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Project / Transaction</th>
+<th>Sector</th>
+<th>Amount</th>
+<th>Financial Classification</th>
+<th>Status &amp; Expected Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Light Conversion (ViPalace)</strong></td>
+<td>Photonics</td>
+<td class="num">&euro;47.3M</td>
+<td>Announced Corporate CapEx</td>
+<td>Large-scale project status; 13,000 m&sup2;; capacity 1,000 &rarr; 2,700 lasers/yr; ~200 jobs.</td>
+</tr>
+<tr>
+<td><strong>LITILIT Vilnius Factory</strong></td>
+<td>Photonics</td>
+<td class="num">&euro;6.0M</td>
+<td>Executed Corporate CapEx</td>
+<td>Opened 2026; capacity up to ~3,000 femtosecond lasers/year.</td>
+</tr>
+<tr>
+<td><strong>RSI Europe Expansion</strong></td>
+<td>Defence Tech</td>
+<td class="num">Up to &euro;50.0M</td>
+<td>Planned Corporate CapEx</td>
+<td>Expansion of serial defence-electronics &amp; autonomous system manufacturing.</td>
+</tr>
+<tr>
+<td><strong>NestAI Lithuania R&amp;D</strong></td>
+<td>AI / Defence</td>
+<td class="num">&euro;10.0M</td>
+<td>Planned R&amp;D Investment</td>
+<td>Establishment of specialized AI/defence R&amp;D hub (~30 researchers/engineers).</td>
+</tr>
+<tr>
+<td><strong>Brolis Nordic Contract</strong></td>
+<td>Defence Photonics</td>
+<td class="num">~&euro;14.0M</td>
+<td>Customer Procurement Order</td>
+<td><em>Revenue order (not CapEx):</em> First Swedish order under Sweden/Norway agreement (Nov 2026).</td>
+</tr>
+<tr>
+<td><strong>National Digital Decade Roadmap</strong></td>
+<td>Digital / ICT / AI</td>
+<td class="num">&euro;1,500.0M</td>
+<td>Public Policy Envelope</td>
+<td>26 national measures (1.9% of 2024 GDP), including &euro;0.7B EU RRP digital funds.</td>
+</tr>
+<tr>
+<td><strong>2026–2035 Industrial Scaling Envelope</strong></td>
+<td>Cross-Sector High-Tech</td>
+<td class="num">&euro;750M–&euro;2,300M</td>
+<td>Analytical Scenario Estimate</td>
+<td><em>Not committed funds:</em> Estimated total private + EU + defence capital needed for full scaling across photonics (&euro;100–250M), semiconductors (&euro;100–500M), electronics (&euro;100–300M), space (&euro;50–150M), drones (&euro;100–300M), defence electronics (&euro;100–300M), and ammunition (&euro;200–500M+).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>9.1 Export Opportunity &amp; Strategic Dependency Matrix</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Sector</th>
+<th>EU &amp; Nordics</th>
+<th>USA</th>
+<th>Asia</th>
+<th>Foreign Component Dependency</th>
+<th>Domestic Talent Depth</th>
+<th>Overall Export Rating</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Photonics &amp; Lasers</strong></td><td>Very High</td><td>Very High</td><td>Very High</td><td>Medium</td><td>Very High</td><td class="num">9.5 / 10</td></tr>
+<tr><td><strong>Industrial Electronics / IoT</strong></td><td>Very High</td><td>High</td><td>Moderate</td><td>High</td><td>High</td><td class="num">9.2 / 10</td></tr>
+<tr><td><strong>Space Technology</strong></td><td>Very High</td><td>Very High</td><td>Moderate</td><td>High</td><td>High</td><td class="num">9.1 / 10</td></tr>
+<tr><td><strong>Defence Electro-Optics</strong></td><td>Very High</td><td>High</td><td>Low (Export-controlled)</td><td>Medium</td><td>Very High</td><td class="num">9.0 / 10</td></tr>
+<tr><td><strong>Drones &amp; Autonomy</strong></td><td>Very High</td><td>High</td><td>Low (Export-controlled)</td><td>Medium</td><td>High</td><td class="num">8.9 / 10</td></tr>
+<tr><td><strong>Specialized Semiconductors</strong></td><td>High</td><td>Very High</td><td>High</td><td>Very High</td><td>High</td><td class="num">8.6 / 10</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- SECTION 10 -->
+<section id="sec-10">
+<div class="sec-header">
+<h2>10. Strategic Bottlenecks, Risks &amp; 2026–2035 Scenarios</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>10.1 Five Structural Bottlenecks</h3>
+<ol>
+<li><strong>Skilled STEM &amp; Engineering Shortage:</strong> Rapid parallel expansion in lasers, semiconductors, and defence creates fierce competition for optical engineers, physicists, embedded software developers, and automated-manufacturing technicians.</li>
+<li><strong>Scale-Up Capital Gap:</strong> Moving from laboratory prototype (&euro;1–5M) to qualified serial production (&euro;50M+) requires patient industrial CapEx and debt financing beyond traditional early-stage VC tickets.</li>
+<li><strong>Industrial Power Grid &amp; Infrastructure:</strong> Semiconductor assembly, AI data centres, and high-volume manufacturing demand high-reliability electricity connections and pre-permitted industrial parks.</li>
+<li><strong>Geopolitical &amp; Dual-Use Export Controls:</strong> Photonics, infrared sensors, and drones are subject to tightening EU/US dual-use export licensing, sanctions compliance, and intensifying Chinese competition in ultrafast industrial lasers.</li>
+<li><strong>Small Domestic Market &amp; Reference Procurement:</strong> With ~2.9M citizens, companies must export from day one; in defence, domestic Lithuanian Armed Forces procurement is vital to provide operational reference credentials for NATO allies.</li>
+</ol>
+</div>
+
+<div class="grid">
+<div class="card con">
+<h3>Scenario 1: Conservative / Niche Plateau (6.5–7.5/10)</h3>
+<p>Investment remains fragmented; grid and labour bottlenecks delay factory expansions. Photonics and Teltonika remain strong niche exporters, while defence and semiconductor startups stay small or are acquired early by foreign primes.</p>
+</div>
+<div class="card pro">
+<h3>Scenario 2: Coordinated Industrial Scaling (8.5–9.2/10)</h3>
+<p>Private CapEx, EU defence/Chips Act funds, and Nordic joint procurement align. Light Conversion, Brolis, and RSI Europe scale serial output; several defence/deep-tech firms surpass &euro;100M annual revenue.</p>
+</div>
+<div class="card strat">
+<h3>Scenario 3: Specialized European Deep-Tech Hub (9.0–9.7/10)</h3>
+<p>Lithuania achieves one of Europe’s highest per-capita high-tech export intensities by controlling critical high-margin layers—ultrafast lasers, SWIR/thermal sensors, smallsat buses, and autonomous UAVs—integrated directly into EU and NATO supply chains.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>10.2 Strategic Evolution Timeline (1962–2035)</h3>
+<div class="timeline">
+<div class="timeline-item"><time>1962–1966</time><p>Prof. P. Brazdžiūnas establishes quantum electronics training; first Lithuanian laser launched at Vilnius University (1966).</p></div>
+<div class="timeline-item"><time>1992–1994</time><p>Post-independence commercialization begins with the founding of EKSPLA (1992) and Light Conversion (1994).</p></div>
+<div class="timeline-item"><time>2000s–2010s</time><p>Photonics cluster captures global scientific markets; Teltonika scales industrial IoT; NanoAvionics pioneers smallsat buses; Vilnius emerges as an EU fintech hub.</p></div>
+<div class="timeline-item"><time>2022–2025</time><p>Russia’s invasion of Ukraine accelerates European defence electronics, UAV, and C-UAS demand; laser sector achieves 16.7% CAGR (2020–2025) and +21.5% growth in 2025.</p></div>
+<div class="timeline-item"><time>2026</time><p>60th anniversary of Lithuanian lasers; LITILIT opens &euro;6M factory; Light Conversion advances &euro;47.3M ViPalace expansion; Brolis signs Sweden/Norway electro-optics agreement (~&euro;14M first Swedish order, Nov 2026); 42% of Digital Decade measures conclude.</p></div>
+<div class="timeline-item"><time>2028–2035</time><p>ViPalace reaches full capacity (2,700 lasers/yr); Teltonika High-Tech Hill and defence manufacturing scale; Lithuania consolidates as a specialized European photonics, sensor, and autonomy hub.</p></div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 11 -->
+<section id="sec-11">
+<div class="sec-header">
+<h2>11. Interactive Analytics Dashboard &amp; Export Calculator</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>11.1 Interactive Company Export Potential Calculator</h3>
+<p>Adjust the five structural parameters below (1 = Very Low to 5 = Very High/Exceptional) to evaluate a deep-tech company’s export scalability under the report’s weighting framework (Technology 25%, Existing Global Sales 20%, Scalability 20%, Manageable Capital Intensity 15%, International Demand 20%).</p>
+
+<div class="controls-row">
+<label>Technology Differentiation:
+<select id="tech">
+<option value="5" selected>5 — Global IP Leader</option>
+<option value="4">4 — High Specialization</option>
+<option value="3">3 — Moderate</option>
+<option value="2">2 — Low</option>
+<option value="1">1 — Commodity</option>
+</select>
+</label>
+<label>Existing International Sales:
+<select id="sales">
+<option value="5" selected>5 — Global (&gt;80 countries)</option>
+<option value="4">4 — Established EU/NATO Exports</option>
+<option value="3">3 — Early Regional Exports</option>
+<option value="2">2 — Pilot Contracts Only</option>
+<option value="1">1 — Domestic Only</option>
+</select>
+</label>
+<label>Production Scalability:
+<select id="scale">
+<option value="5" selected>5 — Serial / Automated</option>
+<option value="4">4 — High Batch Capacity</option>
+<option value="3">3 — Moderate</option>
+<option value="2">2 — Custom Lab Build</option>
+<option value="1">1 — Prototype Only</option>
+</select>
+</label>
+<label>Capital Efficiency:
+<select id="capital">
+<option value="5">5 — High Margin / Self-Funded</option>
+<option value="4" selected>4 — Manageable CapEx</option>
+<option value="3">3 — Capital Intensive</option>
+<option value="2">2 — Very Heavy CapEx</option>
+<option value="1">1 — Extreme Infrastructure Barrier</option>
+</select>
+</label>
+<label>Global / NATO Demand:
+<select id="demand">
+<option value="5" selected>5 — Structural Surge</option>
+<option value="4">4 — Strong Secular Growth</option>
+<option value="3">3 — Stable</option>
+<option value="2">2 — Cyclical / Weak</option>
+<option value="1">1 — Contracting</option>
+</select>
+</label>
+</div>
+
+<div class="kpi-grid">
+<div class="metric"><b id="exportScore">97 / 100</b><span>Weighted Export Potential Score</span></div>
+<div class="metric"><b id="exportClass">Global-Scale Champion</b><span>Strategic Classification</span></div>
+</div>
+</div>
+
+<div class="card">
+<h3>11.2 Filterable Lithuanian High-Tech Champions Ranking</h3>
+<div class="controls-row">
+<label>Filter by Sector:
+<select id="sectorFilter">
+<option value="all">All Sectors (15 Companies)</option>
+<option value="Photonics">Photonics &amp; Lasers</option>
+<option value="Electronics">Electronics &amp; IoT</option>
+<option value="Semiconductors">Semiconductors</option>
+<option value="Defence">Defence &amp; C-UAS</option>
+<option value="Space">Space Systems</option>
+<option value="Robotics">Robotics &amp; Autonomy</option>
+</select>
+</label>
+<label>Minimum Strategic Score:
+<select id="scoreFilter">
+<option value="0">All Scores (70+)</option>
+<option value="80">80+ (High Potential)</option>
+<option value="85">85+ (Tier-1 Exporters)</option>
+<option value="90">90+ (Global Champions)</option>
+</select>
+</label>
+</div>
+
+<div class="table-wrap">
+<table id="companyTable">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Company</th>
+<th>Sector</th>
+<th>Core Technology</th>
+<th>Export Maturity</th>
+<th>Strategic Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-sector="Semiconductors" data-score="96"><td>1</td><td><strong>Brolis Semiconductors</strong></td><td>Semiconductors</td><td>GaSb/InP lasers, SWIR &amp; thermal sights</td><td>Rapidly Scaling (NATO/Nordics)</td><td class="num">96 / 100</td></tr>
+<tr data-sector="Photonics" data-score="95"><td>2</td><td><strong>Light Conversion</strong></td><td>Photonics</td><td>Femtosecond ultrafast laser systems</td><td>Global (~99% exported)</td><td class="num">95 / 100</td></tr>
+<tr data-sector="Electronics" data-score="95"><td>3</td><td><strong>Teltonika</strong></td><td>Electronics</td><td>Industrial IoT, 5G networking, EMS</td><td>Global (160+ countries)</td><td class="num">95 / 100</td></tr>
+<tr data-sector="Photonics" data-score="94"><td>4</td><td><strong>EKSPLA</strong></td><td>Photonics</td><td>Picosecond/nanosecond scientific &amp; industrial lasers</td><td>Global (80+ countries)</td><td class="num">94 / 100</td></tr>
+<tr data-sector="Space" data-score="90"><td>5</td><td><strong>Kongsberg NanoAvionics</strong></td><td>Space</td><td>Small-satellite buses &amp; mission integration</td><td>Global</td><td class="num">90 / 100</td></tr>
+<tr data-sector="Photonics" data-score="90"><td>6</td><td><strong>Altechna</strong></td><td>Photonics</td><td>Precision optics &amp; laser coatings</td><td>Global</td><td class="num">90 / 100</td></tr>
+<tr data-sector="Defence" data-score="90"><td>7</td><td><strong>RSI Europe</strong></td><td>Defence</td><td>Defence electronics &amp; remote initiation systems</td><td>Scaling EU/NATO</td><td class="num">90 / 100</td></tr>
+<tr data-sector="Photonics" data-score="89"><td>8</td><td><strong>EKSMA Optics</strong></td><td>Photonics</td><td>Optical components, crystals &amp; optomechanics</td><td>Global</td><td class="num">89 / 100</td></tr>
+<tr data-sector="Defence" data-score="89"><td>9</td><td><strong>Granta Autonomy</strong></td><td>Defence</td><td>Autonomous reconnaissance UAVs &amp; datalinks</td><td>Emerging International</td><td class="num">89 / 100</td></tr>
+<tr data-sector="Defence" data-score="87"><td>10</td><td><strong>Unmanned Defense Systems</strong></td><td>Defence</td><td>Loitering &amp; unmanned aerial systems</td><td>Emerging International</td><td class="num">87 / 100</td></tr>
+<tr data-sector="Defence" data-score="85"><td>11</td><td><strong>Aktyvus Photonics</strong></td><td>Defence</td><td>Ruggedized laser &amp; electro-optical sensors</td><td>Emerging International</td><td class="num">85 / 100</td></tr>
+<tr data-sector="Photonics" data-score="84"><td>12</td><td><strong>LITILIT</strong></td><td>Photonics</td><td>Industrial femtosecond fiber/solid-state lasers</td><td>Scaling (EU, US, Asia)</td><td class="num">84 / 100</td></tr>
+<tr data-sector="Robotics" data-score="84"><td>13</td><td><strong>NT Service</strong></td><td>Robotics</td><td>C-UAS electronic countermeasures &amp; robotics</td><td>Established Regional</td><td class="num">84 / 100</td></tr>
+<tr data-sector="Defence" data-score="82"><td>14</td><td><strong>DBOX / IT logika</strong></td><td>Defence</td><td>Autonomous drone-in-a-box &amp; C2 integration</td><td>Emerging International</td><td class="num">82 / 100</td></tr>
+<tr data-sector="Robotics" data-score="81"><td>15</td><td><strong>Luna Robotics</strong></td><td>Robotics</td><td>Autonomous ground &amp; dual-use robotic platforms</td><td>Early-Stage Scaling</td><td class="num">81 / 100</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h3>11.3 Interactive Capital vs. Order Flow Simulator</h3>
+<p>Test how corporate CapEx projects and commercial procurement orders aggregate separately (preventing double-counting):</p>
+<div class="table-wrap">
+<table id="calcTable">
+<thead>
+<tr><th>Project / Contract</th><th>Amount (&euro; Million)</th><th>Accounting Category</th></tr>
+</thead>
+<tbody>
+<tr><td>Light Conversion (ViPalace Expansion)</td><td><input class="investment" type="number" value="47.3" min="0" step="0.1"></td><td>Corporate CapEx (Announced)</td></tr>
+<tr><td>RSI Europe Manufacturing Expansion</td><td><input class="investment" type="number" value="50.0" min="0" step="0.1"></td><td>Corporate CapEx (Planned)</td></tr>
+<tr><td>LITILIT Vilnius Laser Factory</td><td><input class="investment" type="number" value="6.0" min="0" step="0.1"></td><td>Corporate CapEx (Executed)</td></tr>
+<tr><td>NestAI Lithuania R&amp;D Hub</td><td><input class="investment" type="number" value="10.0" min="0" step="0.1"></td><td>Corporate CapEx / R&amp;D (Planned)</td></tr>
+<tr><td>Brolis Sweden/Norway Initial Order</td><td><input class="investment" type="number" value="14.0" min="0" step="0.1"></td><td>Customer Order (Revenue)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="kpi-grid">
+<div class="metric"><b id="capitalTotal">&euro;113.3M</b><span>Tracked Corporate CapEx / R&amp;D</span></div>
+<div class="metric"><b id="ordersTotal">&euro;14.0M</b><span>Tracked Commercial Procurement Orders</span></div>
+<div class="metric"><b id="investmentTotal">&euro;127.3M</b><span>Combined Gross Flow Volume</span></div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 12 -->
+<section id="sec-12">
+<div class="sec-header">
+<h2>12. Comprehensive Bibliography: Literature, Ministries &amp; Reports</h2>
+<a class="return-flag" href="#toc">&#8617; Back to Contents</a>
+</div>
+
+<div class="card">
+<h3>12.1 Ministries, Government Agencies &amp; National Statistics</h3>
+<ol class="ref-list">
+<li><strong>Ministry of the Economy and Innovation of the Republic of Lithuania (EIMIN)</strong> — Official policy releases on large-scale investment projects (Light Conversion &euro;47.3M expansion, Teltonika High-Tech Hill semiconductor project, and engineering industry roadmaps): <a href="https://eimin.lrv.lt/en/" target="_blank">https://eimin.lrv.lt/en/</a></li>
+<li><strong>Ministry of National Defence of the Republic of Lithuania (KAM)</strong> — Defence industrial strategy, defence innovation procurement, and cybersecurity governance: <a href="https://kam.lt/en/" target="_blank">https://kam.lt/en/</a></li>
+<li><strong>Ministry of Education, Science and Sport of the Republic of Lithuania (ŠMSM)</strong> — National STEM education programmes, higher education funding, and R&amp;D policy: <a href="https://smsm.lrv.lt/en/" target="_blank">https://smsm.lrv.lt/en/</a></li>
+<li><strong>Invest Lithuania</strong> — Foreign direct investment analytics, <em>Made in Lithuania</em> high-tech manufacturing profiles (Teltonika, Light Conversion, Brolis, NanoAvionics): <a href="https://investlithuania.com/" target="_blank">https://investlithuania.com/</a></li>
+<li><strong>Innovation Agency Lithuania (Inovacijų agentūra) &amp; Kurk Lietuvai</strong> — <em>Lithuania’s Engineering Technology Industry: Current State and Development Measures (Horizon 2035)</em>: <a href="https://www.kurklietuvai.lt/en/projects/lithuanias-engineering-technology-industry-current-state-and-development-measures" target="_blank">https://www.kurklietuvai.lt/en/projects/...</a></li>
+<li><strong>Research Council of Lithuania (LMT) &amp; LINO</strong> — Lithuanian Competence Centres (2026) and European COST research network participation: <a href="https://lino.lmt.lt/en/" target="_blank">https://lino.lmt.lt/en/</a> and <a href="https://informacija.lmt.lt/COST/" target="_blank">https://informacija.lmt.lt/COST/</a></li>
+<li><strong>Official Statistics Portal of Lithuania (Valstybės duomenų agentūra)</strong> — Gross domestic expenditure on R&amp;D (GERD) by performing sector and activity type: <a href="https://osp.stat.gov.lt/moksliniai-tyrimai-ir-eksperimentine-pletra1" target="_blank">https://osp.stat.gov.lt/moksliniai-tyrimai-ir-eksperimentine-pletra1</a></li>
+<li><strong>Bank of Lithuania (Lietuvos bankas)</strong> — Annual Fintech Sector Reports and payment infrastructure supervision: <a href="https://www.lb.lt/en/fintech" target="_blank">https://www.lb.lt/en/fintech</a></li>
+<li><strong>Go Vilnius</strong> — <em>Vilnius Emerges as a Global Hub for Laser and Photonics in 2026</em> (Export market shares and LHCb Week data): <a href="https://www.govilnius.lt/media-news/vilnius-emerges-as-a-global-hub-for-laser-and-photonics-in-2026-" target="_blank">https://www.govilnius.lt/media-news/...</a></li>
+</ol>
+
+<h3>12.2 European Union &amp; International Institutional Reports</h3>
+<ol class="ref-list" start="10">
+<li><strong>European Commission (DG CNECT)</strong> — <em>Lithuania’s 2026 Digital Decade Country Report &amp; Special Eurobarometer 2026</em>: <a href="https://digital-strategy.ec.europa.eu/en/factpages/lithuanias-2026-digital-decade-country-report" target="_blank">https://digital-strategy.ec.europa.eu/en/factpages/lithuanias-2026-digital-decade-country-report</a></li>
+<li><strong>European Commission (DG ECFIN)</strong> — <em>Economic Forecast for Lithuania (2026–2028 GDP &amp; Inflation Projections)</em>: <a href="https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/lithuania/economic-forecast-lithuania_en" target="_blank">https://economy-finance.ec.europa.eu/.../lithuania/economic-forecast-lithuania_en</a></li>
+<li><strong>European Commission (DG EAC)</strong> — <em>STEM Education and Training Strategic Brief</em>: <a href="https://education.ec.europa.eu/focus-topics/stem" target="_blank">https://education.ec.europa.eu/focus-topics/stem</a></li>
+<li><strong>Eurostat</strong> — <em>EU Sport Satellite Account (KS-01-25-041-EN-N)</em> &amp; <em>Employment in Sport Statistics Explained</em>: <a href="https://ec.europa.eu/eurostat/documents/3888793/22121382/KS-01-25-041-EN-N.pdf" target="_blank">Eurostat PDF Report</a> | <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Employment_in_sport" target="_blank">Eurostat Employment in Sport</a></li>
+<li><strong>OECD</strong> — <em>OECD Reviews of Innovation Policy: Lithuania</em> &amp; <em>Main Science and Technology Indicators (MSTI)</em>: <a href="https://www.oecd.org/en/topics/sub-issues/innovation-policies.html" target="_blank">https://www.oecd.org/en/topics/sub-issues/innovation-policies.html</a></li>
+</ol>
+
+<h3>12.3 Industry Associations, Market Reviews &amp; Academic Literature</h3>
+<ol class="ref-list" start="15">
+<li><strong>Lithuanian Laser Association (LLA)</strong> — <em>Lithuanian Lasers Turn 60: From the First Laser to a Globally Recognised High-Tech Ecosystem</em> (2026): <a href="https://ltoptics.org/en/lithuanian-lasers-turn-60-from-the-first-laser-to-a-globally-recognised-high-tech-ecosystem/" target="_blank">https://ltoptics.org/en/lithuanian-lasers-turn-60-...</a></li>
+<li><strong>Lithuanian Laser Association &amp; APEX Ventures</strong> — <em>European Laser Technology Startup &amp; Ecosystem Landscape (2026)</em>: <a href="https://ltoptics.org/en/lithuanian-companies-featured-on-the-european-laser-technology-map/" target="_blank">https://ltoptics.org/en/lithuanian-companies-featured-on-the-european-laser-technology-map/</a></li>
+<li><strong>Lithuania.lt (Official Country Portal)</strong> — <em>Lithuania’s Laser Industry Marks 60 Years of Global Impact</em>: <a href="https://lithuania.lt/news/business-and-innovations-in-lithuania/lithuanias-laser-industry-marks-60-years-of-global-impact/" target="_blank">https://lithuania.lt/news/.../lithuanias-laser-industry-marks-60-years-of-global-impact/</a></li>
+<li><strong>LRT English (Lithuanian National Radio and Television)</strong> — <em>From a University Lab to 80 Countries: The Rise of Lithuania’s Laser Industry</em>: <a href="https://www.lrt.lt/en/news-in-english/19/2961225/from-a-university-lab-to-80-countries-the-rise-of-lithuania-s-laser-industry" target="_blank">https://www.lrt.lt/en/news-in-english/19/2961225/...</a></li>
+<li><strong>Piskarskas, A., Dubietis, A., &amp; Danielius, R.</strong> — Foundational scientific papers and monographs on Optical Parametric Chirped-Pulse Amplification (OPCPA), Vilnius University Laser Research Center (<em>Optics Communications</em> / <em>Laser &amp; Photonics Reviews</em>): <a href="https://www.ff.vu.lt/en/lrc" target="_blank">Vilnius University Laser Research Center</a></li>
+<li><strong>Center for Physical Sciences and Technology (FTMC)</strong> — Annual Scientific Reports on Laser Technologies, Optoelectronics, and Semiconductor Physics: <a href="https://www.ftmc.lt/en" target="_blank">https://www.ftmc.lt/en</a></li>
+<li><strong>Gasiūnas, G., Barrangou, R., Horvath, P., &amp; Šikšnys, V. (2012)</strong> — <em>Cas9–crRNA ribonucleoprotein complex mediates specific DNA cleavage for adaptive immunity in bacteria</em>, <em>Proceedings of the National Academy of Sciences (PNAS)</em>, 109(39), E2579–E2586 (Foundational paper anchoring Lithuania’s global biotech &amp; life sciences cluster): <a href="https://www.pnas.org/doi/10.1073/pnas.1208507109" target="_blank">https://www.pnas.org/doi/10.1073/pnas.1208507109</a></li>
+<li><strong>Porter, M. E. (1998)</strong> — <em>Clusters and the New Economics of Competition</em>, <em>Harvard Business Review</em>, 76(6), 77–90 (Theoretical framework explaining small-nation high-tech cluster competitiveness and supplier density): <a href="https://hbr.org/1998/11/clusters-and-the-new-economics-of-competition" target="_blank">https://hbr.org/1998/11/clusters-and-the-new-economics-of-competition</a></li>
+</ol>
+</div>
+</section>
+
+</main>
+
+<a class="floating-top" href="#top" title="Return to top of report">&#8593; Top / Contents</a>
+
+<footer>
+<div class="container">
+<p><strong>Lithuania High-Tech &amp; Photonics Ecosystem Analytical Report (2026–2035)</strong> — Consolidated, audited, and structured English edition.</p>
+<p>All internal navigation anchors, return flags, interactive calculators, and external institutional/academic hyperlinks are self-contained in this HTML document.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+  function updateExportCalc(){
+    const tech = Number(document.getElementById("tech").value);
+    const sales = Number(document.getElementById("sales").value);
+    const scale = Number(document.getElementById("scale").value);
+    const capital = Number(document.getElementById("capital").value);
+    const demand = Number(document.getElementById("demand").value);
+    const score = Math.round((tech*25 + sales*20 + scale*20 + capital*15 + demand*20) / 5);
+    document.getElementById("exportScore").textContent = score + " / 100";
+    let cls = "Early / Limited Scale";
+    if(score >= 90) cls = "Global-Scale Champion";
+    else if(score >= 80) cls = "Tier-1 International Exporter";
+    else if(score >= 70) cls = "Strong Regional Exporter";
+    else if(score >= 60) cls = "Emerging Niche Player";
+    document.getElementById("exportClass").textContent = cls;
+  }
+  ["tech","sales","scale","capital","demand"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener("change", updateExportCalc);
+  });
+  updateExportCalc();
+
+  function filterTable(){
+    const sec = document.getElementById("sectorFilter").value;
+    const minScore = Number(document.getElementById("scoreFilter").value);
+    document.querySelectorAll("#companyTable tbody tr").forEach(row => {
+      const rSec = row.dataset.sector;
+      const rScore = Number(row.dataset.score);
+      const show = (sec === "all" || rSec === sec) && (rScore >= minScore);
+      row.style.display = show ? "" : "none";
+    });
+  }
+  document.getElementById("sectorFilter").addEventListener("change", filterTable);
+  document.getElementById("scoreFilter").addEventListener("change", filterTable);
+
+  function updateInvestCalc(){
+    let total = 0, capex = 0, orders = 0;
+    document.querySelectorAll("#calcTable tbody tr").forEach(row => {
+      const inp = row.querySelector(".investment");
+      if(!inp) return;
+      const val = Number(inp.value) || 0;
+      const cat = row.children[2].textContent.toLowerCase();
+      total += val;
+      if(cat.includes("order")) orders += val;
+      else capex += val;
+    });
+    document.getElementById("capitalTotal").textContent = "€" + capex.toFixed(1) + "M";
+    document.getElementById("ordersTotal").textContent = "€" + orders.toFixed(1) + "M";
+    document.getElementById("investmentTotal").textContent = "€" + total.toFixed(1) + "M";
+  }
+  document.querySelectorAll(".investment").forEach(inp => {
+    inp.addEventListener("input", updateInvestCalc);
+  });
+  updateInvestCalc();
+})();
+</script>
+</body>
+</html>
