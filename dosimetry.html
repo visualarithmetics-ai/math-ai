@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Personal Ionizing Radiation Detectors | 2025–2026 Technical Guide</title>
+    <style>
+        :root {
+            --bg-top: #eef5ff;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --border: #e2e8f0;
+            --green-bg: #dcfce7;
+            --green-text: #166534;
+            --amber-bg: #fffbeb;
+            --amber-border: #fde68a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-body) 460px);
+            color: var(--text-body);
+            line-height: 1.72;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+            padding: 2.75rem 2.5rem;
+            border-top: 6px solid var(--accent);
+        }
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .meta-pill {
+            background: var(--accent-soft);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+        }
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+            margin-bottom: 0.65rem;
+            line-height: 1.18;
+        }
+        .subhead {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 1.8rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1.1rem;
+        }
+        h2 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+            scroll-margin-top: 1.2rem;
+        }
+        h3 {
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-top: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin-bottom: 1.2rem; padding-left: 1.5rem; }
+        li { margin-bottom: 0.45rem; }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.18s ease;
+        }
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin: 0.4rem 0 1.4rem;
+            padding: 0.35rem 0.9rem;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+        .back-to-top:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        .toc {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.6rem;
+        }
+        .toc-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .toc ol {
+            columns: 2 260px;
+            margin: 0.4rem 0 0;
+        }
+        .flag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            background: #e0f2fe;
+            color: #0369a1;
+            vertical-align: middle;
+        }
+        .badge-new {
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 0.72rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0 1.5rem;
+        }
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+        .info-card h3 { margin-top: 0; font-size: 1.08rem; color: var(--text-main); }
+        .product-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.6rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .product-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        }
+        .product-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            font-size: 1.22rem;
+            color: var(--text-main);
+        }
+        .price-tag {
+            display: inline-block;
+            background: var(--green-bg);
+            color: var(--green-text);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.22rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+        .spec-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.4rem;
+            margin-top: 0.9rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .spec-label { font-weight: 600; color: var(--text-main); }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+        th {
+            background: #f1f5f9;
+            text-align: left;
+            padding: 0.9rem 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--text-body);
+            vertical-align: top;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+        tr.highlight td { background: #f0f9ff; }
+        .note-box {
+            background: #f0f9ff;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.05rem 1.4rem;
+            margin: 1.5rem 0;
+            font-size: 0.94rem;
+            color: #1e3a8a;
+        }
+        .note-box strong { color: #1e40af; }
+        .upd {
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            color: #78350f;
+            margin-top: 0.75rem;
+            overflow-wrap: anywhere;
+        }
+        .upd b { color: #92400e; }
+        .ref { font-size: 0.72rem; margin-left: 2px; }
+        .chart-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+            margin: 1.5rem 0;
+        }
+        .bar {
+            display: grid;
+            grid-template-columns: minmax(140px, 210px) 1fr 4.2rem;
+            gap: 0.75rem;
+            align-items: center;
+            font-size: 0.86rem;
+            margin: 0.45rem 0;
+        }
+        .bar-track {
+            background: #e2e8f0;
+            border-radius: 999px;
+            height: 12px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #60a5fa, #2563eb);
+        }
+        .float-top {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 0.55rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+            z-index: 100;
+            transition: all 0.2s ease;
+        }
+        .float-top:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 680px) {
+            .container { padding: 1.6rem 1.15rem; border-radius: 16px; }
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.35rem; }
+            .spec-row { flex-direction: column; gap: 0.45rem; }
+            .bar { grid-template-columns: 120px 1fr 3.6rem; font-size: 0.8rem; }
+        }
+        @media print {
+            .float-top, .back-to-top { display: none; }
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; border-top: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="meta-bar" id="top">
+        <span class="meta-pill">Technical Report &amp; Buyer's Guide</span>
+        <span>Updated: December 2026</span>
+    </div>
+    <h1>Modern Personal Ionizing Radiation Detectors</h1>
+    <div class="subhead">
+        A comprehensive 2025–2026 guide covering ionizing radiation physics, dosimetric principles, sensor technologies, instrument specifications, indicative market prices, countries of origin, and authorized distribution channels.
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+        <span class="toc-title">Table of Contents</span>
+        <ol>
+            <li><a href="#radiation-types">1. Types of Ionizing Radiation</a></li>
+            <li><a href="#principles">2. Measurement Principles &amp; Units</a></li>
+            <li><a href="#detector-types">3. Types of Measurement Detectors</a></li>
+            <li><a href="#models">4. Model Comparison &amp; Price Overview</a></li>
+            <li><a href="#detailed">5. Detailed Instrument Profiles</a></li>
+            <li><a href="#where-to-buy">6. Where to Buy (Regional Marketplaces)</a></li>
+            <li><a href="#selection">7. Quick Selection Guide by Use Case</a></li>
+            <li><a href="#reading">8. Books, Standards, Articles &amp; Reviews</a></li>
+            <li><a href="#verification">9. Data Verification &amp; Audit Notes</a></li>
+        </ol>
+    </nav>
+
+    <div class="note-box">
+        <strong>Editorial &amp; Verification Scope (December 2026):</strong> Most specifications and indicative prices in this report were checked against manufacturer datasheets, IAEA manuals and distributor pages in December 2026; points that could not be confirmed are listed in Section 9. Russian-manufactured instruments have been excluded from this edition.
+    </div>
+
+    <!-- 1. RADIATION TYPES -->
+    <h2 id="radiation-types">1. Types of Ionizing Radiation</h2>
+    <p>Ionizing radiation carries sufficient quantum energy (typically &gt;10 eV) to eject tightly bound electrons from atoms and molecules, creating charged ions. For personal monitoring and field survey applications, four primary radiation types are relevant:<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></p>
+    <ul>
+        <li><strong>Alpha (α) particles:</strong> Heavy, doubly charged helium nuclei (<sup>4</sup>He<sup>2+</sup>). They deposit energy densely over a very short path—stopped by a sheet of paper, a few centimeters of air, or the outer dead layer of human skin—but pose severe internal hazards if inhaled or ingested. Detection requires an ultra-thin mica entrance window (such as a "pancake" Geiger–Müller tube).<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></li>
+        <li><strong>Beta (β) particles:</strong> High-energy electrons (β<sup>−</sup>) or positrons (β<sup>+</sup>) emitted during nuclear decay. They penetrate several millimeters of skin or aluminum. Common in medical radioisotopes (e.g., <sup>131</sup>I, <sup>90</sup>Sr) and nuclear fallout. Many personal dosimeters detect higher-energy beta particles alongside gamma photons.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></li>
+        <li><strong>Gamma (γ) rays:</strong> High-energy electromagnetic photons originating from atomic nuclei transitions. Highly penetrating; attenuation requires dense shielding such as lead, tungsten, or thick concrete. Gamma radiation is the primary target for virtually all personal electronic dosimeters.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></li>
+        <li><strong>X-rays:</strong> Ionizing photons generated by inner-shell electron transitions or electron deceleration (<em>Bremsstrahlung</em>). Physically identical to gamma rays at overlapping energies, though typically lower in energy (10–250 keV). Widely encountered in medical imaging, security screening, and industrial non-destructive testing.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></li>
+    </ul>
+    <p>Some specialized tactical and nuclear-facility instruments also detect <strong>neutrons</strong>, which are uncharged nuclear particles. Because neutrons do not directly ionize matter, pocket detection requires specialized converters (such as <sup>6</sup>Li or <sup>10</sup>B layers coupled to silicon diodes) or dedicated moderated survey meters.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></p>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 2. PRINCIPLES -->
+    <h2 id="principles">2. Measurement Principles &amp; Dosimetric Quantities</h2>
+    <p>Personal radiation instruments convert discrete ionization events inside a sensitive volume into measurable electrical pulses or currents. Depending on their design, they report two complementary operational quantities:<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-2r1_web.pdf" target="_blank" rel="noopener">[2]</a></sup></p>
+    <ul>
+        <li><strong>Ambient / Personal Dose Rate (μSv/h or mSv/h):</strong> The instantaneous intensity of the radiation field at the detector's location. Essential for area surveying, locating radioactive sources ("hot spots"), and evaluating immediate shelter needs.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-2r1_web.pdf" target="_blank" rel="noopener">[2]</a></sup></li>
+        <li><strong>Accumulated Personal Dose (μSv or mSv):</strong> The time-integrated radiation dose absorbed by the wearer. Critical for occupational health compliance, cumulative risk management, and emergency exposure tracking.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-2r1_web.pdf" target="_blank" rel="noopener">[2]</a></sup></li>
+    </ul>
+    <p>In practice, <strong>no single universal detector fits every scenario</strong>: choosing an instrument requires balancing sensitivity, upper dose-rate ceiling, energy compensation, and whether radionuclide identification (gamma spectrometry) is required.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></p>
+
+    <div class="grid-2">
+        <div class="info-card">
+            <h3>Dosimetric Units &amp; Regulatory Limits</h3>
+            <p>The <strong>Gray (Gy)</strong> measures physical absorbed energy (1 J/kg), whereas the <strong>Sievert (Sv)</strong> weights absorbed dose by radiation quality and tissue sensitivity (1 mSv = 100 mrem). Active personal dosimeters are calibrated in operational quantities: <strong>H<sub>p</sub>(10)</strong> for whole-body deep dose at 10 mm tissue depth, and <strong>H<sub>p</sub>(0.07)</strong> for shallow skin dose.</p>
+            <p style="margin-bottom:0;">Under <a href="https://eur-lex.europa.eu/eli/dir/2013/59/oj/eng" target="_blank" rel="noopener">EU Council Directive 2013/59/Euratom</a>, the effective dose limit is <strong>20 mSv/year</strong> for occupationally exposed workers and <strong>1 mSv/year</strong> for members of the general public (excluding natural background and medical procedures).<sup class="ref"><a href="https://eur-lex.europa.eu/eli/dir/2013/59/oj/eng" target="_blank" rel="noopener">[3]</a></sup></p>
+        </div>
+        <div class="info-card">
+            <h3>Counting Statistics &amp; Calibration</h3>
+            <p>Radioactive decay follows Poisson statistics: for <em>N</em> recorded counts, the standard statistical uncertainty is ±√<em>N</em>. Recording 100 counts yields a relative error of ± 10%, while 10,000 counts improves precision to ± 1%.</p>
+            <p style="margin-bottom:0;">Because raw count rates (CPM or CPS) depend heavily on photon energy, accurate dose-rate readings require <strong>energy compensation</strong> (metallic filters or spectroscopic dose-rate algorithms) and traceable calibration (typically against <sup>137</sup>Cs at 662 keV). Consumer devices do not legally replace accredited passive dosimetry badges.</p>
+        </div>
+    </div>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 3. DETECTOR TYPES -->
+    <h2 id="detector-types">3. Types of Measurement Detectors</h2>
+    <p>Five primary sensor architectures define the personal dosimetry and portable survey market in 2025–2026:</p>
+
+    <h3>3.1 Geiger–Müller (GM) Tube</h3>
+    <p><strong>Principle:</strong> A hermetically sealed gas-filled cylinder or pancake chamber operating under high voltage (typically 400–600 V). An ionizing event triggers a full Townsend gas avalanche, generating a large, uniform electrical pulse regardless of the incident particle's energy.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></p>
+    <ul>
+        <li><strong>Pros:</strong> Cost-effective, mechanically rugged, sensitive to beta and gamma (and alpha in thin-window pancake models), requires simple readout circuitry.</li>
+        <li><strong>Cons:</strong> No intrinsic energy discrimination (cannot identify isotopes); suffers from "dead time" and can saturate (read artificially low or zero) in extreme radiation fields unless paired with a secondary high-range tube.</li>
+    </ul>
+
+    <h3>3.2 Scintillation Detector (Crystal &amp; Organic Plastic)</h3>
+    <p><strong>Principle:</strong> A dense crystal—such as thallium-doped cesium iodide <strong>CsI(Tl)</strong>, cerium-doped gadolinium aluminum gallium garnet <strong>GAGG(Ce)</strong>, or an organic plastic scintillator—absorbs ionizing radiation and emits a brief flash of visible light proportional to the deposited energy. A <strong>Silicon Photomultiplier (SiPM)</strong> converts this light into a proportional electrical pulse.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></p>
+    <ul>
+        <li><strong>Pros:</strong> substantially higher gamma sensitivity than miniature GM tubes (Radiacode claims <a href="https://radiacode.com/100-series?lang=en" target="_blank" rel="noopener">40–50× more counts than a conventional Geiger counter</a> at background; the factor depends on tube and crystal size); rapid response to weak anomalies; inorganic crystals (CsI, GAGG) enable <strong>real-time gamma spectroscopy</strong> (identifying <sup>137</sup>Cs, <sup>40</sup>K, <sup>226</sup>Ra, <sup>131</sup>I, etc.); plastic scintillators offer extreme high-dose-rate survival.</li>
+        <li><strong>Cons:</strong> Higher component cost, requires active temperature compensation for SiPM gain stability, and standard crystal enclosures do not detect alpha or low-energy beta particles.</li>
+    </ul>
+
+    <h3>3.3 Semiconductor Diode Detector (Silicon PIN)</h3>
+    <p><strong>Principle:</strong> Ionizing photons or particles directly generate electron–hole pairs within a depleted solid-state silicon crystal, producing a charge pulse collected by electrodes.<sup class="ref"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6567371/" target="_blank" rel="noopener">[4]</a></sup></p>
+    <ul>
+        <li><strong>Pros:</strong> Ultra-compact, immune to mechanical microphonics, low power consumption (thousands of hours on a single AAA cell), wide linear dose-rate range—the industry standard for professional electronic personal dosimeters (EPDs).</li>
+        <li><strong>Cons:</strong> Very small active volume results in low count rates at natural background levels, making them sluggish for rapid environmental anomaly hunting.</li>
+    </ul>
+
+    <h3>3.4 Ionization Chamber</h3>
+    <p><strong>Principle:</strong> Radiation ionizes air or pressurized gas between two electrodes under a moderate electric field without gas multiplication; the resulting picoampere ionization current is measured directly.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">[1]</a></sup></p>
+    <ul>
+        <li><strong>Pros:</strong> Flat energy response across wide X-ray and gamma spectra and unmatched linearity at high dose rates; serves as the metrology reference standard.</li>
+        <li><strong>Cons:</strong> Bulky chamber volume and high sensitivity to humidity/leakage currents; used in handheld survey meters rather than pocket wearables.</li>
+    </ul>
+
+    <h3>3.5 Passive Dosimeters (TLD, OSL, RPL)</h3>
+    <p><strong>Principle:</strong> Thermoluminescent (TLD) and Optically Stimulated Luminescent (OSL) badges trap excited electrons inside crystalline defects (e.g., LiF:Mg,Ti or Al<sub>2</sub>O<sub>3</sub>:C). Accumulated energy is read out later in an accredited laboratory using heat or laser light.<sup class="ref"><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-2r1_web.pdf" target="_blank" rel="noopener">[2]</a></sup></p>
+    <ul>
+        <li><strong>Pros:</strong> Inexpensive, lightweight, battery-free, and legally recognized as the official dose-of-record for radiation workers.</li>
+        <li><strong>Cons:</strong> Provides no real-time display or audible alarm during exposure.</li>
+    </ul>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 4. MODELS OVERVIEW -->
+    <h2 id="models">4. Model Comparison &amp; Price Overview (2025–2026)</h2>
+    <p>The table below compares personal radiation detectors and pocket spectrometers available on international markets in 2025–2026. None of the listed instruments comes from a Russian manufacturer.</p>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Sensor Architecture</th>
+                    <th>Radiation Detected</th>
+                    <th>Indicative Price</th>
+                    <th>Origin</th>
+                    <th>Where to Buy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight">
+                    <td><strong>Radiacode 102</strong> <span class="badge-new">Entry Spec</span><br><small>30 cps per μSv/h · 9.5% FWHM</small></td>
+                    <td>Scintillator CsI(Tl) + SiPM</td>
+                    <td>Gamma, X-ray (spectrometry)</td>
+                    <td>$249</td>
+                    <td><span class="flag-badge">🇨🇾 Cyprus (EU)</span></td>
+                    <td><a href="https://radiacode.com/products?lang=en" target="_blank" rel="noopener">Radiacode Official</a>, Amazon</td>
+                </tr>
+                <tr class="highlight">
+                    <td><strong>Radiacode 103</strong><br><small>30 cps per μSv/h · 8.4% FWHM</small></td>
+                    <td>Scintillator CsI(Tl) + SiPM</td>
+                    <td>Gamma, X-ray (spectrometry)</td>
+                    <td>$319</td>
+                    <td><span class="flag-badge">🇨🇾 Cyprus (EU)</span></td>
+                    <td><a href="https://radiacode.com/products/radiacode-103" target="_blank" rel="noopener">Radiacode Official</a>, Amazon, eBay</td>
+                </tr>
+                <tr class="highlight">
+                    <td><strong>Radiacode 110</strong> <span class="badge-new">High Sens</span><br><small>77 cps per μSv/h · 8.4% FWHM</small></td>
+                    <td>Large CsI(Tl) + SiPM</td>
+                    <td>Gamma, X-ray (spectrometry)</td>
+                    <td>$399 list ($339 on sale at check time)</td>
+                    <td><span class="flag-badge">🇨🇾 Cyprus (EU)</span></td>
+                    <td><a href="https://radiacode.com/products?lang=en" target="_blank" rel="noopener">Radiacode Official</a>, Amazon</td>
+                </tr>
+                <tr class="highlight">
+                    <td><strong>Radiacode 103G</strong> <span class="badge-new">Pro Spec</span><br><small>40 cps per μSv/h · 7.4% FWHM</small></td>
+                    <td>Scintillator GAGG(Ce) + SiPM</td>
+                    <td>Gamma, X-ray (high-res spec)</td>
+                    <td>$599</td>
+                    <td><span class="flag-badge">🇨🇾 Cyprus (EU)</span></td>
+                    <td><a href="https://radiacode.com/products?lang=en" target="_blank" rel="noopener">Radiacode Official</a></td>
+                </tr>
+                <tr class="highlight">
+                    <td><strong>Radiacode Zero</strong> <span class="badge-new">2026 High-Range</span><br><small>16 cps per μSv/h · up to 9 Sv/h</small></td>
+                    <td>Organic Plastic Scintillator</td>
+                    <td>Gamma, X-ray (emergency range)</td>
+                    <td>$299</td>
+                    <td><span class="flag-badge">🇨🇾 Cyprus (EU)</span></td>
+                    <td><a href="https://radiacode.com/products/radiacode-zero?lang=en" target="_blank" rel="noopener">Radiacode Official</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Better Geiger S-2L</strong><br><small>Up to 10 mSv/h · 2× AA</small></td>
+                    <td>Solid scintillator, energy- and temperature-compensated</td>
+                    <td>Gamma, X-ray (min. 50 keV)</td>
+                    <td>from $199</td>
+                    <td><span class="flag-badge">🇺🇸 USA (Colorado company)</span></td>
+                    <td><a href="https://www.bettergeiger.com" target="_blank" rel="noopener">BetterGeiger.com</a>, Amazon US</td>
+                </tr>
+                <tr>
+                    <td><strong>GQ GMC-500+</strong><br><small>Dual GM tubes · Data logger</small></td>
+                    <td>Dual GM (M4011 + SI-3BG)</td>
+                    <td>Beta, Gamma, X-ray</td>
+                    <td>$128 – $160</td>
+                    <td><span class="flag-badge">🇺🇸 USA (design only)</span></td>
+                    <td><a href="https://www.gqelectronicsllc.com" target="_blank" rel="noopener">GQ Electronics</a>, Amazon, eBay</td>
+                </tr>
+                <tr>
+                    <td><strong>GQ GMC-600+</strong><br><small>LND 7317 pancake sensor</small></td>
+                    <td>Pancake GM tube</td>
+                    <td>Alpha, Beta, Gamma, X-ray</td>
+                    <td>$330 – $368</td>
+                    <td><span class="flag-badge">🇺🇸 USA (design only)</span></td>
+                    <td><a href="https://www.gqelectronicsllc.com" target="_blank" rel="noopener">GQ Electronics</a>, Amazon, Walmart</td>
+                </tr>
+                <tr>
+                    <td><strong>NukAlert</strong><br><small>Keychain · 10+ yr battery</small></td>
+                    <td>CdS cell + Phosphor scintillator</td>
+                    <td>Gamma, X-ray (alarm ≥1 mSv/h)</td>
+                    <td>$154 – $180</td>
+                    <td><span class="flag-badge">🇺🇸 USA</span></td>
+                    <td><a href="https://www.nukalert.com" target="_blank" rel="noopener">NukAlert.com</a>, Amazon, Walmart</td>
+                </tr>
+                <tr>
+                    <td><strong>Mazur PRM-9000</strong><br><small>LND 7317 pancake · 45 mm window</small></td>
+                    <td>Pancake GM tube</td>
+                    <td>Alpha, Beta, Gamma, X-ray</td>
+                    <td>$369 – $669 (varies by seller)</td>
+                    <td><span class="flag-badge">🇺🇸 USA</span></td>
+                    <td><a href="https://mazurinstruments.com" target="_blank" rel="noopener">Mazur Instruments</a>, Amazon</td>
+                </tr>
+                <tr>
+                    <td><strong>ECOTEST EPD-27 (DoseG / GX)</strong><br><small>IP67 · Up to 10 Sv/h</small></td>
+                    <td>Scintillator + SiPM</td>
+                    <td>Gamma, X-ray (DoseGX: 12 keV+)</td>
+                    <td>~€500 – €700 (quote)</td>
+                    <td><span class="flag-badge">🇺🇦 Ukraine</span></td>
+                    <td><a href="https://ecotestgroup.com/product/doseg-dosegx/" target="_blank" rel="noopener">ECOTEST</a>, Baltic/EU dealers</td>
+                </tr>
+                <tr>
+                    <td><strong>Mirion DMC 3000</strong><br><small>3,000 h battery · IEC/ANSI</small></td>
+                    <td>Silicon PIN Diode</td>
+                    <td>Gamma, X-ray (β / n modules)</td>
+                    <td>$666 – $782</td>
+                    <td><span class="flag-badge">🇺🇸🇫🇷 USA / France</span></td>
+                    <td><a href="https://farrwest.com/product/dmc-3000-electronic-dosimeter/" target="_blank" rel="noopener">FarrWest</a>, Mirion distributors</td>
+                </tr>
+                <tr>
+                    <td><strong>Thermo EPD TruDose</strong><br><small>G, BG, and NG variants</small></td>
+                    <td>Multi-diode Semiconductor</td>
+                    <td>Gamma, X-ray, Beta / Neutron</td>
+                    <td>$949 – $1,300+</td>
+                    <td><span class="flag-badge">🇺🇸 USA</span></td>
+                    <td><a href="https://farrwest.com/product/epd-trudose/" target="_blank" rel="noopener">FarrWest</a>, Thermo Fisher</td>
+                </tr>
+                <tr>
+                    <td><strong>Polimaster PoliSimeter ERB</strong><br><small>Up to 20 Sv · IEC 61526:2024</small></td>
+                    <td>GM tube</td>
+                    <td>Gamma, X-ray (20 keV–10 MeV)</td>
+                    <td>~$1,234 (one reseller listing, out of stock) · quote</td>
+                    <td><span class="flag-badge">🇱🇹 Lithuania (EU)</span></td>
+                    <td><a href="https://polimaster.com/products/dosimeters/polisimeter-erb/" target="_blank" rel="noopener">Polimaster EU</a>, EMIN, distributors</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Indicative Entry Prices at a Glance (USD)</h3>
+    <div class="chart-box">
+        <div class="bar"><span>GQ GMC-500+</span><div class="bar-track"><i class="bar-fill" style="width:11.0%"></i></div><b>$138</b></div>
+        <div class="bar"><span>NukAlert</span><div class="bar-track"><i class="bar-fill" style="width:13.2%"></i></div><b>$165</b></div>
+        <div class="bar"><span>Better Geiger S-2L (from)</span><div class="bar-track"><i class="bar-fill" style="width:15.9%"></i></div><b>$199</b></div>
+        <div class="bar"><span>Radiacode 102</span><div class="bar-track"><i class="bar-fill" style="width:19.8%"></i></div><b>$249</b></div>
+        <div class="bar"><span>Radiacode Zero</span><div class="bar-track"><i class="bar-fill" style="width:23.8%"></i></div><b>$299</b></div>
+        <div class="bar"><span>Radiacode 103</span><div class="bar-track"><i class="bar-fill" style="width:25.4%"></i></div><b>$319</b></div>
+        <div class="bar"><span>GQ GMC-600+</span><div class="bar-track"><i class="bar-fill" style="width:29.3%"></i></div><b>$368</b></div>
+        <div class="bar"><span>Mazur PRM-9000 (from)</span><div class="bar-track"><i class="bar-fill" style="width:29.4%"></i></div><b>$369</b></div>
+        <div class="bar"><span>Radiacode 110</span><div class="bar-track"><i class="bar-fill" style="width:31.8%"></i></div><b>$399</b></div>
+        <div class="bar"><span>Radiacode 103G</span><div class="bar-track"><i class="bar-fill" style="width:47.7%"></i></div><b>$599</b></div>
+        <div class="bar"><span>Mirion DMC 3000 (from)</span><div class="bar-track"><i class="bar-fill" style="width:53.1%"></i></div><b>$666</b></div>
+        <div class="bar"><span>Thermo EPD TruDose (from)</span><div class="bar-track"><i class="bar-fill" style="width:75.6%"></i></div><b>$949</b></div>
+        <div class="bar"><span>Polimaster PoliSimeter ERB</span><div class="bar-track"><i class="bar-fill" style="width:98.3%"></i></div><b>$1,234</b></div>
+    </div>
+
+    <div class="note-box">
+        <strong>EU Manufacturing &amp; Export Compliance Note:</strong> Polimaster is supplied from Vilnius, Lithuania (<a href="https://polimaster.com/eu/" target="_blank" rel="noopener">polimaster.com/eu</a>) and Radiacode states “Made in EU” (Limassol, Cyprus, <a href="https://radiacode.com" target="_blank" rel="noopener">radiacode.com</a>); both simplify intra-EU logistics. Polimaster’s terms of sale require buyers to confirm that products will not be used in breach of EU, Lithuanian or US sanctions.<sup class="ref"><a href="https://polimaster.com/terms-privacy-policy/" target="_blank" rel="noopener">[5]</a></sup>
+    </div>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 5. DETAILED NOTES -->
+    <h2 id="detailed">5. Detailed Instrument Profiles</h2>
+
+    <div class="product-card">
+        <h3>Radiacode Family (102, 103, 103G, 110 &amp; Zero) <span class="flag-badge">🇨🇾 Cyprus (Made in EU)</span></h3>
+        <div class="price-tag">$249 – $599 (model dependent; Zero $299)</div>
+        <p>The Radiacode series revolutionized consumer and field-research radiation monitoring by bringing <strong>scintillation gamma spectroscopy</strong> into a 65–85 g pocket instrument. Unlike standard GM counters that only click, Radiacode devices build a real-time 1,024-channel gamma energy spectrum and identify specific radionuclides (<sup>137</sup>Cs, <sup>40</sup>K, <sup>226</sup>Ra, <sup>232</sup>Th, <sup>131</sup>I, <sup>241</sup>Am) via mobile apps (iOS, Android) and Windows software.<sup class="ref"><a href="https://radiacode.com/products/radiacode-103" target="_blank" rel="noopener">[6]</a></sup></p>
+        <p>The lineup spans five distinct models: <strong>Radiacode 102</strong> ($249, CsI(Tl), 9.5% FWHM), <strong>Radiacode 103</strong> ($319, CsI(Tl), 8.4% ±0.3% FWHM, 30 cps per μSv/h), <strong>Radiacode 110</strong> ($399 list / $339 sale, oversized CsI(Tl) crystal with 77 cps per μSv/h sensitivity), <strong>Radiacode 103G</strong> ($599, dense GAGG(Ce) crystal achieving 7.4% FWHM resolution), and the 2026 <strong>Radiacode Zero</strong> ($299, organic plastic scintillator engineered for extreme emergency dose rates up to 9 Sv/h). The 103 is rated IP64; all models use USB-C and pair with phone apps for Bluetooth logging and GPS-mapped radiation heatmaps.<sup class="ref"><a href="https://radiacode.com/products/radiacode-zero?lang=en" target="_blank" rel="noopener">[7]</a></sup></p>
+        <div class="upd">
+            <b>Independent Reviews &amp; Specs:</b>
+            <a href="https://radiacode.com/products/radiacode-103" target="_blank" rel="noopener">Official 103 Specs</a> ·
+            <a href="https://radiacode.com/products/radiacode-zero?lang=en" target="_blank" rel="noopener">Official Zero Specs</a> ·
+            <a href="https://science20.com/tommaso_dorigo/your_portable_radiation_spectrometer_the_wondrous_radiacode_103-257116" target="_blank" rel="noopener">Physicist T. Dorigo Review (103)</a> ·
+            <a href="https://science20.com/a_quantum_diaries_survivor/20261009/the_wondrous_radiacode_110-300134" target="_blank" rel="noopener">Radiacode 110 Field Review (Oct 2026)</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> CsI(Tl), GAGG(Ce), or Plastic Scintillator + SiPM</span>
+            <span><span class="spec-label">Best for:</span> Isotope ID, geology, environmental mapping, emergency range (Zero)</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://radiacode.com" target="_blank" rel="noopener">radiacode.com</a>, Amazon, eBay</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>Polimaster PoliSimeter ERB <span class="flag-badge">🇱🇹 Lithuania (EU)</span></h3>
+        <div class="price-tag">~$1,234 (one reseller listing, out of stock; commercial quote)</div>
+        <p>Supplied by Polimaster Europe UAB (Vilnius district, Lithuania; the group lists sites in Lithuania, Austria, Japan and the USA, so confirm where a given unit is made) as the modern successor to the widely deployed PM1610 series, the <strong>PoliSimeter ERB</strong> is a ruggedized electronic personal dosimeter built around a <strong>Geiger–Müller tube</strong>. Its defining capability is an ultra-wide dose measurement range from <strong>0.05 μSv up to 20 Sv</strong> (and dose rates from 0.1 μSv/h to 10 Sv/h), preventing saturation in severe radiological emergencies.<sup class="ref"><a href="https://inmed.com.au/product/polisimeter-erb-electronic-personal-dosimeter/" target="_blank" rel="noopener">[8]</a></sup></p>
+        <p>Certified to <strong>IEC 61526:2024</strong>, it measures H<sub>p</sub>(10) for both continuous and pulsed X-ray/gamma fields across 20 keV to 10 MeV. Weighing just 90 g with IP65 sealing and 1 m concrete drop resistance, it operates for ~500 hours on a single AAA battery, stores 7,500 historical events, and connects via USB-C with audible, LED, and vibration alarms.<sup class="ref"><a href="https://emin.asia/polimasterpolisimeter-erb-polimaster-polisimeter-erb-electronic-personal-dosimeter-0-05-usv-20-sv-x-ray-and-gamma-227058/pr.html" target="_blank" rel="noopener">[9]</a></sup></p>
+        <div class="upd">
+            <b>Documentation &amp; Dealers:</b>
+            <a href="https://polimaster.com/products/dosimeters/polisimeter-erb/" target="_blank" rel="noopener">Polimaster Product Page</a> ·
+            <a href="https://polimaster.com/products/dosimeters/polisimeter-erb/" target="_blank" rel="noopener">Polimaster Global Datasheet</a> ·
+            <a href="https://inmed.com.au/product/polisimeter-erb-electronic-personal-dosimeter/" target="_blank" rel="noopener">Technical Specification Sheet</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> GM tube</span>
+            <span><span class="spec-label">Best for:</span> First responders, customs/border control, nuclear facilities</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://polimaster.com/eu/" target="_blank" rel="noopener">polimaster.com/eu</a>, authorized industrial distributors</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>Mirion DMC 3000 <span class="flag-badge">🇺🇸🇫🇷 USA / France</span></h3>
+        <div class="price-tag">$666 – $782</div>
+        <p>The <strong>Mirion DMC 3000</strong> is an industry-benchmark electronic personal dosimeter deployed across nuclear power plants, defense agencies, and hospitals worldwide. Using a multi-diode <strong>semiconductor sensor</strong>, it accurately measures X-ray and gamma H<sub>p</sub>(10) dose and dose rate with loud audible alarms, ultra-bright LEDs, and tactile vibration.<sup class="ref"><a href="https://assets-mirion.mirion.com/prod-20220822/cms4_mirion/files/pdf/spec-sheets/dmc-3000-personal-electronic-dosimeter-data-sheet.pdf" target="_blank" rel="noopener">[10]</a></sup></p>
+        <p>Standout engineering features include up to <strong>3,000 hours of continuous operation</strong> (about 12 months of typical use per the datasheet) on one standard AAA battery, IP67 immersion sealing, 1.5 m drop survival, and clip-on hardware expansion modules for <strong>beta (H<sub>p</sub>(0.07))</strong>, <strong>neutron</strong>, and wireless telemetry.<sup class="ref"><a href="https://www.cbrnetechindex.com/Print/7912/mirion-technologies/dmc-3000" target="_blank" rel="noopener">[11]</a></sup></p>
+        <div class="upd">
+            <b>Documentation &amp; Pricing:</b>
+            <a href="https://assets-mirion.mirion.com/prod-20220822/cms4_mirion/files/pdf/spec-sheets/dmc-3000-personal-electronic-dosimeter-data-sheet.pdf" target="_blank" rel="noopener">Mirion Official Datasheet (PDF)</a> ·
+            <a href="https://farrwest.com/product/dmc-3000-electronic-dosimeter/" target="_blank" rel="noopener">FarrWest Distributor Listing</a> ·
+            <a href="https://www.nuclear-power.com/nuclear-engineering/radiation-dosimetry/radiation-dosimeter/epd-electronic-personal-dosimeter/dmc-3000-dosimeter/" target="_blank" rel="noopener">Nuclear-Power.com Technical Overview</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> Silicon PIN semiconductor diode</span>
+            <span><span class="spec-label">Best for:</span> Occupational nuclear dosimetry, enterprise telemetry</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://farrwest.com" target="_blank" rel="noopener">FarrWest</a>, Mirion partners</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>Thermo Scientific EPD TruDose <span class="flag-badge">🇺🇸 USA</span></h3>
+        <div class="price-tag">$949 – $1,300+</div>
+        <p>The <strong>EPD TruDose</strong> is Thermo Fisher Scientific's flagship semiconductor personal dosimeter, engineered for hospitals, linear accelerator facilities, and nuclear utilities. Available in three dedicated configurations—<strong>TruDose G</strong> (gamma/X-ray), <strong>TruDose BG</strong> (beta/gamma), and <strong>TruDose NG</strong> (neutron/gamma)—it delivers H<sub>p</sub>(10) readings, plus H<sub>p</sub>(0.07) in the beta-capable BG version.<sup class="ref"><a href="https://documents.thermofisher.com/TFS-Assets/CAD/Datasheets/epd-trudose-specifications.pdf" target="_blank" rel="noopener">[12]</a></sup></p>
+        <p>Powered by a single AA cell, it features a high-contrast backlit LCD, BLE and IR data interfaces, IP67 sealing (G/NG models; IP65 for BG), and dose ranges specified to IEC 61526 Ed. 3.<sup class="ref"><a href="https://farrwest.com/product/epd-trudose/" target="_blank" rel="noopener">[13]</a></sup></p>
+        <div class="upd">
+            <b>Documentation &amp; Pricing:</b>
+            <a href="https://documents.thermofisher.com/TFS-Assets/CAD/Datasheets/epd-trudose-specifications.pdf" target="_blank" rel="noopener">Thermo Fisher Specifications (PDF)</a> ·
+            <a href="https://farrwest.com/product/epd-trudose/" target="_blank" rel="noopener">FarrWest Pricing &amp; Options</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> Multi-element silicon diode array</span>
+            <span><span class="spec-label">Best for:</span> Medical physics, interventional radiology, nuclear power</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://farrwest.com" target="_blank" rel="noopener">FarrWest</a>, Thermo Fisher distributors</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>ECOTEST EPD-27 (DoseG &amp; DoseGX) <span class="flag-badge">🇺🇦 Ukraine</span></h3>
+        <div class="price-tag">~€500 – €700 (indicative distributor quote)</div>
+        <p>Developed by Ukrainian radiation instrumentation specialist ECOTEST, the <strong>EPD-27</strong> utilizes a compact <strong>scintillator coupled to a Silicon Photomultiplier (SiPM)</strong> rather than a conventional GM tube. This solid-state optical design provides rapid statistical convergence in low-dose fields while maintaining an upper measurement ceiling of <strong>10 Sv/h</strong>.<sup class="ref"><a href="https://ecotestgroup.com/product/doseg-dosegx/" target="_blank" rel="noopener">[14]</a></sup></p>
+        <p>Two versions are produced: <strong>DoseG</strong> (50 keV – 10 MeV gamma) and <strong>DoseGX</strong> (12 keV – 10 MeV soft X-ray and gamma). Housed in a glass-filled shock-resistant IP67 casing (110 g, 170-hour Li-polymer runtime), it complies with IEC 61526 and logs dose history via infrared interface.<sup class="ref"><a href="https://ecotestgroup.com/wp-content/uploads/2026/01/doseg-i-dosegx-operating-manual-10.07.2025.pdf" target="_blank" rel="noopener">[15]</a></sup></p>
+        <div class="upd">
+            <b>Documentation &amp; Manuals:</b>
+            <a href="https://ecotestgroup.com/product/doseg-dosegx/" target="_blank" rel="noopener">ECOTEST Official Product Page</a> ·
+            <a href="https://ecotestgroup.com/wp-content/uploads/2026/01/doseg-i-dosegx-operating-manual-10.07.2025.pdf" target="_blank" rel="noopener">EPD-27 Operating Manual, 2025 (PDF)</a> ·
+            <a href="https://ecotestgroup.com/wp-content/uploads/2022/01/EDP-27-na-obidva__OM_po-Sert_V_F_parni.pdf" target="_blank" rel="noopener">Operating Manual (PDF)</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> Scintillator + SiPM</span>
+            <span><span class="spec-label">Best for:</span> Civil defense, emergency teams, medical X-ray staff (DoseGX)</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://ecotestgroup.com" target="_blank" rel="noopener">ecotestgroup.com</a>, Baltic/EU safety suppliers</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>Better Geiger S-2L <span class="flag-badge">🇺🇸 USA</span></h3>
+        <div class="price-tag">from $199 (manufacturer page; S2L orders ship in early January)</div>
+        <p>Made by the Colorado company 136 Technology, LLC (the manual does not say where units are assembled), the <strong>Better Geiger S-2L</strong> bridges the gap between inexpensive GM tubes and costly spectrometers. It uses a <strong>solid scintillator sensor</strong> with automatic energy and temperature compensation (minimum energy 50 keV, uncertainty ±30% above 100 keV). It shows NORMAL (0–1 μSv/h), HIGH (1–10 μSv/h) and DANGER (&gt;10 μSv/h) levels and measures up to <strong>10,000 μSv/h (10 mSv/h)</strong> at 662 keV.<sup class="ref"><a href="https://static1.squarespace.com/static/60391828ec57d948df7441dc/t/6761d629cb53b50535ca7fbe/1734465065995/User_Manual_S2_and_S2L_V1.pdf" target="_blank" rel="noopener">[22]</a></sup></p>
+        <p>Powered by two AA batteries (over 50 h in normal mode, over 95 h in dark mode) with a rubber shock protector included, it has a small display, a switchable click sound and an all-time dose mode; the manual does not mention data logging.<sup class="ref"><a href="https://www.bettergeiger.com/product-list/p/better-geiger-radiation-detector-h4677" target="_blank" rel="noopener">[23]</a></sup></p>
+        <div class="upd">
+            <b>Links &amp; Reviews:</b>
+            <a href="https://www.bettergeiger.com" target="_blank" rel="noopener">Better Geiger Official Store</a> ·
+            <a href="https://static1.squarespace.com/static/60391828ec57d948df7441dc/t/6761d629cb53b50535ca7fbe/1734465065995/User_Manual_S2_and_S2L_V1.pdf" target="_blank" rel="noopener">S2/S2L User Manual (PDF)</a> · <a href="https://www.nuclearready.com/guides/best-geiger-counter-civilians/" target="_blank" rel="noopener">2026 Civilian Detector Comparison</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> Solid scintillator (non-spectroscopic)</span>
+            <span><span class="spec-label">Best for:</span> Emergency preparedness, AA-battery reliability, simple dose-rate levels</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://www.bettergeiger.com" target="_blank" rel="noopener">bettergeiger.com</a>, Amazon US</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>GQ GMC-500+ &amp; GQ GMC-600+ <span class="flag-badge">🇺🇸 USA (design only)</span></h3>
+        <div class="price-tag">GMC-500+: $128 – $160 · GMC-600+: $330 – $368</div>
+        <p>GQ Electronics offers two distinct Geiger–Müller instruments for enthusiasts, educators, and hobbyists. The <strong>GMC-500+</strong> pairs <strong>dual GM tubes</strong> (an M4011 tube for background sensitivity and a miniature SI-3BG tube for high fields up to a rated 42,500 μSv/h) to detect beta, gamma, and X-rays with built-in flash data logging.<sup class="ref"><a href="https://www.gqelectronicsllc.com/comersus/store/comersus_viewItem.asp?idProduct=5631" target="_blank" rel="noopener">[18]</a></sup></p>
+        <p>For users needing <strong>alpha particle detection</strong> (e.g., checking antique uranium glass, minerals, or surface contamination), the <strong>GMC-600+</strong> incorporates a large <strong>LND 7317 mica-window pancake GM tube</strong>.<sup class="ref"><a href="https://www.newegg.com/p/2A7-013N-00008" target="_blank" rel="noopener">[19]</a></sup></p>
+        <div class="upd">
+            <b>Technical Note:</b> GQ describes both as USA-designed (Seattle); the manufacturing location is not stated.  Neither model is energy-compensated, so μSv/h readings on low-energy gamma/beta sources are approximate; high-range linearity on the GMC-500+ is rated by the manufacturer rather than accredited lab-certified.
+            <a href="https://www.gqelectronicsllc.com/comersus/store/comersus_viewItem.asp?idProduct=5631" target="_blank" rel="noopener">GMC-500+ Specs</a> ·
+            <a href="https://www.newegg.com/p/2A7-013N-00008" target="_blank" rel="noopener">GMC-600+ Specs</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> Dual GM tubes (500+) / LND 7317 Pancake GM (600+)</span>
+            <span><span class="spec-label">Best for:</span> Education, antique/mineral hunting (600+), PC data logging</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://www.gqelectronicsllc.com" target="_blank" rel="noopener">GQ Electronics</a>, Amazon, eBay</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>Mazur PRM-9000 <span class="flag-badge">🇺🇸 USA</span></h3>
+        <div class="price-tag">$369 – $669 (varies by seller)</div>
+        <p>Built in the USA around a large <strong>LND 7317 pancake GM tube</strong> (45 mm / 1.75 in mica window), the <strong>Mazur PRM-9000</strong> is a calibrated handheld survey meter capable of detecting alpha, beta, gamma, and X-ray radiation. It runs on a 9 V battery (one retailer quotes about 3 years in always-on mode). Calibration is not described on the retailer page, so ask the seller for a calibration certificate.<sup class="ref"><a href="https://www.mineralab.com/PRM9000/" target="_blank" rel="noopener">[24]</a></sup></p>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> LND 7317 halogen-quenched pancake GM</span>
+            <span><span class="spec-label">Best for:</span> Surface contamination sweeps (α/β/γ), lab &amp; hazmat checks</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://mazurinstruments.com" target="_blank" rel="noopener">mazurinstruments.com</a>, Amazon</span>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <h3>NukAlert <span class="flag-badge">🇺🇸 USA</span></h3>
+        <div class="price-tag">$154 – $180</div>
+        <p>The <strong>NukAlert</strong> is a specialized <strong>always-on keychain fallout alarm</strong> rather than a numeric survey meter. Internally, it uses a <strong>cadmium sulfide (CdS) photoresistor paired with a rare-earth phosphor scintillator</strong>—an EMP-resistant solid-state design with a 10+ year battery life that requires zero user maintenance.<sup class="ref"><a href="https://www.nukalert.com/index_a.html" target="_blank" rel="noopener">[20]</a></sup></p>
+        <p><strong>Crucial limitation:</strong> NukAlert does not measure normal background radiation; its audible chirp begins at <strong>100 mR/h (~1 mSv/h)</strong>—roughly 5,000–10,000× above normal background—and escalates through 10 alarm levels up to 50 R/h (500 mSv/h). It is strictly an emergency shelter-in-place warning device.<sup class="ref"><a href="https://www.nukalert.com/index_a.html" target="_blank" rel="noopener">[21]</a></sup></p>
+        <div class="upd">
+            <b>Documentation:</b>
+            <a href="https://www.nukalert.com/index_a.html" target="_blank" rel="noopener">NukAlert Official Specifications</a> ·
+            <a href="https://www.nukalert.com/index_a.html" target="_blank" rel="noopener">NukAlert Technical Brief (linked from the same page)</a>
+        </div>
+        <div class="spec-row">
+            <span><span class="spec-label">Detector:</span> CdS photoresistor + phosphor scintillator</span>
+            <span><span class="spec-label">Best for:</span> Zero-maintenance keychain/go-bag emergency warning</span>
+            <span><span class="spec-label">Buy:</span> <a href="https://www.nukalert.com" target="_blank" rel="noopener">nukalert.com</a>, Amazon, Walmart</span>
+        </div>
+    </div>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 6. WHERE TO BUY -->
+    <h2 id="where-to-buy">6. Where to Buy — Regional Platforms &amp; Channels</h2>
+    <p>Purchasing channels depend on whether you are buying an enthusiast/consumer instrument or a regulated occupational dosimeter requiring factory calibration certificates.</p>
+
+    <h3>European Union (including Baltic States &amp; Central Europe)</h3>
+    <ul>
+        <li><strong>Polimaster (Lithuania):</strong> Order from Polimaster Europe UAB via <a href="https://polimaster.com/eu/" target="_blank" rel="noopener">polimaster.com/eu</a> (commercial quote). Ask in the quote about calibration certificates and warranty service; sales are screened under EU, US and UN sanctions.</li>
+        <li><strong>Radiacode (Cyprus):</strong> Direct shipping across the EU from <a href="https://radiacode.com/products?lang=en" target="_blank" rel="noopener">radiacode.com</a> (check VAT and shipping at checkout), as well as regional <a href="https://www.amazon.de" target="_blank" rel="noopener">Amazon.de</a> / <a href="https://www.amazon.fr" target="_blank" rel="noopener">Amazon.fr</a> storefronts.</li>
+        <li><strong>ECOTEST (Ukraine):</strong> Direct export quotes via <a href="https://ecotestgroup.com" target="_blank" rel="noopener">ecotestgroup.com</a> or authorized Baltic and Central European industrial safety distributors (ask ECOTEST for the nearest dealer).</li>
+        <li><strong>Mirion / Thermo Scientific:</strong> Procured via authorized European radiological instrumentation partners listed on the Mirion and Thermo Fisher websites.</li>
+        <li><strong>GQ Electronics &amp; Enthusiast Gear:</strong> Available via <a href="https://www.idealo.de" target="_blank" rel="noopener">Idealo</a> price comparison, Amazon EU marketplaces, and eBay EU sellers.</li>
+    </ul>
+
+    <h3>North America (USA &amp; Canada)</h3>
+    <ul>
+        <li><strong>Professional Dosimeters (Mirion, Thermo, Polimaster):</strong> <a href="https://farrwest.com" target="_blank" rel="noopener">FarrWest Environmental Supply</a> is a major stocking distributor offering new units, beta/neutron modules, and accredited calibration services.</li>
+        <li><strong>US Consumer &amp; Lab Brands (Better Geiger, Mazur, GQ, NukAlert):</strong> Direct from <a href="https://www.bettergeiger.com" target="_blank" rel="noopener">BetterGeiger.com</a>, <a href="https://mazurinstruments.com" target="_blank" rel="noopener">MazurInstruments.com</a>, <a href="https://www.gqelectronicsllc.com" target="_blank" rel="noopener">GQ Electronics</a>, <a href="https://www.amazon.com" target="_blank" rel="noopener">Amazon.com</a>, and <a href="https://www.walmart.com" target="_blank" rel="noopener">Walmart.com</a>.</li>
+        <li><strong>Radiacode:</strong> Fulfilled in North America via Amazon US and direct express shipping from <a href="https://radiacode.com" target="_blank" rel="noopener">radiacode.com</a>.</li>
+    </ul>
+
+    <h3>Global Marketplaces &amp; Procurement Tips</h3>
+    <ul>
+        <li><strong>Amazon (US / DE / UK / JP):</strong> Fastest consumer fulfillment and straightforward return policies for Radiacode, GQ, Mazur, Better Geiger, and NukAlert.</li>
+        <li><strong>eBay:</strong> Useful for secondary-market professional dosimeters (e.g., pre-owned Mirion DMC 3000 units), though buyers must verify battery compartment integrity and recalibration status.</li>
+        <li><strong>Specialist Calibration Labs:</strong> For workplace compliance, always order through an authorized distributor that provides a fresh NIST- or ISO/IEC 17025-traceable calibration certificate dated within 12 months.</li>
+    </ul>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 7. SELECTION GUIDE -->
+    <h2 id="selection">7. Quick Selection Guide by Use Case</h2>
+    <ul>
+        <li><strong>Best Overall Pocket Spectrometer &amp; Isotope Identifier:</strong> <a href="#detailed">Radiacode 103</a> ($319) or <a href="#detailed">Radiacode 110</a> ($399) — real-time nuclide identification, GPS mapping, and high sensitivity.</li>
+        <li><strong>Best High-Resolution Spectrometry in a Pocket Format:</strong> <a href="#detailed">Radiacode 103G</a> ($599) — GAGG(Ce) crystal with 7.4% FWHM resolution.</li>
+        <li><strong>Best EU-Supplied Occupational High-Range Dosimeter:</strong> <a href="#detailed">Polimaster PoliSimeter ERB</a> (~$1,234) — 20 Sv ceiling, IEC 61526:2024 compliance, Lithuanian EU support.</li>
+        <li><strong>Best Enterprise Nuclear Industry Wearable:</strong> <a href="#detailed">Mirion DMC 3000</a> ($666–$782) — 3,000-hour AAA battery life and modular beta/neutron add-ons.</li>
+        <li><strong>Best Scintillator-SiPM Occupational Dosimeter:</strong> <a href="#detailed">ECOTEST EPD-27 DoseGX</a> (~€500–€700) — fast low-dose response down to 12 keV soft X-rays with a 10 Sv/h upper limit.</li>
+        <li><strong>Best Alpha/Beta/Gamma Surface Contamination Meter:</strong> <a href="#detailed">Mazur PRM-9000</a> ($369+) or <a href="#detailed">GQ GMC-600+</a> ($330–$368) — large LND 7317 mica-window pancake sensor.</li>
+        <li><strong>Best Civilian Emergency Preparedness &amp; AA-Battery Reliability:</strong> <a href="#detailed">Better Geiger S-2L</a> (from $199) or <a href="#detailed">Radiacode Zero</a> ($299).</li>
+        <li><strong>Best Zero-Maintenance Keychain Fallout Alarm:</strong> <a href="#detailed">NukAlert</a> ($154–$180) — 10-year battery, EMP-tolerant CdS + phosphor sensor.</li>
+    </ul>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 8. READING -->
+    <h2 id="reading">8. Books, Standards, Research Articles &amp; Reviews</h2>
+
+    <h3>Foundational Textbooks</h3>
+    <ul>
+        <li><a href="https://www.wiley.com/en-us/Radiation+Detection+and+Measurement%2C+4th+Edition-p-9780470131480" target="_blank" rel="noopener">Glenn F. Knoll, <em>Radiation Detection and Measurement</em>, 4th Edition (Wiley)</a> — the definitive engineering reference on gas-filled detectors, scintillators, semiconductors, and pulse processing.</li>
+        <li><a href="https://www.routledge.com/Measurement-and-Detection-of-Radiation/Tsoulfanidis-Landsberger/p/book/9780367434014" target="_blank" rel="noopener">Nicholas Tsoulfanidis &amp; Sheldon Landsberger, <em>Measurement and Detection of Radiation</em>, 5th Edition (CRC Press)</a> — comprehensive textbook covering counting statistics, dosimetry, and gamma-ray spectroscopy.</li>
+        <li><a href="https://link.springer.com/doi/10.1007/978-3-642-57920-2" target="_blank" rel="noopener">William R. Leo, <em>Techniques for Nuclear and Particle Physics Experiments</em>, 2nd Edition (Springer)</a> — practical laboratory guide to detector electronics, photomultipliers, and signal conditioning.</li>
+    </ul>
+
+    <h3>International Standards &amp; Free Technical Manuals</h3>
+    <ul>
+        <li><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PRTM-1r1_web.pdf" target="_blank" rel="noopener">IAEA PRTM-1: <em>Workplace Monitoring for Radiation and Contamination</em></a> — free IAEA manual explaining GM tubes, scintillators, and ionization chambers.</li>
+        <li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-2r1_web.pdf" target="_blank" rel="noopener">IAEA PRTM-2: <em>Individual Monitoring</em></a> — free IAEA guide to active electronic and passive personal dosimeters.</li>
+        <li><a href="https://www-pub.iaea.org/mtcd/publications/pdf/pub1785_web.pdf" target="_blank" rel="noopener">IAEA Safety Guide GSG-7: <em>Occupational Radiation Protection</em></a> — international framework for dose limits and worker monitoring.</li>
+        <li><a href="https://eur-lex.europa.eu/eli/dir/2013/59/oj/eng" target="_blank" rel="noopener">EU Council Directive 2013/59/Euratom</a> — legally binding European Basic Safety Standards for ionizing radiation protection.</li>
+        <li><a href="https://webstore.iec.ch/en/publication/66825" target="_blank" rel="noopener">IEC 61526:2024 Standard</a> — international performance standard for measurement of personal dose equivalents H<sub>p</sub>(10) and H<sub>p</sub>(0.07) for X, gamma, neutron, and beta radiations.</li>
+    </ul>
+
+    <h3>Peer-Reviewed Research Articles</h3>
+    <ul>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/42695800/" target="_blank" rel="noopener">D. Al-Azmi, "Evaluation of a Low-Cost Compact Pocket Dosimeter/Spectrometer," <em>Health Physics</em> (2026)</a> — experimental characterization of pocket GAGG(Ce) spectroscopic instrumentation.</li>
+        <li><a href="https://www.mdpi.com/1424-8220/21/4/1051" target="_blank" rel="noopener">"State-of-the-Art Mobile Radiation Detection Systems," <em>Sensors</em> (2021)</a> — peer-reviewed survey of portable SiPM scintillators and networked mobile radiation mapping.</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6567371/" target="_blank" rel="noopener">"Photonic Devices Used for Dosimetry in Medical Radiation," PMC review</a> — review of silicon photodiodes, SiPMs, and optical dosimetric sensors.</li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5855489/" target="_blank" rel="noopener">"Ionizing Radiation Measurement Solution in a Hospital Environment," PMC</a> — comparative evaluation of active personal dosimeters vs. area survey meters.</li>
+    </ul>
+
+    <h3>Independent Hands-On Reviews &amp; Technical Briefs</h3>
+    <ul>
+        <li><a href="https://science20.com/tommaso_dorigo/your_portable_radiation_spectrometer_the_wondrous_radiacode_103-257116" target="_blank" rel="noopener">Tommaso Dorigo (particle physicist): Radiacode 103 Hands-On Evaluation</a> — spectroscopic resolution and isotope identification tests.</li>
+        <li><a href="https://science20.com/a_quantum_diaries_survivor/20261016/more_on_radiacode_110-300144" target="_blank" rel="noopener">Radiacode 110 vs. 103 Sensitivity Benchmarks (October 2026)</a> — quantitative comparison of crystal volume and count-rate sensitivity.</li>
+        <li><a href="https://www.nuclearready.com/guides/best-geiger-counter-civilians/" target="_blank" rel="noopener">Civilian Geiger Counter &amp; Scintillator Guide (2026)</a> — side-by-side comparison of Better Geiger S-2, Mazur PRM-9000, and GQ models.</li>
+        <li><a href="https://www.nukalert.com/index_a.html" target="_blank" rel="noopener">NukAlert Technical Design Brief</a> — detailed explanation of CdS photoresistor + phosphor scintillation physics.</li>
+    </ul>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <!-- 9. VERIFICATION LOG -->
+    <h2 id="verification">9. Data Verification &amp; Audit Notes</h2>
+    <ul>
+        <li><strong>Russian instruments removed:</strong> All references to Russian-manufactured dosimeters (Quarta-Rad RADEX ONE and RADEX RD1503+) were removed from the comparison table, product cards, selection guide, and review links.</li>
+        <li><strong>Sensor architectures verified:</strong> Confirmed that <em>NukAlert</em> operates via a CdS photoresistor + phosphor scintillator (not a GM tube); <em>Polimaster PoliSimeter ERB</em> utilizes an energy-compensated Geiger–Müller tube; and <em>Mirion DMC 3000</em> uses a silicon diode with 3,000-hour continuous AAA battery life.</li>
+        <li><strong>2026 product line expansions added:</strong> Incorporated current specifications and pricing for the full <em>Radiacode</em> lineup (102, 103, 103G, 110, and the 2026 plastic-scintillator <em>Zero</em>), alongside US-built alternatives (<em>Better Geiger S-2L</em>, <em>GQ GMC-600+</em>, and <em>Mazur PRM-9000</em>).</li>
+        <li><strong>EU origin:</strong> <em>Polimaster Europe UAB</em> is registered in the Vilnius district (<a href="https://polimaster.com/eu/" target="_blank" rel="noopener">polimaster.com/eu</a>); <em>Radiacode</em> states “Made in EU” (Limassol, Cyprus; <a href="https://radiacode.com" target="_blank" rel="noopener">radiacode.com</a>).</li>
+        <li><strong>Corrections in this revision:</strong> raw LaTeX codes replaced by normal formatting; Better Geiger S2L range (10 mSv/h), battery life, price (from $199) and sensor description taken from its manual; Radiacode Zero price set to $299; Polimaster price based on the single listing seen ($1,234); Mazur calibration and price claims softened; wrong IEC 61526 and Leo book links fixed; unverified dealer (Saugus Pasaulis), brochure and shop links removed or replaced.</li>
+        <li><strong>Not confirmed:</strong> where GQ, Better Geiger, Mazur and Polimaster units are physically manufactured; ECOTEST price and Baltic dealers; Polimaster calibration service; Mazur calibration procedure.</li>
+        <li><strong>Additional sources:</strong> <a href="https://static1.squarespace.com/static/60391828ec57d948df7441dc/t/6761d629cb53b50535ca7fbe/1734465065995/User_Manual_S2_and_S2L_V1.pdf" target="_blank" rel="noopener">[22] Better Geiger S2/S2L manual</a> · <a href="https://www.bettergeiger.com/product-list/p/better-geiger-radiation-detector-h4677" target="_blank" rel="noopener">[23] S2L page</a> · <a href="https://www.mineralab.com/PRM9000/" target="_blank" rel="noopener">[24] PRM-9000 retailer page</a> · <a href="https://www.newegg.com/p/2A7-013N-00008" target="_blank" rel="noopener">GMC-600+ listing</a>.</li>
+    </ul>
+    <a href="#top" class="back-to-top">🚩 Back to top</a>
+
+    <p style="margin-top:2.8rem;font-size:0.82rem;color:#64748b;border-top:1px solid #e2e8f0;padding-top:1.4rem">
+        <strong>Disclaimer:</strong> Indicative prices and technical specifications were checked in December 2026 where sources were available and remain subject to manufacturer updates, regional taxes, and calibration options. Always verify current datasheets and export/import terms with an authorized distributor prior to procurement.
+    </p>
+</div>
+
+<a href="#top" class="float-top" aria-label="Back to top">🚩 Top</a>
+</body>
+</html>
+
