@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-13" />
+  <title>Hubbard Models with On-Site and Nearest-Neighbour Interactions</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light}
+  html{background:#fbfbf8;scroll-behavior:smooth}
+  body{max-width:820px;margin:0 auto;padding:32px 18px 80px;color:#1d2330;font:17px/1.65 Georgia,serif}
+  h1,h2,.title{font-family:system-ui,sans-serif;color:#14365c;line-height:1.25}
+  h1{font-size:1.4em;margin-top:2em;border-bottom:1px solid #d5dbe3;padding-bottom:.2em}h2{font-size:1.13em}
+  .title{font-size:1.9em;margin:0}.subtitle{font-size:1.1em;color:#47566b}.date{color:#6a7688}
+  a{color:#0b5cad}
+  #TOC{background:#f0f4f9;border-radius:8px;padding:6px 18px;font-family:system-ui,sans-serif;font-size:.93em}
+  table{border-collapse:collapse;width:100%;font-size:.93em;display:block;overflow-x:auto;margin:1em 0}
+  th,td{border:1px solid #ccd4de;padding:7px 10px;text-align:left;vertical-align:top}th{background:#eaf0f7}
+  math[display=block]{display:block;overflow-x:auto;overflow-y:hidden;padding:8px 0}
+  .refs li{margin:.55em 0;overflow-wrap:anywhere;scroll-margin-top:20px}
+  .refs li:target,.c:target{background:#fff0a8}
+  .c{scroll-margin-top:90px}.back{text-decoration:none;margin-left:4px;white-space:nowrap}
+  #top{position:fixed;right:14px;bottom:14px;background:#fff;border:1px solid #ccd4de;border-radius:6px;padding:4px 10px;text-decoration:none;font-family:system-ui}
+  </style>
+  <style>
+  html{background:#fbfbf8!important;color:#202938}
+  body{max-width:900px!important;font-size:17px!important;line-height:1.72!important}
+  a{color:#075ca8!important;text-decoration-thickness:1px;text-underline-offset:2px}
+  a:hover{color:#003d75!important}
+  .flag-nav{position:fixed;z-index:20;right:12px;bottom:12px;display:flex;gap:7px;
+    align-items:center;background:rgba(255,255,255,.96);border:1px solid #cbd5e1;
+    border-radius:9px;padding:7px 10px;box-shadow:0 2px 10px rgba(20,40,70,.10);
+    font:14px/1.2 system-ui,sans-serif}
+  .flag-nav a{white-space:nowrap;text-decoration:none;font-weight:600}
+  .section-note{background:#f1f6fb;border-left:4px solid #6c91b8;padding:12px 16px;margin:18px 0}
+  .equation-box{background:#f7f9fc;border:1px solid #dbe3ec;border-radius:8px;padding:12px 16px;overflow-x:auto}
+  .small{font-size:.92em;color:#536174}
+  .phase-table td:first-child{font-weight:600}
+  .refs li{padding-left:2px}
+  @media(max-width:600px){body{padding:18px 14px 90px!important;font-size:16px!important}
+    .flag-nav{left:10px;right:10px;justify-content:center}}
+  </style>
+</head>
+<body>
+<nav class="flag-nav" aria-label="Return navigation">
+  <a href="#title-block-header" title="Return to top">🇬🇧 Top</a>
+  <a href="#TOC" title="Return to table of contents">🇱🇹 Contents</a>
+  <a href="#references" title="Return to references">🇪🇺 Sources</a>
+</nav>
+<a id="top" href="#title-block-header">↑ Contents</a>
+<header id="title-block-header">
+<h1 class="title">Hubbard Models with On-Site and Nearest-Neighbour
+Interactions</h1>
+<p class="subtitle">Exact results in one dimension, approximations in
+two: charge order, antiferromagnetic Mott state and
+superconductivity</p>
+<p class="date">13 December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#model" id="toc-model">1. Model</a></li>
+<li><a href="#one-dimension-v0-exact-solution"
+id="toc-one-dimension-v0-exact-solution">2. One dimension,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>:
+exact solution</a>
+<ul>
+<li><a href="#bethe-ansatz" id="toc-bethe-ansatz">2.1 Bethe
+ansatz</a></li>
+<li><a
+href="#repulsion-u0-mott-state-with-antiferromagnetic-correlations"
+id="toc-repulsion-u0-mott-state-with-antiferromagnetic-correlations">2.2
+Repulsion,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>:
+Mott state with antiferromagnetic correlations</a></li>
+<li><a href="#attraction-u0-superconducting-correlations"
+id="toc-attraction-u0-superconducting-correlations">2.3 Attraction,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&lt;0</annotation></semantics></math>:
+superconducting correlations</a></li>
+</ul></li>
+<li><a href="#one-dimension-with-nearest-neighbour-v"
+id="toc-one-dimension-with-nearest-neighbour-v">3. One dimension with
+nearest-neighbour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></a>
+<ul>
+<li><a href="#exact-atomic-limit-t0-n1"
+id="toc-exact-atomic-limit-t0-n1">3.1 Exact atomic limit,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math></a></li>
+<li><a href="#repulsion-mott-bond-order-and-cdw-phases"
+id="toc-repulsion-mott-bond-order-and-cdw-phases">3.2 Repulsion: Mott,
+bond-order and CDW phases</a></li>
+<li><a href="#attraction-with-v" id="toc-attraction-with-v">3.3
+Attraction with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></a></li>
+<li><a href="#weak-coupling-away-from-half-filling"
+id="toc-weak-coupling-away-from-half-filling">3.4 Weak coupling away
+from half filling</a></li>
+</ul></li>
+<li><a href="#two-dimensions-approximations"
+id="toc-two-dimensions-approximations">4. Two dimensions:
+approximations</a>
+<ul>
+<li><a href="#half-filling-mean-field-hartree"
+id="toc-half-filling-mean-field-hartree">4.1 Half filling: mean field
+(Hartree)</a></li>
+<li><a href="#repulsion-antiferromagnetic-mott-state"
+id="toc-repulsion-antiferromagnetic-mott-state">4.2 Repulsion:
+antiferromagnetic Mott state</a></li>
+<li><a href="#attraction-superconductivity"
+id="toc-attraction-superconductivity">4.3 Attraction:
+superconductivity</a></li>
+<li><a href="#superconductivity-with-on-site-repulsion"
+id="toc-superconductivity-with-on-site-repulsion">4.4 Superconductivity
+with on-site repulsion</a></li>
+</ul></li>
+<li><a href="#summary-of-conditions" id="toc-summary-of-conditions">5.
+Summary of conditions</a></li>
+<li><a href="#numerical-checks-made-for-this-article"
+id="toc-numerical-checks-made-for-this-article">6. Numerical checks made
+for this article</a></li>
+<li><a href="#two-dimensional-phase-structure">7. Two-dimensional phase structure beyond the simplest mean field</a></li>
+<li><a href="#finite-temperature-and-dimensionality">8. Finite temperature, dimensionality and order</a></li>
+<li><a href="#numerical-methods-and-benchmarking">9. Numerical methods and benchmarking</a></li>
+<li><a href="#cold-atoms-and-experimental-realizations">10. Cold atoms and experimental realizations</a></li>
+<li><a href="#research-frontiers-2024-2026">11. Research developments, 2024–2026</a></li>
+<li><a href="#practical-phase-identification">12. Practical phase-identification guide</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</nav>
+<p><strong>Abstract.</strong> We collect ground-state results for the
+Hubbard model with on-site attraction or repulsion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and nearest-neighbour interaction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.
+Each statement is labelled <strong>exact</strong>,
+<strong>asymptotic</strong>, <strong>numerical</strong> or
+<strong>approximate</strong>. The on-site model is solvable by Bethe
+ansatz in one dimension; the extended model is not integrable, and
+neither is the generic two-dimensional model.</p>
+<h1 id="model">1. Model</h1>
+<p>The model <span
+class="cg">[<a class="c" id="cite-1-1" href="#ref-1">1</a>]</span> on a
+chain or square lattice is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo>−</mo><mi>t</mi><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>i</mi><mi>j</mi><mo stretchy="false" form="postfix">⟩</mo><mi>σ</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>c</mi><mrow><mi>i</mi><mi>σ</mi></mrow><mo>†</mo></msubsup><msub><mi>c</mi><mrow><mi>j</mi><mi>σ</mi></mrow></msub><mo>+</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">.</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>U</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>n</mi><mrow><mi>i</mi><mo>↑</mo></mrow></msub><msub><mi>n</mi><mrow><mi>i</mi><mo>↓</mo></mrow></msub><mo>+</mo><mi>V</mi><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>i</mi><mi>j</mi><mo stretchy="false" form="postfix">⟩</mo></mrow></munder><msub><mi>n</mi><mi>i</mi></msub><msub><mi>n</mi><mi>j</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">H=-t\sum_{\langle ij\rangle\sigma}\left(c^\dagger_{i\sigma}c_{j\sigma}+\mathrm{h.c.}\right)+U\sum_i n_{i\uparrow}n_{i\downarrow}+V\sum_{\langle ij\rangle}n_in_j ,</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z=2</annotation></semantics></math>
+(chain) or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">z=4</annotation></semantics></math>
+(square lattice) neighbours, and filling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">n=\langle n_i\rangle</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>
+is half filling).</p>
+<p>Three order parameters are used:</p>
+<ul>
+<li>charge density wave (CDW):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">W</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msup><mo stretchy="false" form="prefix">⟨</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">O_{\mathrm{CDW}}=\frac1N\sum_i(-1)^i\langle n_i\rangle</annotation></semantics></math>;</li>
+<li>antiferromagnetism (AF):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msup><mo stretchy="false" form="prefix">⟨</mo><msubsup><mi>S</mi><mi>i</mi><mi>z</mi></msubsup><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">m=\frac1N\sum_i(-1)^i\langle S^z_i\rangle</annotation></semantics></math>;</li>
+<li>on-site singlet superconductivity (SC):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>s</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">⟨</mo><msub><mi>c</mi><mrow><mi>i</mi><mo>↑</mo></mrow></msub><msub><mi>c</mi><mrow><mi>i</mi><mo>↓</mo></mrow></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\Delta_s=\frac1N\sum_i\langle c_{i\uparrow}c_{i\downarrow}\rangle</annotation></semantics></math>.</li>
+</ul>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>
+the particle–hole (Shiba) transformation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>i</mi><mo>↓</mo></mrow></msub><mo>→</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msup><msubsup><mi>c</mi><mrow><mi>i</mi><mo>↓</mo></mrow><mo>†</mo></msubsup></mrow><annotation encoding="application/x-tex">c_{i\downarrow}\to(-1)^ic^\dagger_{i\downarrow}</annotation></semantics></math>
+maps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>→</mo><mo>−</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">U\to-U</annotation></semantics></math>
+<span
+class="cg">[<a class="c" id="cite-2-1" href="#ref-2">2</a>]</span>. The
+spin
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">SU(2)</annotation></semantics></math>
+of the repulsive model becomes a charge (pseudospin)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">SU(2)</annotation></semantics></math>
+of the attractive one, so CDW and SC are exactly degenerate, mirroring
+the three components of AF. On a bipartite lattice with equal
+sublattices the half-filled repulsive ground state is a spin singlet
+<span
+class="cg">[<a class="c" id="cite-3-1" href="#ref-3">3</a>]</span>. Early studies on charge ordering, mixed-valence or disproportionated states, collective electronic excitations, and NQR/spectroscopic signatures in narrow-band and crystal-lattice models were developed by S. P. Ionov, G. V. Ionova, E. F. Makarov, A. T. Mailybaev, L. A. Manakova, G. K. Semin, and S. Robaszkiewicz <span class="cg">[<a class="c" id="cite-36-1" href="#ref-36">36</a>, <a class="c" id="cite-37-1" href="#ref-37">37</a>, <a class="c" id="cite-38-1" href="#ref-38">38</a>, <a class="c" id="cite-39-1" href="#ref-39">39</a>, <a class="c" id="cite-40-1" href="#ref-40">40</a>]</span>.</p>
+<h1 id="one-dimension-v0-exact-solution">2. One dimension,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>:
+exact solution</h1>
+<h2 id="bethe-ansatz">2.1 Bethe ansatz</h2>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+electrons,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+of them spin-down, on a ring of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+sites, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>U</mi><mi>/</mi><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">u=U/4t</annotation></semantics></math>,
+the Lieb–Wu equations <span
+class="cg">[<a class="c" id="cite-4-1" href="#ref-4">4</a>,
+<a class="c" id="cite-5-1" href="#ref-5">5</a>,
+<a class="c" id="cite-6-1" href="#ref-6">6</a>]</span> are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>k</mi><mi>j</mi></msub><mi>L</mi></mrow></msup><mo>=</mo><munderover><mo>∏</mo><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><mfrac><mrow><msub><mi>Λ</mi><mi>α</mi></msub><mo>−</mo><mo>sin</mo><msub><mi>k</mi><mi>j</mi></msub><mo>−</mo><mi>i</mi><mi>u</mi></mrow><mrow><msub><mi>Λ</mi><mi>α</mi></msub><mo>−</mo><mo>sin</mo><msub><mi>k</mi><mi>j</mi></msub><mo>+</mo><mi>i</mi><mi>u</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><msub><mi>Λ</mi><mi>α</mi></msub><mo>−</mo><mo>sin</mo><msub><mi>k</mi><mi>j</mi></msub><mo>−</mo><mi>i</mi><mi>u</mi></mrow><mrow><msub><mi>Λ</mi><mi>α</mi></msub><mo>−</mo><mo>sin</mo><msub><mi>k</mi><mi>j</mi></msub><mo>+</mo><mi>i</mi><mi>u</mi></mrow></mfrac><mo>=</mo><munderover><mo>∏</mo><mrow><mi>β</mi><mo>≠</mo><mi>α</mi></mrow><mi>M</mi></munderover><mfrac><mrow><msub><mi>Λ</mi><mi>α</mi></msub><mo>−</mo><msub><mi>Λ</mi><mi>β</mi></msub><mo>−</mo><mn>2</mn><mi>i</mi><mi>u</mi></mrow><mrow><msub><mi>Λ</mi><mi>α</mi></msub><mo>−</mo><msub><mi>Λ</mi><mi>β</mi></msub><mo>+</mo><mn>2</mn><mi>i</mi><mi>u</mi></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">e^{ik_jL}=\prod_{\alpha=1}^M\frac{\Lambda_\alpha-\sin k_j-iu}{\Lambda_\alpha-\sin k_j+iu},\qquad
+\prod_{j=1}^N\frac{\Lambda_\alpha-\sin k_j-iu}{\Lambda_\alpha-\sin k_j+iu}=\prod_{\beta\ne\alpha}^M\frac{\Lambda_\alpha-\Lambda_\beta-2iu}{\Lambda_\alpha-\Lambda_\beta+2iu},</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>t</mi><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo>cos</mo><msub><mi>k</mi><mi>j</mi></msub><mi>.</annotation><annotation encoding="application/x-tex">E=-2t\sum_{j=1}^N\cos k_j .</annotation></semantics></math></p>
+<h2 id="repulsion-u0-mott-state-with-antiferromagnetic-correlations">2.2
+Repulsion,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>:
+Mott state with antiferromagnetic correlations</h2>
+<p><strong>Exact</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>
+<span
+class="cg">[<a class="c" id="cite-4-2" href="#ref-4">4</a>]</span>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>E</mi><mn>0</mn></msub><mi>L</mi></mfrac><mo>=</mo><mo>−</mo><mn>4</mn><mi>t</mi><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><msub><mi>J</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>J</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>ω</mi></mrow><mrow><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>ω</mi><mi>U</mi><mi>/</mi><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Δ</mi><mi>c</mi></msub><mo>=</mo><mi>U</mi><mo>−</mo><mn>4</mn><mi>t</mi><mo>+</mo><mn>8</mn><mi>t</mi><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><msub><mi>J</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>ω</mi></mrow><mrow><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>ω</mi><mi>U</mi><mi>/</mi><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</annotation></semantics></math></p>
+<p><strong>Condition for the Mott state:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>
+and any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>.
+The charge gap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Δ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\Delta_c</annotation></semantics></math>
+is positive, the spin excitations are gapless. There is <strong>no
+long-range AF order</strong> in one dimension; staggered spin
+correlations decay as a power law,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">(-1)^r/r</annotation></semantics></math>
+up to a logarithm.</p>
+<h2 id="attraction-u0-superconducting-correlations">2.3 Attraction,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&lt;0</annotation></semantics></math>:
+superconducting correlations</h2>
+<p><strong>Exact.</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>L</mi><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>L</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">E_0(-|U|)/L=E_0(|U|)/L-|U|/2</annotation></semantics></math>,
+and the spin gap equals the repulsive charge gap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_c(|U|)</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&lt;1</annotation></semantics></math>
+and zero magnetisation, electrons form bound pairs whose density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma(\Lambda)</annotation></semantics></math>
+obeys, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">u=|U|/4t</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mo>−</mo><mi>i</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>Q</mi></mrow><mi>Q</mi></msubsup><mfrac><mrow><mn>2</mn><mi>u</mi><mspace width="0.167em"></mspace><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>Λ</mi><mi>′</mi></mrow><mrow><mn>4</mn><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mo>−</mo><mi>Λ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\sigma(\Lambda)=\frac1\pi\mathrm{Re}\frac{1}{\sqrt{1-(\Lambda-iu)^2}}-\frac1\pi\int_{-Q}^{Q}\frac{2u\,\sigma(\Lambda&#39;)\,d\Lambda&#39;}{4u^2+(\Lambda-\Lambda&#39;)^2},</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>Q</mi></mrow><mi>Q</mi></msubsup><mi>σ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>Λ</mi><mo>,</mo><mspace width="2.0em"></mspace><mfrac><msub><mi>E</mi><mn>0</mn></msub><mi>L</mi></mfrac><mo>=</mo><mo>−</mo><mn>4</mn><mi>t</mi><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>Q</mi></mrow><mi>Q</mi></msubsup><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mo>−</mo><mi>i</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>Λ</mi><mi>.</annotation></semantics></math></p>
+<p>The state is a Luther–Emery liquid <span
+class="cg">[<a class="c" id="cite-7-1" href="#ref-7">7</a>]</span>: spin
+gap, gapless pair motion, and correlations
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∼</mo><msup><mi>r</mi><mrow><mo>−</mo><mn>1</mn><mi>/</mi><msub><mi>K</mi><mi>ρ</mi></msub></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">W</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∼</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msub><mi>k</mi><mi>F</mi></msub><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>r</mi><mrow><mo>−</mo><msub><mi>K</mi><mi>ρ</mi></msub></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">C_{\mathrm{SC}}(r)\sim r^{-1/K_\rho},\qquad C_{\mathrm{CDW}}(r)\sim\cos(2k_Fr)\,r^{-K_\rho}.</annotation></semantics></math></p>
+<p><strong>Condition for dominant superconductivity:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&lt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ne1</annotation></semantics></math>,
+which gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>ρ</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K_\rho&gt;1</annotation></semantics></math>.
+Order is only quasi-long-range. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>
+one has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>ρ</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K_\rho=1</annotation></semantics></math>
+and SC and CDW are equivalent.</p>
+<h1 id="one-dimension-with-nearest-neighbour-v">3. One dimension with
+nearest-neighbour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></h1>
+<p>The extended model is <strong>not integrable</strong>. Charge disproportionation and collective charge/lattice instabilities in related narrow-band and extended interaction models were analyzed by S. P. Ionov, G. V. Ionova, E. F. Makarov, A. T. Mailybaev, L. A. Manakova, G. K. Semin, and S. Robaszkiewicz <span class="cg">[<a class="c" id="cite-36-2" href="#ref-36">36</a>, <a class="c" id="cite-37-2" href="#ref-37">37</a>, <a class="c" id="cite-38-2" href="#ref-38">38</a>, <a class="c" id="cite-39-2" href="#ref-39">39</a>, <a class="c" id="cite-40-2" href="#ref-40">40</a>]</span>.</p>
+<h2 id="exact-atomic-limit-t0-n1">3.1 Exact atomic limit,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math></h2>
+<table>
+<thead>
+<tr class="header">
+<th>State</th>
+<th>Occupations</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">E/L</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Uniform (Mott)</td>
+<td>1,1,1,1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>CDW</td>
+<td>2,0,2,0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">U/2</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>CDW condition:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>V</mi><mo>&gt;</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">2V&gt;U</annotation></semantics></math>
+(for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&gt;0</annotation></semantics></math>).</p>
+<h2 id="repulsion-mott-bond-order-and-cdw-phases">3.2 Repulsion: Mott,
+bond-order and CDW phases</h2>
+<p><strong>Asymptotic</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><mn>2</mn><mi>V</mi><mo>≫</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">U-2V\gg t</annotation></semantics></math>:
+a Heisenberg chain with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>4</mn><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>−</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J=4t^2/(U-V)</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mi>/</mi><mi>L</mi><mo>≃</mo><mi>V</mi><mo>−</mo><mi>J</mi><mo>ln</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">E_0/L\simeq V-J\ln 2 .</annotation></semantics></math></p>
+<p><strong>Numerical.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U,V&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≲</mo><mi>U</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V\lesssim U/2</annotation></semantics></math>:
+Mott insulator with quasi-long-range spin order;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≳</mo><mi>U</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V\gtrsim U/2</annotation></semantics></math>:
+long-range CDW;</li>
+<li>near
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≈</mo><mi>U</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V\approx U/2</annotation></semantics></math>
+at weak to intermediate coupling: a bond-order wave (BOW) with
+alternating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msubsup><mi>c</mi><mi>i</mi><mo>†</mo></msubsup><msub><mi>c</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">.</mi></mrow><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle c^\dagger_ic_{i+1}+\mathrm{h.c.}\rangle</annotation></semantics></math>
+<span class="cg">[<a class="c" id="cite-8-1" href="#ref-8">8</a>,
+<a class="c" id="cite-9-1" href="#ref-9">9</a>,
+<a class="c" id="cite-10-1" href="#ref-10">10</a>,
+<a class="c" id="cite-11-1" href="#ref-11">11</a>]</span>.</li>
+</ul>
+<p>The extent of the BOW region was disputed: DMRG work <span
+class="cg">[<a class="c" id="cite-10-2" href="#ref-10">10</a>]</span>
+placed it on the transition line for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>t</mi></msub><mo>&lt;</mo><mi>U</mi><mo>≲</mo><mn>7</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">U_t&lt;U\lesssim7t</annotation></semantics></math>
+above a tricritical point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>t</mi></msub><mo>≈</mo><mn>3.7</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">U_t\approx3.7t</annotation></semantics></math>,
+while quantum Monte Carlo studies <span
+class="cg">[<a class="c" id="cite-9-2" href="#ref-9">9</a>,
+<a class="c" id="cite-11-2" href="#ref-11">11</a>]</span> support a
+finite region that extends to weak coupling. The CDW transition is
+continuous at weak coupling and first order at strong coupling.</p>
+<h2 id="attraction-with-v">3.3 Attraction with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></h2>
+<p><strong>Asymptotic</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≫</mo><mi>t</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|U|\gg t,|V|</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>:
+doubly occupied and empty sites form an XXZ pseudospin chain,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mi>J</mi><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>η</mi><mi>i</mi><mi>x</mi></msubsup><msubsup><mi>η</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>x</mi></msubsup><mo>+</mo><msubsup><mi>η</mi><mi>i</mi><mi>y</mi></msubsup><msubsup><mi>η</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>y</mi></msubsup><mo>+</mo><mi>Δ</mi><mspace width="0.167em"></mspace><msubsup><mi>η</mi><mi>i</mi><mi>z</mi></msubsup><msubsup><mi>η</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>z</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>J</mi><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>Δ</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><msup><mi>t</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">H_{\mathrm{eff}}=J\sum_i\left(\eta^x_i\eta^x_{i+1}+\eta^y_i\eta^y_{i+1}+\Delta\,\eta^z_i\eta^z_{i+1}\right)+\mathrm{const},\qquad J=\frac{4t^2}{|U|},\quad\Delta=1+\frac{V|U|}{t^2}.</annotation></semantics></math></p>
+<p>The XXZ chain is exactly solvable <span
+class="cg">[<a class="c" id="cite-12-1" href="#ref-12">12</a>]</span>,
+which gives:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&gt;0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\Delta&gt;1</annotation></semantics></math></td>
+<td>long-range CDW</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\Delta=1</annotation></semantics></math></td>
+<td>degenerate SC and CDW correlations</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="postfix">|</mo><mo>&lt;</mo><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-2t^2/\lvert U\rvert&lt;V&lt;0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>Δ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1&lt;\Delta&lt;1</annotation></semantics></math></td>
+<td>dominant SC (quasi-long-range)</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mo>−</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">V&lt;-2t^2/\lvert U\rvert</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>&lt;</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\Delta&lt;-1</annotation></semantics></math></td>
+<td>phase separation</td>
+</tr>
+</tbody>
+</table>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mo>cosh</mo><mi>λ</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\Delta=\cosh\lambda&gt;1</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>E</mi><mn>0</mn></msub><mi>L</mi></mfrac><mo>≃</mo><mo>−</mo><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></mfrac><mo>+</mo><mi>V</mi><mo>−</mo><mfrac><mi>J</mi><mn>4</mn></mfrac><mo>+</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mi>Δ</mi><mn>4</mn></mfrac><mo>−</mo><mo>sinh</mo><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mfrac><mn>1</mn><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>n</mi><mi>λ</mi></mrow></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{E_0}{L}\simeq-\frac{|U|}{2}+V-\frac J4+J\left[\frac\Delta4-\sinh\lambda\left(\frac12+2\sum_{n=1}^\infty\frac1{e^{2n\lambda}+1}\right)\right].</annotation></semantics></math></p>
+<h2 id="weak-coupling-away-from-half-filling">3.4 Weak coupling away
+from half filling</h2>
+<p><strong>Approximate</strong> (first-order g-ology),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>F</mi></msub><mo>=</mo><mi>π</mi><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">k_F=\pi n/2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>F</mi></msub><mo>=</mo><mn>2</mn><mi>t</mi><mo>sin</mo><msub><mi>k</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">v_F=2t\sin k_F</annotation></semantics></math>,
+away from commensurate fillings where umklapp terms matter:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>=</mo><mi>U</mi><mo>+</mo><mn>2</mn><mi>V</mi><mo>cos</mo><mi>π</mi><mi>n</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>K</mi><mi>ρ</mi></msub><mo>≃</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>U</mi><mo>+</mo><mn>2</mn><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mo>cos</mo><mi>π</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><mi>π</mi><msub><mi>v</mi><mi>F</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">g_{1}=U+2V\cos\pi n,\qquad K_\rho\simeq1-\frac{U+2V(2-\cos\pi n)}{2\pi v_F}.</annotation></semantics></math></p>
+<ul>
+<li>Spin gap:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_1&lt;0</annotation></semantics></math>.</li>
+<li>Superconductivity dominates:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>ρ</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K_\rho&gt;1</annotation></semantics></math>,
+that is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mn>2</mn><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mo>cos</mo><mi>π</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U+2V(2-\cos\pi n)&lt;0</annotation></semantics></math>.
+It is singlet if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_1&lt;0</annotation></semantics></math>
+and triplet if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_1&gt;0</annotation></semantics></math>.</li>
+<li>Otherwise
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>ρ</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K_\rho&lt;1</annotation></semantics></math>)
+density-wave correlations dominate.</li>
+</ul>
+<p><strong>A commensurate case (exact at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">U=\infty</annotation></semantics></math>).</strong>
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n=1/2</annotation></semantics></math>
+the model reduces to spinless fermions, and long-range charge order
+appears for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V&gt;2t</annotation></semantics></math>
+<span
+class="cg">[<a class="c" id="cite-12-2" href="#ref-12">12</a>]</span>.</p>
+<h1 id="two-dimensions-approximations">4. Two dimensions:
+approximations</h1>
+<h2 id="half-filling-mean-field-hartree">4.1 Half filling: mean field
+(Hartree)</h2>
+<p>Decoupling in the AF or CDW channel <span
+class="cg">[<a class="c" id="cite-13-1" href="#ref-13">13</a>, <a class="c" id="cite-36-3" href="#ref-36">36</a>, <a class="c" id="cite-37-3" href="#ref-37">37</a>, <a class="c" id="cite-39-3" href="#ref-39">39</a>]</span>
+gives the gap equation
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>g</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>𝐤</mi></munder><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mrow><msubsup><mi>ε</mi><mi>𝐤</mi><mn>2</mn></msubsup><mo>+</mo><msup><mi>Δ</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ε</mi><mi>𝐤</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><msub><mi>k</mi><mi>x</mi></msub><mo>+</mo><mo>cos</mo><msub><mi>k</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac1{g}=\frac1N\sum_{\mathbf k}\frac{1}{2\sqrt{\varepsilon_{\mathbf k}^2+\Delta^2}},\qquad\varepsilon_{\mathbf k}=-2t(\cos k_x+\cos k_y),</annotation></semantics></math>
+with the sum over the full Brillouin zone and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">F</mi></mrow></msub><mo>=</mo><mi>U</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">W</mi></mrow></msub><mo>=</mo><mn>8</mn><mi>V</mi><mo>−</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">g_{\mathrm{AF}}=U,\qquad g_{\mathrm{CDW}}=8V-U .</annotation></semantics></math></p>
+<p>The ordering with the larger positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+wins:</p>
+<ul>
+<li><strong>AF Mott insulator:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mi>U</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">V&lt;U/4</annotation></semantics></math>;</li>
+<li><strong>CDW insulator:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mi>U</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">V&gt;U/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>V</mi><mo>&gt;</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">8V&gt;U</annotation></semantics></math>;</li>
+<li>at weak coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>∼</mo><mi>t</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mi>t</mi><mi>/</mi><mi>g</mi></mrow></msqrt></mrow></msup></mrow><annotation encoding="application/x-tex">\Delta\sim t\,e^{-2\pi\sqrt{t/g}}</annotation></semantics></math>,
+due to the logarithmic density of states.</li>
+</ul>
+<h2 id="repulsion-antiferromagnetic-mott-state">4.2 Repulsion:
+antiferromagnetic Mott state</h2>
+<p><strong>Numerical.</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>,
+quantum Monte Carlo finds long-range AF order at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>
+<span class="cg">[<a class="c" id="cite-14-1" href="#ref-14">14</a>,
+<a class="c" id="cite-15-1" href="#ref-15">15</a>]</span>. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>≫</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">U\gg t</annotation></semantics></math>
+the model maps to a Heisenberg antiferromagnet with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>4</mn><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">J=4t^2/U</annotation></semantics></math>
+and staggered moment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≈</mo><mn>0.307</mn></mrow><annotation encoding="application/x-tex">m\approx0.307</annotation></semantics></math>
+<span
+class="cg">[<a class="c" id="cite-16-1" href="#ref-16">16</a>]</span>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T&gt;0</annotation></semantics></math>
+the Mermin–Wagner theorem forbids long-range order in an isolated plane
+<span
+class="cg">[<a class="c" id="cite-17-1" href="#ref-17">17</a>]</span>.</p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&gt;0</annotation></semantics></math>,
+quantum Monte Carlo and cluster dynamical mean-field studies find
+competing AF and charge-ordered phases, with a boundary near the
+mean-field line
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≈</mo><mi>U</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">V\approx U/4</annotation></semantics></math>
+and first-order behaviour at stronger coupling <span
+class="cg">[<a class="c" id="cite-18-1" href="#ref-18">18</a>,
+<a class="c" id="cite-19-1" href="#ref-19">19</a>,
+<a class="c" id="cite-20-1" href="#ref-20">20</a>]</span>.</p>
+<h2 id="attraction-superconductivity">4.3 Attraction:
+superconductivity</h2>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>,
+SC and CDW are degenerate and the finite-temperature transition is
+suppressed to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_c=0</annotation></semantics></math>.
+Then:</p>
+<ul>
+<li><strong>doping</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ne1</annotation></semantics></math>)
+or
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&lt;0</annotation></semantics></math></strong>
+favours s-wave SC, with a Berezinskii–Kosterlitz–Thouless transition at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_c&gt;0</annotation></semantics></math>
+(strong attraction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&lt;0</annotation></semantics></math>
+leads instead to phase separation);</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&gt;0</annotation></semantics></math></strong>
+favours CDW at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>,
+with an Ising transition.</li>
+</ul>
+<p>The BCS gap equation (<strong>approximate</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>)
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>𝐤</mi></munder><mfrac><mrow><mo>tanh</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>𝐤</mi></msub><mi>/</mi><mn>2</mn><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><msub><mi>E</mi><mi>𝐤</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>E</mi><mi>𝐤</mi></msub><mo>=</mo><msqrt><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ε</mi><mi>𝐤</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>Δ</mi><mn>2</mn></msup></mrow></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>𝐤</mi></munder><mfrac><mrow><msub><mi>ε</mi><mi>𝐤</mi></msub><mo>−</mo><mi>μ</mi></mrow><msub><mi>E</mi><mi>𝐤</mi></msub></mfrac><mo>tanh</mo><mfrac><msub><mi>E</mi><mi>𝐤</mi></msub><mrow><mn>2</mn><mi>T</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac1{|U|}=\frac1N\sum_{\mathbf k}\frac{\tanh(E_{\mathbf k}/2T)}{2E_{\mathbf k}},\quad E_{\mathbf k}=\sqrt{(\varepsilon_{\mathbf k}-\mu)^2+\Delta^2},\qquad n=1-\frac1N\sum_{\mathbf k}\frac{\varepsilon_{\mathbf k}-\mu}{E_{\mathbf k}}\tanh\frac{E_{\mathbf k}}{2T}.</annotation></semantics></math>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+includes the Hartree shift. At strong coupling this
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>c</mi></msub><annotation encoding="application/x-tex">T_c</annotation></semantics></math>
+is a pair-formation scale, not the ordering temperature. For hard-core
+pairs, mean field with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>
+gives <span
+class="cg">[<a class="c" id="cite-13-2" href="#ref-13">13</a>,
+<a class="c" id="cite-21-1" href="#ref-21">21</a>, <a class="c" id="cite-37-4" href="#ref-37">37</a>, <a class="c" id="cite-39-4" href="#ref-39">39</a>]</span>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>T</mi><mi>c</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">F</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><mn>8</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow></mfrac><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>=</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">T_c^{\mathrm{MF}}=\frac{8t^2}{|U|}\,\frac{n-1}{\ln[n/(2-n)]}\qquad(z=4),</annotation></semantics></math>
+which overestimates the true BKT temperature. Quantum Monte Carlo gives
+accurate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>c</mi></msub><annotation encoding="application/x-tex">T_c</annotation></semantics></math>
+<span
+class="cg">[<a class="c" id="cite-22-1" href="#ref-22">22</a>]</span>
+and ground-state pairing <span
+class="cg">[<a class="c" id="cite-23-1" href="#ref-23">23</a>]</span>.</p>
+<h2 id="superconductivity-with-on-site-repulsion">4.4 Superconductivity
+with on-site repulsion</h2>
+<p>No exact condition is known.</p>
+<ul>
+<li><strong>d-wave from intersite attraction:</strong> mean-field theory
+gives d-wave pairing for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&lt;0</annotation></semantics></math>
+near half filling <span
+class="cg">[<a class="c" id="cite-24-1" href="#ref-24">24</a>,
+<a class="c" id="cite-21-2" href="#ref-21">21</a>, <a class="c" id="cite-13-3" href="#ref-13">13</a>, <a class="c" id="cite-39-5" href="#ref-39">39</a>]</span>. Quantum Monte
+Carlo maps s-wave, d-wave, AF, CDW and phase-separated regions at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>
+<span
+class="cg">[<a class="c" id="cite-20-2" href="#ref-20">20</a>]</span>.</li>
+<li><strong>Pure doped model</strong> (only nearest-neighbour hopping):
+large-scale calculations found no superconductivity at moderate to
+strong coupling in the parameter range studied; stripes win <span
+class="cg">[<a class="c" id="cite-25-1" href="#ref-25">25</a>]</span>.</li>
+<li><strong>With next-nearest-neighbour hopping
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">t&#39;</annotation></semantics></math>:</strong>
+superconductivity coexisting with partially filled stripes was found
+<span
+class="cg">[<a class="c" id="cite-26-1" href="#ref-26">26</a>]</span>.</li>
+</ul>
+<h1 id="summary-of-conditions">5. Summary of conditions</h1>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 35%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>State</th>
+<th>1D</th>
+<th>2D (square lattice)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Charge order,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≳</mo><mi>U</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V\gtrsim U/2</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>);
+any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&gt;0</annotation></semantics></math>
+(strong attraction)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&gt;</mo><mi>U</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">V&gt;U/4</annotation></semantics></math>
+(mean field)</td>
+</tr>
+<tr class="even">
+<td>AF Mott,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≲</mo><mi>U</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V\lesssim U/2</annotation></semantics></math>;
+power-law spin order</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mi>U</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">V&lt;U/4</annotation></semantics></math>;
+long-range at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>s-wave SC</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&lt;0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ne1</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&lt;0</annotation></semantics></math>;
+quasi-long-range</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&lt;0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ne1</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&lt;0</annotation></semantics></math>;
+BKT</td>
+</tr>
+<tr class="even">
+<td>d-wave SC</td>
+<td>not defined on a chain</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V&lt;0</annotation></semantics></math>
+(mean field); doped
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">t&#39;</annotation></semantics></math>
+(numerical)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="numerical-checks-made-for-this-article">6. Numerical checks made
+for this article</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>)</th>
+<th>Formula</th>
+<th>Independent value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lieb–Wu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">E_0/L</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">U=4</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.5737</mn></mrow><annotation encoding="application/x-tex">-0.5737</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.5834</mn></mrow><annotation encoding="application/x-tex">-0.5834</annotation></semantics></math>
+(exact diagonalisation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">L=10</annotation></semantics></math>)</td>
+</tr>
+<tr class="even">
+<td>Lieb–Wu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">E_0/L</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">U=8</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.3275</mn></mrow><annotation encoding="application/x-tex">-0.3275</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.3315</mn></mrow><annotation encoding="application/x-tex">-0.3315</annotation></semantics></math>
+(exact diagonalisation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">L=10</annotation></semantics></math>)</td>
+</tr>
+<tr class="odd">
+<td>Attractive integral equation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\lvert U\rvert=4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">Q=\infty</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.5737</mn></mrow><annotation encoding="application/x-tex">-2.5737</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.5737</mn></mrow><annotation encoding="application/x-tex">-2.5737</annotation></semantics></math>
+(particle–hole relation)</td>
+</tr>
+<tr class="even">
+<td>XXZ series,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\Delta=2</annotation></semantics></math>,
+in units of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.6172</mn></mrow><annotation encoding="application/x-tex">-0.6172</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.6217</mn></mrow><annotation encoding="application/x-tex">-0.6217</annotation></semantics></math>
+(exact diagonalisation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">L=12</annotation></semantics></math>)</td>
+</tr>
+<tr class="odd">
+<td>Extended model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo>−</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">U=-20</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">V=0.05</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10.1234</mn></mrow><annotation encoding="application/x-tex">-10.1234</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10.1229</mn></mrow><annotation encoding="application/x-tex">-10.1229</annotation></semantics></math>
+(exact diagonalisation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">L=10</annotation></semantics></math>)</td>
+</tr>
+</tbody>
+</table>
+<p>Differences from small chains are consistent with finite-size
+effects. Phase boundaries and two-dimensional results are quoted from
+the literature and were not recomputed.</p>
+
+<h1 id="two-dimensional-phase-structure">7. Two-dimensional phase structure beyond the simplest mean field</h1>
+
+<h2>7.1 The square-lattice extended model: competing energy scales</h2>
+<p>The square-lattice extended Hubbard model contains three central local or short-range energy scales: hopping <em>t</em>, on-site interaction <em>U</em>, and nearest-neighbour density interaction <em>V</em>. At half filling, positive <em>U</em> favours singly occupied sites and local moments, while positive <em>V</em> favours an alternating pattern of high and low site density. The competition is therefore between spin-density-wave (SDW/antiferromagnetic) and charge-density-wave (CDW) correlations.</p>
+<p>The simple Hartree comparison gives the useful reference scale <em>U ≈ 4V</em> on the square lattice, whose coordination number is four. This is a starting line for organizing the phase diagram, not a universal exact boundary: quantum fluctuations, temperature, finite-size effects and the numerical method determine the quantitative location and the possible intervening phases. Determinant quantum Monte Carlo (DQMC) calculations have mapped the half-filled <em>U–V</em> plane and quantified boundaries involving antiferromagnetism, charge order, s- and d-wave superconductivity, and phase separation <span class="cg">[<a class="c" id="cite-27-1" href="#ref-27">27</a>]</span>.</p>
+
+<h2>7.2 Magnetic order, charge order and superconductivity can coexist</h2>
+<p>A phase diagram need not consist of mutually exclusive, uniform phases. In a doped repulsive Hubbard system, spatially modulated spin and charge textures can coexist with superconducting pairing. Stripe order is characterized by a modulation of the local charge density accompanied by antiphase changes in the spin pattern. Pair correlations can remain substantial in such an inhomogeneous background.</p>
+<p>A 2026 renormalization-group-improved mean-field study of the square-lattice repulsive Hubbard model found d-wave superconductivity coexisting with Néel order on the electron-doped side, and with spiral or stripe magnetic order on the hole-doped side. Within the stripe region, the superconducting order parameter is itself spatially modulated, with a period tied to the charge modulation <span class="cg">[<a class="c" id="cite-28-1" href="#ref-28">28</a>]</span>. These results provide a framework for describing intertwined orders rather than assigning each parameter point a single homogeneous order parameter.</p>
+
+<h2>7.3 Extended interactions and pairing symmetry</h2>
+<p>Nearest-neighbour attraction can contribute directly to intersite pairing channels. On a square lattice, the bond amplitudes along the x and y directions can combine in different representations of the lattice point group:</p>
+<div class="equation-box">
+<p><strong>Extended s-wave:</strong> Δ<sub>s*</sub>(k) ∝ cos k<sub>x</sub> + cos k<sub>y</sub></p>
+<p><strong>d<sub>x²−y²</sub>-wave:</strong> Δ<sub>d</sub>(k) ∝ cos k<sub>x</sub> − cos k<sub>y</sub></p>
+<p><strong>On-site s-wave:</strong> Δ<sub>s</sub>(k) = constant</p>
+</div>
+<p>The symmetry is determined by the momentum dependence of the pair wavefunction, not merely by whether the microscopic interaction is called attractive or repulsive. Exact diagonalization of the square-lattice extended model has identified strong-coupling regimes with spin-density-wave, d-wave, CDW, extended-s-wave and on-site s-wave tendencies in different parts of parameter space <span class="cg">[<a class="c" id="cite-29-1" href="#ref-29">29</a>]</span>, building on earlier mean-field and narrow-band pairing analyses <span class="cg">[<a class="c" id="cite-13-4" href="#ref-13">13</a>, <a class="c" id="cite-24-2" href="#ref-24">24</a>, <a class="c" id="cite-39-6" href="#ref-39">39</a>]</span>.</p>
+
+<h2>7.4 Lattice geometry changes the allowed phases</h2>
+<p>The square lattice is not interchangeable with a honeycomb lattice or a frustrated lattice. The non-interacting band structure, density of states, nesting properties, coordination number and symmetry group all change. For the extended Hubbard model on the honeycomb lattice, a 2025 DQMC study reported semimetallic, antiferromagnetic, charge-ordered, superconducting and phase-separated regimes. In the semimetallic region, the reported pairing channels are constrained by the Dirac-band structure, with s-wave pairing rather than d-wave pairing found in the relevant ordered region <span class="cg">[<a class="c" id="cite-30-1" href="#ref-30">30</a>]</span>.</p>
+
+<h1 id="finite-temperature-and-dimensionality">8. Finite temperature, dimensionality and order</h1>
+
+<h2>8.1 Continuous symmetries in two dimensions</h2>
+<p>The Mermin–Wagner theorem states that a system with short-range interactions and a continuous symmetry cannot spontaneously break that symmetry at nonzero temperature in one or two dimensions <span class="cg">[<a class="c" id="cite-17-2" href="#ref-17">17</a>]</span>. For the two-dimensional SU(2)-symmetric spin system, this excludes conventional finite-temperature long-range antiferromagnetic order. It does not exclude strong antiferromagnetic correlations over large but finite distances, nor does it prevent a zero-temperature ordered ground state.</p>
+<p>For a two-dimensional superfluid or superconductor with a continuous U(1) phase symmetry, the relevant finite-temperature mechanism is the Berezinskii–Kosterlitz–Thouless (BKT) transition. Below the transition, phase correlations decay algebraically; above it, free vortices destroy quasi-long-range phase coherence. Thus, a mean-field pair-formation temperature and the actual two-dimensional phase-coherence temperature are different physical scales.</p>
+
+<h2>8.2 Discrete order and charge-density waves</h2>
+<p>A commensurate checkerboard CDW breaks a discrete lattice symmetry. Discrete symmetry breaking can occur at a finite temperature in two dimensions, so an Ising-like thermal transition is possible. The ordering temperature depends on the effective interactions and fluctuations; it is not determined solely by the zero-temperature condition that CDW correlations dominate.</p>
+
+<h2>8.3 Pair formation versus phase coherence</h2>
+<p>In the attractive model at strong negative <em>U</em>, electrons form tightly bound on-site pairs. The energy required to break a pair can remain large while the mobility of pairs becomes small, because pair motion is generated at second order in hopping. The effective pair-hopping scale is of order <em>t²/|U|</em>. Consequently, the pair-formation scale can increase with attraction while the phase-ordering scale eventually decreases. This is the lattice version of the crossover from BCS-like pairing to a regime of mobile, strongly bound bosonic pairs <span class="cg">[<a class="c" id="cite-23-2" href="#ref-23">23</a>, <a class="c" id="cite-34-1" href="#ref-34">34</a>]</span>.</p>
+
+<h1 id="numerical-methods-and-benchmarking">9. Numerical methods and benchmarking</h1>
+
+<h2>9.1 What each method calculates</h2>
+<table class="phase-table">
+<thead><tr><th>Method</th><th>Primary role</th><th>Important output</th></tr></thead>
+<tbody>
+<tr><td>Bethe ansatz</td><td>Exact solution of the one-dimensional on-site Hubbard model</td><td>Energy, charge and spin gaps, root distributions and thermodynamics</td></tr>
+<tr><td>Exact diagonalization (ED)</td><td>Finite clusters with controlled Hilbert spaces</td><td>Ground-state energies, spectra, structure factors and pair correlations</td></tr>
+<tr><td>Density-matrix renormalization group (DMRG)</td><td>Highly accurate one-dimensional and cylinder calculations</td><td>Ground states, gaps, correlation lengths and spatially resolved order</td></tr>
+<tr><td>Determinant quantum Monte Carlo (DQMC)</td><td>Finite-temperature lattice simulations; especially effective in sign-problem-free regimes</td><td>Thermal correlations, susceptibilities, structure factors and transition scales</td></tr>
+<tr><td>Auxiliary-field quantum Monte Carlo (AFQMC)</td><td>Ground-state or finite-temperature projector/thermal simulations</td><td>Pairing, condensate fraction, energy and double occupancy</td></tr>
+<tr><td>DMFT and cluster extensions</td><td>Local or short-range dynamical correlations</td><td>Self-energy, spectral functions, local moments and phase competition</td></tr>
+<tr><td>Tensor networks / PEPS</td><td>Variational many-body states in two dimensions</td><td>Ground-state energy and competing orders in the thermodynamic limit</td></tr>
+<tr><td>Functional renormalization group (fRG)</td><td>Flow of effective interactions across energy scales</td><td>Leading instabilities, momentum dependence and competing channels</td></tr>
+</tbody>
+</table>
+<p>A broad computational review compares the strengths and limitations of modern numerical approaches and explains why agreement across independent methods is a central benchmark for the two-dimensional Hubbard problem <span class="cg">[<a class="c" id="cite-31-1" href="#ref-31">31</a>]</span>.</p>
+
+<h2>9.2 Finite-size scaling</h2>
+<p>For a finite cluster, an apparent order parameter or gap can be strongly affected by boundary conditions and the available momenta. A thermodynamic conclusion therefore requires a sequence of sizes and an appropriate extrapolation. Typical scaling variables include:</p>
+<ul>
+<li><strong>Ground-state energy:</strong> extrapolate energy per site against inverse size or a method-specific finite-size variable.</li>
+<li><strong>Structure factor:</strong> examine S(q)/N at the ordering wavevector and its size dependence.</li>
+<li><strong>Correlation length:</strong> compare the correlation length with the linear system size.</li>
+<li><strong>Pair correlations:</strong> distinguish a finite-size enhancement from a stable long-distance scaling law.</li>
+<li><strong>Gaps:</strong> track excitation energies with size and boundary conditions.</li>
+</ul>
+<p>Benchmark studies of the two-dimensional square-lattice Hubbard model compare many algorithms—including auxiliary-field QMC, diagrammatic Monte Carlo, DMRG, density-matrix embedding, dynamical cluster methods and coupled-cluster approaches—and emphasize thermodynamic-limit extrapolation and uncertainty estimates <span class="cg">[<a class="c" id="cite-32-1" href="#ref-32">32</a>]</span>.</p>
+
+<h2>9.3 The fermion sign problem</h2>
+<p>In determinant quantum Monte Carlo, the statistical weight contains fermionic determinants. When their product can become negative, cancellations increase the variance and make low-temperature, large-system calculations difficult. The half-filled nearest-neighbour repulsive Hubbard model on a bipartite lattice has a particularly useful sign-problem-free formulation under the standard particle-hole-symmetric conditions. Doping, frustration, additional hopping terms and nonlocal interactions can change that situation.</p>
+<p>For the half-filled extended model with nonlocal density interactions, a formulation using auxiliary fields on nearest-neighbour bonds has been shown to be sign-problem-free in the parameter region |U| ≥ 4|V|. This provides unbiased numerical benchmarks in that region and a useful reference for methods applied elsewhere in the phase diagram <span class="cg">[<a class="c" id="cite-33-1" href="#ref-33">33</a>]</span>.</p>
+
+<h1 id="cold-atoms-and-experimental-realizations">10. Cold atoms and experimental realizations</h1>
+<p>Ultracold fermionic atoms in optical lattices provide a controllable realization of Hubbard Hamiltonians. The lattice depth controls the tunnelling scale, while Feshbach resonances tune the effective on-site interaction. Density profiles, spin correlations, doublon fractions and equation-of-state measurements can be compared with numerical predictions.</p>
+<p>Optical-lattice experiments are particularly useful because the parameters can be varied systematically and the system can be prepared close to half filling or in doped regimes. The comparison between experiment and theory requires matching temperature, trap inhomogeneity, lattice geometry and the definition of measured observables. Reviews of the attractive Hubbard model also connect local-pair physics and the BCS–BEC crossover to ultracold atomic gases <span class="cg">[<a class="c" id="cite-34-2" href="#ref-34">34</a>]</span>.</p>
+
+<h1 id="research-frontiers-2024-2026">11. Research developments, 2024–2026</h1>
+
+<h2>11.1 Quantitative half-filled extended-Hubbard phase boundaries</h2>
+<p>The square-lattice DQMC work published in <em>Physical Review B</em> in April 2024 provides a quantitative phase diagram in the <em>U–V</em> plane at half filling. Its analysis includes antiferromagnetic, charge-ordered, s- and d-wave superconducting and phase-separated regions, and also presents finite-temperature transition information for CDW and s-wave superconducting phases <span class="cg">[<a class="c" id="cite-27-2" href="#ref-27">27</a>]</span>.</p>
+
+<h2>11.2 Pairing and condensate fraction through the BCS–BEC crossover</h2>
+<p>A 2026 auxiliary-field quantum Monte Carlo study of the two-dimensional attractive Hubbard model covers interaction strengths |U|/t from 2 to 12 and densities from 0.25 to 1.0. It reports thermodynamic-limit extrapolations for pairing order and condensate fraction, together with double occupancy and total energy, and examines the effect of next-nearest-neighbour hopping <span class="cg">[<a class="c" id="cite-35-1" href="#ref-35">35</a>]</span>. These data provide a quantitative reference across weak, intermediate and strong attraction.</p>
+
+<h2>11.3 Intertwined magnetic, charge and superconducting orders</h2>
+<p>The 2026 study by Scholle, Bonetti, Metzner and Vilardi develops a renormalization-group-improved mean-field description of coexisting orders in the doped square-lattice repulsive Hubbard model. It reports d-wave superconductivity with Néel order on the electron-doped side and with spiral or stripe magnetism on the hole-doped side; in stripe regions, the superconducting amplitude follows the charge modulation <span class="cg">[<a class="c" id="cite-28-2" href="#ref-28">28</a>]</span>.</p>
+
+<h2>11.4 Attractive Hubbard models as a broader family</h2>
+<p>A review published in 2026 surveys short-range attractive Hubbard models and generalizations, including local-pair superconductivity, BCS–BEC crossover, mean-field and random-phase approaches, slave-boson methods, and connections to high-temperature superconductivity and quantum gases <span class="cg">[<a class="c" id="cite-34-3" href="#ref-34">34</a>]</span>. It provides a broader context for the negative-<em>U</em> sections of the present article.</p>
+
+<h1 id="practical-phase-identification">12. Practical phase-identification guide</h1>
+<table class="phase-table">
+<thead><tr><th>Observed numerical signature</th><th>Interpretation to test</th><th>Useful cross-check</th></tr></thead>
+<tbody>
+<tr><td>Large staggered spin structure factor</td><td>Antiferromagnetic / spin-density-wave correlations</td><td>Spin gap, staggered magnetization scaling, charge structure factor</td></tr>
+<tr><td>Large staggered charge structure factor</td><td>Checkerboard CDW correlations</td><td>Double occupancy, charge gap and temperature dependence</td></tr>
+<tr><td>Alternating bond kinetic energy</td><td>Bond-order-wave phase in one dimension</td><td>Bond-order scaling and spin/charge gaps</td></tr>
+<tr><td>Slowly decaying singlet-pair correlations</td><td>Superconducting or quasi-long-range pairing tendency</td><td>Pairing symmetry, phase stiffness and competing CDW correlations</td></tr>
+<tr><td>Charge and spin peaks at incommensurate wavevectors</td><td>Stripe or incommensurate order</td><td>Real-space profiles, wavevector scaling and boundary-condition checks</td></tr>
+<tr><td>Strong density clustering and anomalous compressibility</td><td>Phase separation tendency</td><td>Equation of state, density histograms and convexity of energy versus density</td></tr>
+</tbody>
+</table>
+<p class="section-note"><strong>Reading the phase diagrams.</strong> Exact one-dimensional statements, strong-coupling mappings, numerical finite-size results and mean-field phase boundaries describe different levels of certainty. Their labels should remain attached to the relevant result when comparing parameter regimes or using the tables as a guide.</p>
+
+<h2>12.1 A compact sequence for a new parameter set</h2>
+<ol>
+<li>Specify lattice geometry, hopping amplitudes, filling, temperature and boundary conditions.</li>
+<li>Calculate the spin and charge structure factors at commensurate and incommensurate wavevectors.</li>
+<li>Measure double occupancy, compressibility and the relevant single-particle or collective gaps.</li>
+<li>Evaluate singlet pairing correlations in on-site, extended-s and d-wave channels.</li>
+<li>Check bond-order correlations in one dimension and stripe profiles in doped two-dimensional systems.</li>
+<li>Repeat for multiple sizes and temperatures, then extrapolate before assigning a thermodynamic phase.</li>
+<li>Where possible, compare an independent numerical method or a known exact/strong-coupling limit.</li>
+</ol>
+
+<h1 id="references">References</h1>
+<ol class="refs">
+<li id="ref-1">
+J. Hubbard, Electron correlations in narrow energy bands, Proc. R. Soc. A 276, 238 (1963).
+<a href="https://doi.org/10.1098/rspa.1963.0204" target="_blank" rel="noopener">doi.org/10.1098/rspa.1963.0204</a>
+<a class="back" href="#cite-1-1" title="Back to text" aria-label="Back to citation 1">↩︎</a>
+</li>
+<li id="ref-2">
+H. Shiba, Thermodynamic properties of the one-dimensional half-filled-band Hubbard model. II, Prog. Theor. Phys. 48, 2171 (1972).
+<a href="https://doi.org/10.1143/PTP.48.2171" target="_blank" rel="noopener">doi.org/10.1143/PTP.48.2171</a>
+<a class="back" href="#cite-2-1" title="Back to text" aria-label="Back to citation 2">↩︎</a>
+</li>
+<li id="ref-3">
+E. H. Lieb, Two theorems on the Hubbard model, Phys. Rev. Lett. 62, 1201 (1989).
+<a href="https://doi.org/10.1103/PhysRevLett.62.1201" target="_blank" rel="noopener">doi.org/10.1103/PhysRevLett.62.1201</a>
+<a class="back" href="#cite-3-1" title="Back to text" aria-label="Back to citation 3">↩︎</a>
+</li>
+<li id="ref-4">
+E. H. Lieb, F. Y. Wu, Absence of Mott transition in an exact solution of the short-range, one-band model in one dimension, Phys. Rev. Lett. 20, 1445 (1968).
+<a href="https://doi.org/10.1103/PhysRevLett.20.1445" target="_blank" rel="noopener">doi.org/10.1103/PhysRevLett.20.1445</a>
+<a class="back" href="#cite-4-1" title="Back to text" aria-label="Back to citation 4.1">↩︎1</a>
+<a class="back" href="#cite-4-2" title="Back to text" aria-label="Back to citation 4.2">↩︎2</a>
+</li>
+<li id="ref-5">
+E. H. Lieb, F. Y. Wu, The one-dimensional Hubbard model: a reminiscence, Physica A 321, 1 (2003).
+<a href="https://arxiv.org/abs/cond-mat/0207529" target="_blank" rel="noopener">arxiv.org/abs/cond-mat/0207529</a>
+<a class="back" href="#cite-5-1" title="Back to text" aria-label="Back to citation 5">↩︎</a>
+</li>
+<li id="ref-6">
+F. H. L. Essler, H. Frahm, F. Göhmann, A. Klümper, V. E. Korepin, The One-Dimensional Hubbard Model, Cambridge University Press (2005).
+<a href="https://doi.org/10.1017/CBO9780511534843" target="_blank" rel="noopener">doi.org/10.1017/CBO9780511534843</a>
+<a class="back" href="#cite-6-1" title="Back to text" aria-label="Back to citation 6">↩︎</a>
+</li>
+<li id="ref-7">
+A. Luther, V. J. Emery, Backward scattering in the one-dimensional electron gas, Phys. Rev. Lett. 33, 589 (1974).
+<a href="https://doi.org/10.1103/PhysRevLett.33.589" target="_blank" rel="noopener">doi.org/10.1103/PhysRevLett.33.589</a>
+<a class="back" href="#cite-7-1" title="Back to text" aria-label="Back to citation 7">↩︎</a>
+</li>
+<li id="ref-8">
+M. Nakamura, Tricritical behavior in the extended Hubbard chains, Phys. Rev. B 61, 16377 (2000).
+<a href="https://arxiv.org/abs/cond-mat/9909277" target="_blank" rel="noopener">arxiv.org/abs/cond-mat/9909277</a>
+<a class="back" href="#cite-8-1" title="Back to text" aria-label="Back to citation 8">↩︎</a>
+</li>
+<li id="ref-9">
+P. Sengupta, A. W. Sandvik, D. K. Campbell, Bond-order-wave phase and quantum phase transitions in the one-dimensional extended Hubbard model, Phys. Rev. B 65, 155113 (2002).
+<a href="https://arxiv.org/abs/cond-mat/0102141" target="_blank" rel="noopener">arxiv.org/abs/cond-mat/0102141</a>
+<a class="back" href="#cite-9-1" title="Back to text" aria-label="Back to citation 9.1">↩︎1</a>
+<a class="back" href="#cite-9-2" title="Back to text" aria-label="Back to citation 9.2">↩︎2</a>
+</li>
+<li id="ref-10">
+E. Jeckelmann, Ground-state phase diagram of a half-filled one-dimensional extended Hubbard model, Phys. Rev. Lett. 89, 236401 (2002).
+<a href="https://arxiv.org/abs/cond-mat/0204244" target="_blank" rel="noopener">arxiv.org/abs/cond-mat/0204244</a>
+<a class="back" href="#cite-10-1" title="Back to text" aria-label="Back to citation 10.1">↩︎1</a>
+<a class="back" href="#cite-10-2" title="Back to text" aria-label="Back to citation 10.2">↩︎2</a>
+</li>
+<li id="ref-11">
+A. W. Sandvik, L. Balents, D. K. Campbell, Ground state phases of the half-filled one-dimensional extended Hubbard model, Phys. Rev. Lett. 92, 236401 (2004).
+<a href="https://arxiv.org/abs/cond-mat/0401472" target="_blank" rel="noopener">arxiv.org/abs/cond-mat/0401472</a>
+<a class="back" href="#cite-11-1" title="Back to text" aria-label="Back to citation 11.1">↩︎1</a>
+<a class="back" href="#cite-11-2" title="Back to text" aria-label="Back to citation 11.2">↩︎2</a>
+</li>
+<li id="ref-12">
+C. N. Yang, C. P. Yang, One-dimensional chain of anisotropic spin-spin interactions, Phys. Rev. 150, 321 (1966).
+<a href="https://doi.org/10.1103/PhysRev.150.321" target="_blank" rel="noopener">doi.org/10.1103/PhysRev.150.321</a>
+<a class="back" href="#cite-12-1" title="Back to text" aria-label="Back to citation 12.1">↩︎1</a>
+<a class="back" href="#cite-12-2" title="Back to text" aria-label="Back to citation 12.2">↩︎2</a>
+</li>
+<li id="ref-13">
+R. Micnas, J. Ranninger, S. Robaszkiewicz, Superconductivity in narrow-band systems with local nonretarded attractive interactions, Rev. Mod. Phys. 62, 113 (1990).
+<a href="https://doi.org/10.1103/RevModPhys.62.113" target="_blank" rel="noopener">doi.org/10.1103/RevModPhys.62.113</a>
+<a class="back" href="#cite-13-1" title="Back to text" aria-label="Back to citation 13.1">↩︎1</a>
+<a class="back" href="#cite-13-2" title="Back to text" aria-label="Back to citation 13.2">↩︎2</a>
+<a class="back" href="#cite-13-3" title="Back to text" aria-label="Back to citation 13.3">↩︎3</a>
+<a class="back" href="#cite-13-4" title="Back to text" aria-label="Back to citation 13.4">↩︎4</a>
+</li>
+<li id="ref-14">
+J. E. Hirsch, Two-dimensional Hubbard model: numerical simulation study, Phys. Rev. B 31, 4403 (1985).
+<a href="https://doi.org/10.1103/PhysRevB.31.4403" target="_blank" rel="noopener">doi.org/10.1103/PhysRevB.31.4403</a>
+<a class="back" href="#cite-14-1" title="Back to text" aria-label="Back to citation 14">↩︎</a>
+</li>
+<li id="ref-15">
+C. N. Varney et al., Quantum Monte Carlo study of the two-dimensional fermion Hubbard model, Phys. Rev. B 80, 075116 (2009).
+<a href="https://doi.org/10.1103/PhysRevB.80.075116" target="_blank" rel="noopener">doi.org/10.1103/PhysRevB.80.075116</a>
+<a class="back" href="#cite-15-1" title="Back to text" aria-label="Back to citation 15">↩︎</a>
+</li>
+<li id="ref-16">
+A. W. Sandvik, Finite-size scaling of the ground-state parameters of the two-dimensional Heisenberg model, Phys. Rev. B 56, 11678 (1997).
+<a href="https://doi.org/10.1103/PhysRevB.56.11678" target="_blank" rel="noopener">doi.org/10.1103/PhysRevB.56.11678</a>
+<a class="back" href="#cite-16-1" title="Back to text" aria-label="Back to citation 16">↩︎</a>
+</li>
+<li id="ref-17">
+N. D. Mermin, H. Wagner, Absence of ferromagnetism or antiferromagnetism in one- or two-dimensional isotropic Heisenberg models, Phys. Rev. Lett. 17, 1133 (1966).
+<a href="https://doi.org/10.1103/PhysRevLett.17.1133" target="_blank" rel="noopener">doi.org/10.1103/PhysRevLett.17.1133</a>
+<a class="back" href="#cite-17-1" title="Back to text" aria-label="Back to citation 17.1">↩︎1</a>
+<a class="back" href="#cite-17-2" title="Back to text" aria-label="Back to citation 17.2">↩︎2</a>
+</li>
+<li id="ref-18">
+H. Terletska, T. Chen, E. Gull, Charge ordering and correlation effects in the extended Hubbard model, arXiv:1611.07861.
+<a href="https://arxiv.org/abs/1611.07861" target="_blank" rel="noopener">arxiv.org/abs/1611.07861</a>
+<a class="back" href="#cite-18-1" title="Back to text" aria-label="Back to citation 18">↩︎</a>
+</li>
+<li id="ref-19">
+J. Paki, H. Terletska, S. Iskakov, E. Gull, Charge order and antiferromagnetism in the extended Hubbard model, arXiv:1904.02249.
+<a href="https://arxiv.org/abs/1904.02249" target="_blank" rel="noopener">arxiv.org/abs/1904.02249</a>
+<a class="back" href="#cite-19-1" title="Back to text" aria-label="Back to citation 19">↩︎</a>
+</li>
+<li id="ref-20">
+S. A. Sousa-Júnior, N. C. Costa, R. R. dos Santos, The half-filled extended Hubbard model on a square lattice: phase boundaries from determinant quantum Monte Carlo simulations, arXiv:2304.08683.
+<a href="https://arxiv.org/abs/2304.08683" target="_blank" rel="noopener">arxiv.org/abs/2304.08683</a>
+<a class="back" href="#cite-20-1" title="Back to text" aria-label="Back to citation 20.1">↩︎1</a>
+<a class="back" href="#cite-20-2" title="Back to text" aria-label="Back to citation 20.2">↩︎2</a>
+</li>
+<li id="ref-21">
+K. J. Kapcia, A. Cichy, T. Kostyrko, The Hubbard models with short-range attraction and their generalizations (review), arXiv:2611.39562 (2026).
+<a href="https://arxiv.org/abs/2611.39562" target="_blank" rel="noopener">arxiv.org/abs/2611.39562</a>
+<a class="back" href="#cite-21-1" title="Back to text" aria-label="Back to citation 21.1">↩︎1</a>
+<a class="back" href="#cite-21-2" title="Back to text" aria-label="Back to citation 21.2">↩︎2</a>
+</li>
+<li id="ref-22">
+T. Paiva, R. R. dos Santos, R. T. Scalettar, P. J. H. Denteneer, Critical temperature for the two-dimensional attractive Hubbard model, Phys. Rev. B 69, 184501 (2004).
+<a href="https://arxiv.org/abs/cond-mat/0403397" target="_blank" rel="noopener">arxiv.org/abs/cond-mat/0403397</a>
+<a class="back" href="#cite-22-1" title="Back to text" aria-label="Back to citation 22">↩︎</a>
+</li>
+<li id="ref-23">
+H. Du, Q. Sun, Z. Xie, Y.-Y. He, Pairing order and condensate fraction across the BCS–BEC crossover in the two-dimensional attractive Hubbard model, arXiv:2610.06319 (2026).
+<a href="https://arxiv.org/abs/2610.06319" target="_blank" rel="noopener">arxiv.org/abs/2610.06319</a>
+<a class="back" href="#cite-23-1" title="Back to text" aria-label="Back to citation 23.1">↩︎1</a>
+<a class="back" href="#cite-23-2" title="Back to text" aria-label="Back to citation 23.2">↩︎2</a>
+</li>
+<li id="ref-24">
+R. Micnas, J. Ranninger, S. Robaszkiewicz, S. Tabor, Superconductivity in a narrow-band system with intersite electron pairing in two dimensions: a mean-field study, Phys. Rev. B 37, 9410 (1988).
+<a href="https://doi.org/10.1103/PhysRevB.37.9410" target="_blank" rel="noopener">doi.org/10.1103/PhysRevB.37.9410</a>
+<a class="back" href="#cite-24-1" title="Back to text" aria-label="Back to citation 24.1">↩︎1</a>
+<a class="back" href="#cite-24-2" title="Back to text" aria-label="Back to citation 24.2">↩︎2</a>
+</li>
+<li id="ref-25">
+M. Qin et al., Absence of superconductivity in the pure two-dimensional Hubbard model, Phys. Rev. X 10, 031016 (2020).
+<a href="https://arxiv.org/abs/1910.08931" target="_blank" rel="noopener">arxiv.org/abs/1910.08931</a>
+<a class="back" href="#cite-25-1" title="Back to text" aria-label="Back to citation 25">↩︎</a>
+</li>
+<li id="ref-26">
+H. Xu et al., Coexistence of superconductivity with partially filled stripes in the Hubbard model, Science 384, eadh7691 (2024).
+<a href="https://arxiv.org/abs/2303.08376" target="_blank" rel="noopener">arxiv.org/abs/2303.08376</a>
+<a class="back" href="#cite-26-1" title="Back to text" aria-label="Back to citation 26">↩︎</a>
+</li>
+<li id="ref-27">
+S. A. Sousa-Júnior, N. C. Costa, and R. R. dos Santos, “The half-filled extended Hubbard model on a square lattice: Phase boundaries from determinant quantum Monte Carlo simulations,” <em>Physical Review B</em> 109, 165102 (2024).
+<a href="https://doi.org/10.1103/PhysRevB.109.165102" target="_blank" rel="noopener">DOI: 10.1103/PhysRevB.109.165102</a> · <a href="https://arxiv.org/abs/2304.08683" target="_blank" rel="noopener">arXiv:2304.08683</a>
+<a class="back" href="#cite-27-1" title="Back to text" aria-label="Back to citation 27.1">↩︎1</a>
+<a class="back" href="#cite-27-2" title="Back to text" aria-label="Back to citation 27.2">↩︎2</a>
+</li>
+<li id="ref-28">
+R. Scholle, P. M. Bonetti, W. Metzner, and D. Vilardi, “Coexisting magnetic, charge, and superconducting orders in the two-dimensional Hubbard model,” <em>Physical Review B</em> 114, 185107 (2026).
+<a href="https://doi.org/10.1103/8ck6-482h" target="_blank" rel="noopener">DOI: 10.1103/8ck6-482h</a>
+<a class="back" href="#cite-28-1" title="Back to text" aria-label="Back to citation 28.1">↩︎1</a>
+<a class="back" href="#cite-28-2" title="Back to text" aria-label="Back to citation 28.2">↩︎2</a>
+</li>
+<li id="ref-29">
+W.-C. Chen, Y. Wang, and C.-C. Chen, “Superconducting phases of the square-lattice extended Hubbard model,” <em>Physical Review B</em> 108, 064514 (2023).
+<a href="https://doi.org/10.1103/PhysRevB.108.064514" target="_blank" rel="noopener">DOI: 10.1103/PhysRevB.108.064514</a>
+<a class="back" href="#cite-29-1" title="Back to text" aria-label="Back to citation 29">↩︎</a>
+</li>
+<li id="ref-30">
+“Extended Hubbard model on a honeycomb lattice,” <em>Physical Review B</em> 111, 155118 (2025).
+<a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.111.155118" target="_blank" rel="noopener">APS article page</a>
+<a class="back" href="#cite-30-1" title="Back to text" aria-label="Back to citation 30">↩︎</a>
+</li>
+<li id="ref-31">
+M. Qin, T. Schäfer, S. Andergassen, P. Corboz, and E. Gull, “The Hubbard Model: A Computational Perspective,” <em>Annual Review of Condensed Matter Physics</em> 13, 275–302 (2022).
+<a href="https://doi.org/10.1146/annurev-conmatphys-090921-033948" target="_blank" rel="noopener">DOI: 10.1146/annurev-conmatphys-090921-033948</a>
+<a class="back" href="#cite-31-1" title="Back to text" aria-label="Back to citation 31">↩︎</a>
+</li>
+<li id="ref-32">
+“Solutions of the Two-Dimensional Hubbard Model: Benchmarks and Results from a Wide Range of Numerical Algorithms,”
+<a href="https://escholarship.org/uc/item/7wg91008" target="_blank" rel="noopener">University of California eScholarship record and full text</a>
+<a class="back" href="#cite-32-1" title="Back to text" aria-label="Back to citation 32">↩︎</a>
+</li>
+<li id="ref-33">
+M. Yao, D. Wang, and Q.-H. Wang, “Determinant quantum Monte Carlo for the half-filled Hubbard model with nonlocal density-density interactions,” <em>Physical Review B</em> 106, 195121 (2022).
+<a href="https://doi.org/10.1103/PhysRevB.106.195121" target="_blank" rel="noopener">DOI: 10.1103/PhysRevB.106.195121</a> · <a href="https://arxiv.org/abs/2207.11555" target="_blank" rel="noopener">arXiv:2207.11555</a>
+<a class="back" href="#cite-33-1" title="Back to text" aria-label="Back to citation 33">↩︎</a>
+</li>
+<li id="ref-34">
+K. J. Kapcia, A. Cichy, and T. Kostyrko, “The Hubbard models with short-range attraction and their generalizations: Applications to high-temperature superconductivity and beyond,” <em>Acta Physica Polonica A</em> 150 (4), S188–S203 (2026).
+<a href="https://doi.org/10.12693/APhysPolA.150.S188" target="_blank" rel="noopener">DOI: 10.12693/APhysPolA.150.S188</a> · <a href="https://arxiv.org/abs/2611.39562" target="_blank" rel="noopener">arXiv:2611.39562</a>
+<a class="back" href="#cite-34-1" title="Back to text" aria-label="Back to citation 34.1">↩︎1</a>
+<a class="back" href="#cite-34-2" title="Back to text" aria-label="Back to citation 34.2">↩︎2</a>
+<a class="back" href="#cite-34-3" title="Back to text" aria-label="Back to citation 34.3">↩︎3</a>
+</li>
+<li id="ref-35">
+H. Du, Q. Sun, Z. Xie, and Y.-Y. He, “Pairing order and condensate fraction across the BCS-BEC crossover in the two-dimensional attractive Hubbard model,” arXiv:2610.06319 (2026).
+<a href="https://arxiv.org/abs/2610.06319" target="_blank" rel="noopener">arXiv:2610.06319</a>
+<a class="back" href="#cite-35-1" title="Back to text" aria-label="Back to citation 35">↩︎</a>
+</li>
+<li id="ref-36">
+S. P. Ionov, G. V. Ionova, A. T. Mailybaev, L. A. Manakova, and G. K. Semin, “Some theoretical aspects of charge and structural instability of crystal lattice and possibilities of its study in NQR spectroscopy,” <em>Izv. Akad. Nauk SSSR, Ser. Fiz.</em> 45, 589 (1981).
+<a href="https://link.aps.org/doi/10.1103/PhysRevB.26.3915" target="_blank" rel="noopener">Phys. Rev. B 26, 3915 (1982)</a>
+<a class="back" href="#cite-36-1" title="Back to text" aria-label="Back to citation 36.1">↩︎1</a>
+<a class="back" href="#cite-36-2" title="Back to text" aria-label="Back to citation 36.2">↩︎2</a>
+<a class="back" href="#cite-36-3" title="Back to text" aria-label="Back to citation 36.3">↩︎3</a>
+</li>
+<li id="ref-37">
+S. P. Ionov, V. S. Lubimov, E. F. Makarov, G. V. Ionova, and G. V. Uimin, “Spectrum of collective electronic excitations in semiconducting crystals of the Cs2SbCl6 type,” <em>Phys. Status Solidi B</em> 72 (2), 515–518 (1975).
+<a href="https://www.itp.ac.ru/en/publications/1975/" target="_blank" rel="noopener">ITP Publication Record</a>
+<a class="back" href="#cite-37-1" title="Back to text" aria-label="Back to citation 37.1">↩︎1</a>
+<a class="back" href="#cite-37-2" title="Back to text" aria-label="Back to citation 37.2">↩︎2</a>
+<a class="back" href="#cite-37-3" title="Back to text" aria-label="Back to citation 37.3">↩︎3</a>
+<a class="back" href="#cite-37-4" title="Back to text" aria-label="Back to citation 37.4">↩︎4</a>
+</li>
+<li id="ref-38">
+G. V. Ionova, E. F. Makarov, and S. P. Ionov, <em>Phys. Status Solidi B</em> 81, 671 (1977).
+<a href="https://link.aps.org/doi/10.1103/PhysRevB.24.1579" target="_blank" rel="noopener">Phys. Rev. B 24, 1579 (1981)</a>
+<a class="back" href="#cite-38-1" title="Back to text" aria-label="Back to citation 38.1">↩︎1</a>
+<a class="back" href="#cite-38-2" title="Back to text" aria-label="Back to citation 38.2">↩︎2</a>
+</li>
+<li id="ref-39">
+S. Robaszkiewicz, “Charge ordering and phase transitions in narrow-band systems,” <em>Phys. Rev. B</em> 20, 4171 (1979).
+<a href="https://link.aps.org/doi/10.1103/PhysRevB.26.3915" target="_blank" rel="noopener">Phys. Rev. B 26, 3915 (1982)</a>
+<a class="back" href="#cite-39-1" title="Back to text" aria-label="Back to citation 39.1">↩︎1</a>
+<a class="back" href="#cite-39-2" title="Back to text" aria-label="Back to citation 39.2">↩︎2</a>
+<a class="back" href="#cite-39-3" title="Back to text" aria-label="Back to citation 39.3">↩︎3</a>
+<a class="back" href="#cite-39-4" title="Back to text" aria-label="Back to citation 39.4">↩︎4</a>
+<a class="back" href="#cite-39-5" title="Back to text" aria-label="Back to citation 39.5">↩︎5</a>
+<a class="back" href="#cite-39-6" title="Back to text" aria-label="Back to citation 39.6">↩︎6</a>
+</li>
+<li id="ref-40">
+S. P. Ionov, G. V. Ionova, V. S. Lubimov, and E. F. Makarov, <em>Phys. Status Solidi B</em> 71, 11 (1975).
+<a href="https://link.aps.org/doi/10.1103/PhysRevB.23.1447" target="_blank" rel="noopener">Phys. Rev. B 23, 1447 (1981)</a>
+<a class="back" href="#cite-40-1" title="Back to text" aria-label="Back to citation 40.1">↩︎1</a>
+<a class="back" href="#cite-40-2" title="Back to text" aria-label="Back to citation 40.2">↩︎2</a>
+</li>
+</ol>
+</body>
+</html>
+
