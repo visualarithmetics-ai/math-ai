@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The mathematical properties of the year 2027: prime, twin prime, safe prime and superprime.">
+<title>2027 — Two Mathematical Discoveries</title>
+<style>
+:root{--ink:#171717;--muted:#666;--red:#a51e2d;--paper:#fbfaf8;--line:#d8d4cf;--soft:#f1eeea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+header{max-width:1080px;margin:auto;padding:24px 24px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font:700 .78rem/1.2 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;cursor:pointer;font: .9rem Arial,sans-serif;transition:.2s}
+.lang:hover,.lang[aria-pressed="true"]{border-color:var(--red);background:#f8e9eb}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#fff;color:var(--ink);text-decoration:none;font: .8rem Arial,sans-serif}
+.back:hover{border-color:var(--red);color:var(--red)}
+main{max-width:1080px;margin:0 auto;padding:30px 24px 54px}
+h1{text-align:center;text-transform:uppercase;letter-spacing:.055em;font-size:clamp(1.7rem,4vw,3.2rem);line-height:1.12;margin:26px auto 28px;max-width:900px}
+.year{text-align:center;color:var(--red);font-size:clamp(6rem,22vw,14rem);font-weight:700;line-height:.9;letter-spacing:-.055em;margin:28px 0 34px}
+.intro{text-align:center;color:var(--muted);max-width:700px;margin:0 auto 34px;font-size:1.08rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.fact{border-top:2px solid var(--ink);padding:14px 5px 16px}
+.fact h2{font-size:1.25rem;text-transform:uppercase;letter-spacing:.045em;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;background:var(--red);color:#fff;font:700 .95rem Arial,sans-serif}
+.fact p{margin:5px 0 5px 39px;font-size:1.08rem}
+.red{color:var(--red);font-weight:700}
+.formula{font-variant-numeric:lining-nums tabular-nums}
+.timeline{margin:45px auto 0;padding:24px 12px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;text-align:center;gap:12px}
+.time-year{font-size:clamp(1.3rem,3vw,2rem);font-weight:700}
+.time-year.current{color:var(--red)}
+.dot{font: .85rem Arial,sans-serif;color:var(--muted);margin-top:5px}
+.arrow{font: .95rem Arial,sans-serif;color:var(--muted);margin:8px 0}
+.timeline-note{text-align:center;font-size:1.05rem;margin:25px auto 8px;max-width:720px}
+.smallnote{text-align:center;color:var(--muted);font-size:.9rem;margin:8px auto 28px}
+.details{margin:32px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.details h2{margin:0 0 10px;font-size:1.35rem}
+.details p{margin:8px 0}
+.theory{margin-top:42px}.theory h3{font-size:1.12rem;margin:23px 0 7px}.theory p{line-height:1.7}.theory .formula{padding:10px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.links{margin-top:28px}
+.links h2{font-size:1.3rem}
+.links ul{padding-left:22px}
+a{color:#8e1826;text-underline-offset:3px}
+a:hover{color:#5d0c16}
+footer{max-width:1080px;margin:auto;padding:0 24px 30px;text-align:center;color:var(--muted);font: .78rem Arial,sans-serif}
+@media(max-width:650px){main{padding:18px 17px 38px}.grid{grid-template-columns:1fr;gap:12px}.fact p{margin-left:39px}.timeline{grid-template-columns:1fr;gap:15px}.year{margin:24px 0 28px}.details{padding:18px}}
+@media print{.controls,.back{display:none}body{background:#fff}.details{background:#fff}}
+
+/* Second mathematical discovery */
+.digits-section{margin:64px 0 0;padding:clamp(22px,4vw,48px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px #00000008}
+.digits-section h2.digits-title{text-align:center;color:var(--red);font-size:clamp(3.5rem,12vw,7rem);line-height:1;margin:8px 0 12px}
+.digits-subtitle{text-align:center;font-size:clamp(1.15rem,2.6vw,1.65rem);margin:0 auto 30px}
+.digits-equation{max-width:760px;margin:0 auto;text-align:center;font-size:clamp(1.05rem,2.8vw,1.8rem);line-height:1.9;overflow-wrap:anywhere}
+.digits-equation .step{display:block;margin:7px 0}
+.digits-blue{color:#173f91}
+.digits-result{display:inline-block;color:var(--red);border:2px solid var(--red);padding:0 12px;margin-left:8px}
+.digits-claim{text-align:center;font-size:clamp(1.15rem,2.5vw,1.55rem);line-height:1.45;font-weight:bold;margin:34px auto 12px;max-width:760px}
+.digits-general{text-align:center;font-size:clamp(1.5rem,3.5vw,2.4rem);margin:20px 0}
+.digits-definition{text-align:center;font-size:clamp(1rem,2vw,1.3rem);color:#333}
+.digits-note{margin:28px auto 0;max-width:760px;padding:18px 20px;background:#fafafa;border-left:3px solid var(--red);font:1rem/1.65 Arial,sans-serif;color:#333}
+.digits-source{text-align:right;margin-top:28px;color:var(--muted);font: .85rem Arial,sans-serif}
+.digits-source a{color:#173f91}
+@media(max-width:650px){.digits-section{padding:20px 15px}.digits-equation{line-height:1.7}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topbar">
+  <div class="brand" data-t="brand">Mathematical calendar · 2027</div>
+  <div class="controls" aria-label="Choose language">
+   <button class="lang" data-lang="en" aria-pressed="true" title="English">🇬🇧</button>
+   <button class="lang" data-lang="ru" aria-pressed="false" title="Русский">🇷🇺</button>
+   <button class="lang" data-lang="lt" aria-pressed="false" title="Lietuvių">🇱🇹</button>
+   <button class="lang" data-lang="de" aria-pressed="false" title="Deutsch">🇩🇪</button>
+   <button class="lang" data-lang="fr" aria-pressed="false" title="Français">🇫🇷</button>
+   <button class="lang" data-lang="pl" aria-pressed="false" title="Polski">🇵🇱</button>
+   <button class="lang" data-lang="es" aria-pressed="false" title="Español">🇪🇸</button>
+   <button class="lang" data-lang="kk" aria-pressed="false" title="Қазақша">🇰🇿</button>
+  </div>
+  <a class="back" href="javascript:history.back()" data-t="back">↩ Back</a>
+ </div>
+</header>
+<main>
+ <h1 data-t="headline">The rarest New Year in 1,848 years</h1>
+ <p class="intro" data-t="intro">The year 2027 brings together four prime-number properties in one calendar year.</p>
+ <div class="year" aria-label="2027">2027</div>
+
+ <section class="grid" aria-label="Four mathematical properties">
+  <article class="fact">
+   <h2><span class="num">1</span><span data-t="prime">Prime</span></h2>
+   <p><span class="red">2027</span> <span data-t="isprime">is a prime number.</span></p>
+  </article>
+  <article class="fact">
+   <h2><span class="num">2</span><span data-t="twin">Twin prime</span></h2>
+   <p><span class="red">2027</span> <span data-t="and">and</span> <strong>2029</strong> <span data-t="bothprime">are both prime numbers; their difference is 2.</span></p>
+  </article>
+  <article class="fact">
+   <h2><span class="num">3</span><span data-t="safe">Safe prime</span></h2>
+   <p class="formula">(2027 − 1) / 2 = <strong>1013</strong></p>
+   <p><strong>1013</strong> <span data-t="isalso">is also prime.</span></p>
+  </article>
+  <article class="fact">
+   <h2><span class="num">4</span><span data-t="super">Superprime</span></h2>
+   <p><span class="red">2027</span> <span data-t="is307">is the 307th prime number.</span></p>
+   <p><strong>307</strong> <span data-t="primeitself">is prime as well.</span></p>
+  </article>
+ </section>
+
+ <section class="timeline" aria-label="Previous and next years">
+  <div>
+   <div class="time-year">179 AD</div>
+   <div class="dot" data-t="previous">Previous year</div>
+   <div class="arrow">← 1,848 <span data-t="years">years</span> →</div>
+  </div>
+  <div>
+   <div class="time-year current">2027 AD</div>
+   <div class="dot" data-t="present">The year in focus</div>
+   <div class="arrow">◉</div>
+  </div>
+  <div>
+   <div class="time-year">4787 AD</div>
+   <div class="dot" data-t="next">Next year</div>
+   <div class="arrow">← 2,760 <span data-t="years">years</span> →</div>
+  </div>
+ </section>
+
+ <p class="timeline-note" data-t="conclusion">The previous year satisfying all four properties was 179 AD. The next one will be 4787 AD.</p>
+ <p class="smallnote" data-t="scope">The twin-prime condition is counted only for pairs of the form (p, p + 2).</p>
+
+ <section class="details">
+  <h2 data-t="meaning">What do these terms mean?</h2>
+  <p data-t="defprime"><strong>Prime number:</strong> an integer greater than 1 with exactly two positive divisors, 1 and itself.</p>
+  <p data-t="deftwin"><strong>Twin primes:</strong> a pair of prime numbers that differ by 2.</p>
+  <p data-t="defsafe"><strong>Safe prime:</strong> a prime number p for which (p − 1) / 2 is also prime.</p>
+  <p data-t="defsuper"><strong>Superprime:</strong> a prime number whose position in the ordered sequence of primes is itself a prime number.</p>
+ </section>
+
+ 
+<section class="details theory" aria-labelledby="theory-title">
+  <h2 id="theory-title" data-x="theoryTitle">Prime numbers: the basic ideas and the great theorem</h2>
+  <h3 data-x="whatTitle">1. What is a prime number?</h3>
+  <p data-x="whatText">A prime number is a natural number greater than 1 that has exactly two positive divisors: 1 and itself. For example, 2, 3, 5, 7 and 11 are prime. A composite number has more than two positive divisors: for example, 12 = 2 × 2 × 3. The number 1 is neither prime nor composite. The number 2 is the only even prime; every other prime is odd.</p>
+  <h3 data-x="arithTitle">2. The fundamental theorem of arithmetic</h3>
+  <p data-x="arithText">Every integer greater than 1 can be written as a product of prime numbers, and this factorization is unique apart from the order of the factors. For example, 60 = 2² × 3 × 5. This is why primes are often described as the basic building blocks of the whole numbers.</p>
+  <h3 data-x="twinTitle">3. Twin primes</h3>
+  <p data-x="twinText">Twin primes are two prime numbers whose difference is exactly 2. Examples include (3, 5), (11, 13) and (2027, 2029). The term describes a pair, not a special kind of individual number.</p>
+  <h3 data-x="safeTitle">4. Safe prime</h3>
+  <p data-x="safeText">A prime number p is called a safe prime when (p − 1) / 2 is also prime. For 2027, this value is 1013, which is prime. The related term “Sophie Germain prime” describes the smaller number q when both q and 2q + 1 are prime. Thus 1013 is a Sophie Germain prime and 2027 is its safe-prime partner.</p>
+  <h3 data-x="superTitle">5. Superprime (prime-indexed prime)</h3>
+  <p data-x="superText">A superprime is a prime whose position in the ordered list of primes is itself prime. The primes begin 2 (1st), 3 (2nd), 5 (3rd), 7 (4th), 11 (5th) … Since 2027 is the 307th prime and 307 is also prime, 2027 is a superprime. The word “superprime” is a mathematical term for this indexing property.</p>
+  <h3 data-x="pntTitle">6. The prime number theorem</h3>
+  <p data-x="pntText">The prime number theorem describes how prime numbers are distributed among the positive integers. Let π(x) mean the number of primes less than or equal to x. The theorem states that, for large x, this count is approximately x divided by the natural logarithm of x:</p>
+  <p class="formula" style="text-align:center;font-size:1.45rem"><strong>π(x) ~ x / ln(x)</strong></p>
+  <p data-x="pntExplain">The symbol “~” means that the ratio of the two expressions tends to 1 as x grows without limit. The natural logarithm ln(x) is the logarithm to base e, where e is approximately 2.71828. The theorem does not give the exact location of each prime; it gives an increasingly accurate estimate of how many primes occur up to a large bound.</p>
+  <p data-x="pntExample">For example, up to 1,000,000 there are 78,498 primes. The approximation x / ln(x) gives about 72,382. The estimate is not exact, but its relative accuracy improves as x becomes larger.</p>
+  <p data-x="pntDensity">The same result can be read as a density rule: near a large number x, roughly one integer out of every ln(x) integers is prime. Since ln(x) grows slowly, primes become less frequent, but they do not disappear. The typical gap between nearby primes is also on the scale of ln(x), although individual gaps can be much smaller or larger.</p>
+  <p data-x="pntHistory">The theorem was proved independently in 1896 by Jacques Hadamard and Charles-Jean de la Vallée Poussin. It is one of the central results of number theory.</p>
+  <h3 data-x="meaningTitle">7. Why this matters for 2027</h3>
+  <p data-x="meaningText">The four labels attached to 2027 describe different features: primality of the number itself; its pairing with the nearby prime 2029; the primality of the related number 1013; and the fact that its rank, 307, is prime. The prime number theorem provides the wider picture: although primes become less frequent among larger integers, they never run out.</p>
+ </section>
+
+<section class="digits-section" id="hidden-digits" aria-labelledby="digits-heading">
+ <h2 class="digits-title" id="digits-heading">2027</h2>
+ <p class="digits-subtitle" data-d="subtitle">A number hidden in its own digits.</p>
+ <div class="digits-equation" aria-label="Calculation">
+  <span class="step">2027 = 2<sup class="digits-blue">(2+0+2+7)</sup> − 2<span class="digits-blue">(2 + 0 + 2 + 7)</span></span>
+  <span class="step">+ 2<sup class="digits-blue">(2+0+2+7)−(2+0+2+7)</sup></span>
+  <span class="step">= 2<sup>11</sup> − 2(11) + 2<sup>0</sup></span>
+  <span class="step">= 2048 − 22 + 1</span>
+  <span class="step">= <span class="digits-result">2027</span></span>
+ </div>
+ <div class="divider" style="margin:38px 0 24px;border-top:1px solid var(--line)"></div>
+ <p class="digits-claim" data-d="claim">The only four-digit positive integer satisfying</p>
+ <div class="digits-general">n = 2<sup>S(n)</sup> − 2S(n) + 1</div>
+ <p class="digits-definition" data-d="definition"><i>S(n)</i> is the sum of the digits of <i>n</i>.</p>
+ <div class="digits-note" data-d="note">For 2027: S(2027) = 2 + 0 + 2 + 7 = 11. Thus the right-hand side is 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.</div>
+ <div class="digits-source" data-d="source">Mathematical note · 2027</div>
+</section>
+
+</main>
+<footer data-t="footer">Mathematical properties and year-to-year distances shown in this page.</footer>
+<script>
+const translations={
+en:{
+brand:"Mathematical calendar · 2027",back:"↩ Back",headline:"The rarest New Year in 1,848 years",
+intro:"The year 2027 brings together four prime-number properties in one calendar year.",
+prime:"Prime",isprime:"is a prime number.",twin:"Twin prime",and:"and",bothprime:"are both prime numbers; their difference is 2.",
+safe:"Safe prime",isalso:"is also prime.",super:"Superprime",is307:"is the 307th prime number.",primeitself:"is prime as well.",
+previous:"Previous year",years:"years",present:"The year in focus",next:"Next year",
+conclusion:"The previous year satisfying all four properties was 179 AD. The next one will be 4787 AD.",
+scope:"The twin-prime condition is counted only for pairs of the form (p, p + 2).",
+meaning:"What do these terms mean?",
+defprime:"Prime number: an integer greater than 1 with exactly two positive divisors, 1 and itself.",
+deftwin:"Twin primes: a pair of prime numbers that differ by 2.",
+defsafe:"Safe prime: a prime number p for which (p − 1) / 2 is also prime.",
+defsuper:"Superprime: a prime number whose position in the ordered sequence of primes is itself a prime number.",
+references:"Further reading",footer:"Mathematical properties and year-to-year distances shown in this page."
+},
+ru:{
+brand:"Математический календарь · 2027",back:"↩ Назад",headline:"Самый редкий Новый год за 1848 лет",
+intro:"В 2027 году одновременно выполняются четыре свойства, связанные с простыми числами.",
+prime:"Простое число",isprime:"— простое число.",twin:"Простые-близнецы",and:"и",bothprime:"— оба простые числа; разность между ними равна 2.",
+safe:"Безопасное простое число",isalso:"— также простое число.",super:"Суперпростое число",is307:"— 307-е простое число.",primeitself:"— тоже простое число.",
+previous:"Предыдущий год",years:"лет",present:"Рассматриваемый год",next:"Следующий год",
+conclusion:"Предыдущий год, удовлетворявший всем четырём условиям, — 179 год н. э. Следующий — 4787 год н. э.",
+scope:"Учитываются только пары простых-близнецов вида (p, p + 2).",
+meaning:"Что означают эти термины?",
+defprime:"Простое число: натуральное число больше 1, имеющее ровно два положительных делителя — 1 и само себя.",
+deftwin:"Простые-близнецы: пара простых чисел, разность между которыми равна 2.",
+defsafe:"Безопасное простое число: простое число p, для которого число (p − 1) / 2 также является простым.",
+defsuper:"Суперпростое число: простое число, порядковый номер которого в последовательности простых чисел также является простым.",
+references:"Дополнительные материалы",footer:"На странице представлены математические свойства и расстояния между указанными годами."
+},
+lt:{
+brand:"Matematinis kalendorius · 2027",back:"↩ Atgal",headline:"Rečiausi Naujieji metai per 1 848 metų",
+intro:"2027 metais vienu metu galioja keturios savybės, susijusios su pirminiais skaičiais.",
+prime:"Pirminis skaičius",isprime:"yra pirminis skaičius.",twin:"Pirminių skaičių dvyniai",and:"ir",bothprime:"abu yra pirminiai skaičiai; jų skirtumas yra 2.",
+safe:"Saugusis pirminis skaičius",isalso:"taip pat yra pirminis skaičius.",super:"Superpirminis skaičius",is307:"yra 307-asis pirminis skaičius.",primeitself:"taip pat yra pirminis.",
+previous:"Ankstesni metai",years:"metai",present:"Nagrinėjami metai",next:"Kiti metai",
+conclusion:"Ankstesni metai, atitikę visas keturias savybes, buvo 179 m. Kiti tokie metai bus 4787 m.",
+scope:"Įskaičiuojamos tik pirminių dvynių poros, kurių forma (p, p + 2).",
+meaning:"Ką reiškia šie terminai?",
+defprime:"Pirminis skaičius: natūralusis skaičius, didesnis už 1, turintis tik du teigiamus daliklius: 1 ir save patį.",
+deftwin:"Pirminių skaičių dvyniai: du pirminiai skaičiai, kurių skirtumas lygus 2.",
+defsafe:"Saugusis pirminis skaičius: pirminis skaičius p, kai (p − 1) / 2 taip pat yra pirminis.",
+defsuper:"Superpirminis skaičius: pirminis skaičius, kurio eilės numeris pirminių skaičių sekoje taip pat yra pirminis.",
+references:"Papildoma informacija",footer:"Puslapyje pateikiamos matematinės savybės ir atstumai tarp nurodytų metų."
+},
+de:{
+brand:"Mathematischer Kalender · 2027",back:"↩ Zurück",headline:"Das seltenste Neujahr seit 1.848 Jahren",
+intro:"Im Jahr 2027 treffen vier Eigenschaften von Primzahlen gleichzeitig zusammen.",
+prime:"Primzahl",isprime:"ist eine Primzahl.",twin:"Primzahlzwillinge",and:"und",bothprime:"sind beide Primzahlen; ihre Differenz beträgt 2.",
+safe:"Sichere Primzahl",isalso:"ist ebenfalls eine Primzahl.",super:"Superprimzahl",is307:"ist die 307. Primzahl.",primeitself:"ist ebenfalls prim.",
+previous:"Vorheriges Jahr",years:"Jahre",present:"Betrachtetes Jahr",next:"Nächstes Jahr",
+conclusion:"Das vorherige Jahr, das alle vier Eigenschaften erfüllte, war 179 n. Chr. Das nächste wird 4787 n. Chr. sein.",
+scope:"Berücksichtigt werden nur Primzahlzwillinge der Form (p, p + 2).",
+meaning:"Was bedeuten diese Begriffe?",
+defprime:"Primzahl: eine ganze Zahl größer als 1 mit genau zwei positiven Teilern, 1 und sich selbst.",
+deftwin:"Primzahlzwillinge: zwei Primzahlen, deren Differenz 2 beträgt.",
+defsafe:"Sichere Primzahl: eine Primzahl p, für die auch (p − 1) / 2 prim ist.",
+defsuper:"Superprimzahl: eine Primzahl, deren Position in der geordneten Folge der Primzahlen ebenfalls eine Primzahl ist.",
+references:"Weiterführende Informationen",footer:"Diese Seite zeigt mathematische Eigenschaften und Abstände zwischen den genannten Jahren."
+},
+fr:{
+brand:"Calendrier mathématique · 2027",back:"↩ Retour",headline:"Le Nouvel An le plus rare depuis 1 848 ans",
+intro:"En 2027, quatre propriétés liées aux nombres premiers sont réunies dans une même année.",
+prime:"Nombre premier",isprime:"est un nombre premier.",twin:"Nombres premiers jumeaux",and:"et",bothprime:"sont tous deux premiers ; leur différence est égale à 2.",
+safe:"Nombre premier sûr",isalso:"est également premier.",super:"Nombre superpremier",is307:"est le 307e nombre premier.",primeitself:"est lui aussi premier.",
+previous:"Année précédente",years:"ans",present:"Année étudiée",next:"Année suivante",
+conclusion:"La précédente année satisfaisant les quatre propriétés était 179 apr. J.-C. La prochaine sera 4787 apr. J.-C.",
+scope:"Seules les paires de nombres premiers jumeaux de la forme (p, p + 2) sont prises en compte.",
+meaning:"Que signifient ces termes ?",
+defprime:"Nombre premier : entier supérieur à 1 qui possède exactement deux diviseurs positifs, 1 et lui-même.",
+deftwin:"Nombres premiers jumeaux : deux nombres premiers dont la différence est 2.",
+defsafe:"Nombre premier sûr : nombre premier p tel que (p − 1) / 2 soit également premier.",
+defsuper:"Nombre superpremier : nombre premier dont le rang dans la suite ordonnée des nombres premiers est lui-même premier.",
+references:"Pour en savoir plus",footer:"Cette page présente les propriétés mathématiques et les écarts entre les années indiquées."
+},
+pl:{
+brand:"Kalendarz matematyczny · 2027",back:"↩ Wstecz",headline:"Najrzadszy Nowy Rok od 1848 lat",
+intro:"W roku 2027 jednocześnie występują cztery własności związane z liczbami pierwszymi.",
+prime:"Liczba pierwsza",isprime:"jest liczbą pierwszą.",twin:"Bliźniacze liczby pierwsze",and:"i",bothprime:"obie są liczbami pierwszymi; różnią się o 2.",
+safe:"Bezpieczna liczba pierwsza",isalso:"również jest liczbą pierwszą.",super:"Liczba superpierwsza",is307:"jest 307. liczbą pierwszą.",primeitself:"również jest liczbą pierwszą.",
+previous:"Poprzedni rok",years:"lat",present:"Analizowany rok",next:"Następny rok",
+conclusion:"Poprzednim rokiem spełniającym wszystkie cztery warunki był 179 r. n.e. Następnym będzie 4787 r. n.e.",
+scope:"Uwzględniane są wyłącznie pary bliźniaczych liczb pierwszych postaci (p, p + 2).",
+meaning:"Co oznaczają te pojęcia?",
+defprime:"Liczba pierwsza: liczba naturalna większa od 1, mająca dokładnie dwa dodatnie dzielniki: 1 i samą siebie.",
+deftwin:"Bliźniacze liczby pierwsze: para liczb pierwszych różniących się o 2.",
+defsafe:"Bezpieczna liczba pierwsza: liczba pierwsza p, dla której (p − 1) / 2 również jest liczbą pierwszą.",
+defsuper:"Liczba superpierwsza: liczba pierwsza, której pozycja w uporządkowanym ciągu liczb pierwszych także jest liczbą pierwszą.",
+references:"Dalsza lektura",footer:"Strona przedstawia własności matematyczne i odstępy między wskazanymi latami."
+},
+es:{
+brand:"Calendario matemático · 2027",back:"↩ Volver",headline:"El Año Nuevo más raro en 1.848 años",
+intro:"En 2027 coinciden cuatro propiedades relacionadas con los números primos.",
+prime:"Número primo",isprime:"es un número primo.",twin:"Primos gemelos",and:"y",bothprime:"son ambos números primos; su diferencia es 2.",
+safe:"Primo seguro",isalso:"también es primo.",super:"Superprimo",is307:"es el 307.º número primo.",primeitself:"también es primo.",
+previous:"Año anterior",years:"años",present:"Año analizado",next:"Año siguiente",
+conclusion:"El año anterior que cumplió las cuatro propiedades fue el 179 d. C. El siguiente será el 4787 d. C.",
+scope:"Solo se cuentan parejas de primos gemelos de la forma (p, p + 2).",
+meaning:"¿Qué significan estos términos?",
+defprime:"Número primo: número entero mayor que 1 con exactamente dos divisores positivos, 1 y él mismo.",
+deftwin:"Primos gemelos: una pareja de números primos cuya diferencia es 2.",
+defsafe:"Primo seguro: número primo p para el que (p − 1) / 2 también es primo.",
+defsuper:"Superprimo: número primo cuya posición en la secuencia ordenada de números primos también es un número primo.",
+references:"Para saber más",footer:"Esta página presenta propiedades matemáticas y distancias entre los años indicados."
+}
+};
+translations.kk={
+brand:"Математикалық күнтізбе · 2027",back:"↩ Артқа",headline:"1 848 жылдағы ең сирек Жаңа жыл",
+intro:"2027 жылы жай сандарға қатысты төрт қасиет бір күнтізбелік жылда қатар орындалады.",
+prime:"Жай сан",isprime:"— жай сан.",twin:"Егіз жай сандар",and:"және",bothprime:"екеуі де жай сандар; айырмасы 2-ге тең.",
+safe:"Қауіпсіз жай сан",isalso:"да жай сан.",super:"Супержай сан",is307:"— 307-ші жай сан.",primeitself:"да жай сан.",
+previous:"Алдыңғы жыл",years:"жыл",present:"Қарастырылып отырған жыл",next:"Келесі жыл",
+conclusion:"Төрт қасиеттің бәріне сай келген алдыңғы жыл — біздің заманымыздың 179 жылы. Келесі осындай жыл — 4787 жыл.",
+scope:"Тек (p, p + 2) түріндегі егіз жай сандар жұптары есепке алынады.",
+meaning:"Бұл терминдер нені білдіреді?",
+defprime:"Жай сан: 1-ден үлкен, дәл екі оң бөлгіші бар бүтін сан — 1 және сол санның өзі.",
+deftwin:"Егіз жай сандар: айырмасы 2-ге тең болатын екі жай сан.",
+defsafe:"Қауіпсіз жай сан: (p − 1) / 2 саны да жай болатын p жай саны.",
+defsuper:"Супержай сан: реттелген жай сандар тізбегіндегі орны да жай сан болатын жай сан.",
+references:"Қосымша оқу",footer:"Бұл бетте математикалық қасиеттер мен көрсетілген жылдар арасындағы аралықтар берілген."
+};
+
+const digitTranslations={
+en:{subtitle:"A number hidden in its own digits.",claim:"The only four-digit positive integer satisfying",definition:"S(n) is the sum of the digits of n.",note:"For 2027: S(2027) = 2 + 0 + 2 + 7 = 11. Thus the right-hand side is 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.",source:"Image source:"},
+ru:{subtitle:"Число, скрытое в собственных цифрах.",claim:"Единственное четырёхзначное положительное целое число, удовлетворяющее условию",definition:"S(n) — сумма цифр числа n.",note:"Для числа 2027: S(2027) = 2 + 0 + 2 + 7 = 11. Поэтому правая часть равна 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.",source:"Источник изображения:"},
+lt:{subtitle:"Skaičius, paslėptas jo paties skaitmenyse.",claim:"Vienintelis keturženklis teigiamas sveikasis skaičius, tenkinantis sąlygą",definition:"S(n) — skaičiaus n skaitmenų suma.",note:"Skaičiui 2027: S(2027) = 2 + 0 + 2 + 7 = 11. Todėl dešinioji pusė lygi 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.",source:"Paveikslėlio šaltinis:"},
+kk:{subtitle:"Өз цифрларының ішінде жасырынған сан.",claim:"Төмендегі шартты қанағаттандыратын жалғыз төрт таңбалы оң бүтін сан",definition:"S(n) — n санының цифрларының қосындысы.",note:"2027 саны үшін: S(2027) = 2 + 0 + 2 + 7 = 11. Сондықтан өрнектің оң жағы 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027 болады.",source:"Сурет көзі:"},
+pl:{subtitle:"Liczba ukryta we własnych cyfrach.",claim:"Jedyna czterocyfrowa dodatnia liczba całkowita spełniająca warunek",definition:"S(n) — suma cyfr liczby n.",note:"Dla liczby 2027: S(2027) = 2 + 0 + 2 + 7 = 11. Zatem prawa strona wynosi 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.",source:"Źródło ilustracji:"},
+de:{subtitle:"Eine Zahl, die in ihren eigenen Ziffern verborgen ist.",claim:"Die einzige vierstellige positive ganze Zahl, die folgende Bedingung erfüllt",definition:"S(n) ist die Ziffernsumme der Zahl n.",note:"Für 2027 gilt: S(2027) = 2 + 0 + 2 + 7 = 11. Daher ist die rechte Seite 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.",source:"Bildquelle:"},
+fr:{subtitle:"Un nombre caché dans ses propres chiffres.",claim:"Le seul entier positif à quatre chiffres satisfaisant la condition",definition:"S(n) désigne la somme des chiffres de n.",note:"Pour 2027 : S(2027) = 2 + 0 + 2 + 7 = 11. Le membre de droite vaut donc 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.",source:"Source de l’image :"},
+es:{subtitle:"Un número oculto en sus propias cifras.",claim:"El único entero positivo de cuatro cifras que satisface la condición",definition:"S(n) es la suma de las cifras de n.",note:"Para 2027: S(2027) = 2 + 0 + 2 + 7 = 11. Por tanto, el lado derecho es 2¹¹ − 2·11 + 1 = 2048 − 22 + 1 = 2027.",source:"Fuente de la imagen:"}
+};
+
+
+const theoryTranslations={
+en:{theoryTitle:"Prime numbers: the basic ideas and the great theorem",whatTitle:"1. What is a prime number?",whatText:"A prime number is a natural number greater than 1 that has exactly two positive divisors: 1 and itself. For example, 2, 3, 5, 7 and 11 are prime. A composite number has more than two positive divisors: for example, 12 = 2 × 2 × 3. The number 1 is neither prime nor composite. The number 2 is the only even prime; every other prime is odd.",arithTitle:"2. The fundamental theorem of arithmetic",arithText:"Every integer greater than 1 can be written as a product of prime numbers, and this factorization is unique apart from the order of the factors. For example, 60 = 2² × 3 × 5. This is why primes are often described as the basic building blocks of the whole numbers.",twinTitle:"3. Twin primes",twinText:"Twin primes are two prime numbers whose difference is exactly 2. Examples include (3, 5), (11, 13) and (2027, 2029). The term describes a pair, not a special kind of individual number.",safeTitle:"4. Safe prime",safeText:"A prime number p is called a safe prime when (p − 1) / 2 is also prime. For 2027, this value is 1013, which is prime. The related term “Sophie Germain prime” describes the smaller number q when both q and 2q + 1 are prime. Thus 1013 is a Sophie Germain prime and 2027 is its safe-prime partner.",superTitle:"5. Superprime (prime-indexed prime)",superText:"A superprime is a prime whose position in the ordered list of primes is itself prime. The primes begin 2 (1st), 3 (2nd), 5 (3rd), 7 (4th), 11 (5th) … Since 2027 is the 307th prime and 307 is also prime, 2027 is a superprime. The word “superprime” is a mathematical term for this indexing property.",pntTitle:"6. The prime number theorem",pntText:"The prime number theorem describes how prime numbers are distributed among the positive integers. Let π(x) mean the number of primes less than or equal to x. The theorem states that, for large x, this count is approximately x divided by the natural logarithm of x:",pntExplain:"The symbol “~” means that the ratio of the two expressions tends to 1 as x grows without limit. The natural logarithm ln(x) is the logarithm to base e, where e is approximately 2.71828. The theorem does not give the exact location of each prime; it gives an increasingly accurate estimate of how many primes occur up to a large bound.",pntExample:"For example, up to 1,000,000 there are 78,498 primes. The approximation x / ln(x) gives about 72,382. The estimate is not exact, but its relative accuracy improves as x becomes larger.",pntDensity:"The same result can be read as a density rule: near a large number x, roughly one integer out of every ln(x) integers is prime. Since ln(x) grows slowly, primes become less frequent, but they do not disappear. The typical gap between nearby primes is also on the scale of ln(x), although individual gaps can be much smaller or larger.",pntHistory:"The theorem was proved independently in 1896 by Jacques Hadamard and Charles-Jean de la Vallée Poussin. It is one of the central results of number theory.",meaningTitle:"7. Why this matters for 2027",meaningText:"The four labels attached to 2027 describe different features: primality of the number itself; its pairing with the nearby prime 2029; the primality of the related number 1013; and the fact that its rank, 307, is prime. The prime number theorem provides the wider picture: although primes become less frequent among larger integers, they never run out."},
+ru:{theoryTitle:"Простые числа: основные понятия и главная теорема",whatTitle:"1. Что такое простое число?",whatText:"Простое число — натуральное число больше 1, имеющее ровно два положительных делителя: 1 и само себя. Например, 2, 3, 5, 7 и 11 — простые. Составное число имеет более двух положительных делителей: например, 12 = 2 × 2 × 3. Число 1 не является ни простым, ни составным. Число 2 — единственное чётное простое; все остальные простые числа нечётные.",arithTitle:"2. Основная теорема арифметики",arithText:"Каждое натуральное число больше 1 можно представить в виде произведения простых чисел. Такое разложение единственно, если не учитывать порядок множителей. Например, 60 = 2² × 3 × 5. Поэтому простые числа называют фундаментальными строительными элементами натуральных чисел.",twinTitle:"3. Простые числа-близнецы",twinText:"Простые числа-близнецы — это два простых числа, разность между которыми равна ровно 2. Примеры: (3, 5), (11, 13) и (2027, 2029). Термин обозначает пару чисел, а не особый вид отдельного числа.",safeTitle:"4. Безопасное простое число",safeText:"Простое число p называется безопасным, если (p − 1) / 2 также является простым. Для 2027 это число 1013, которое действительно простое. Связанный термин «простое число Софи Жермен» обозначает число q, если и q, и 2q + 1 простые. Следовательно, 1013 — простое число Софи Жермен, а 2027 — соответствующее ему безопасное простое число.",superTitle:"5. Суперпростое число",superText:"Суперпростым называется простое число, порядковый номер которого в упорядоченном списке простых чисел тоже является простым. Начало списка: 2 (1-е), 3 (2-е), 5 (3-е), 7 (4-е), 11 (5-е) … Число 2027 занимает 307-е место, а 307 тоже простое. Поэтому 2027 — суперпростое число.",pntTitle:"6. Теорема о простых числах",pntText:"Теорема о простых числах описывает распределение простых чисел среди натуральных чисел. Обозначим через π(x) количество простых чисел, не превосходящих x. Теорема утверждает, что при больших x это количество приблизительно равно x, делённому на натуральный логарифм x:",pntExplain:"Знак «~» означает, что отношение двух выражений стремится к 1 при неограниченном увеличении x. Натуральный логарифм ln(x) — это логарифм по основанию e, где e приблизительно равно 2,71828. Теорема не указывает точное положение каждого простого числа, а всё точнее оценивает, сколько простых чисел находится до заданной большой границы.",pntExample:"Например, среди чисел от 1 до 1 000 000 имеется 78 498 простых чисел. Приближение x / ln(x) даёт около 72 382. Это не точное значение, но относительная точность оценки повышается при увеличении x.",pntDensity:"Тот же результат можно понимать как правило о плотности: вблизи большого числа x примерно одно число из каждых ln(x) чисел является простым. Поскольку ln(x) растёт медленно, простые числа встречаются всё реже, но не исчезают. Типичный промежуток между соседними простыми числами также имеет порядок ln(x), хотя отдельные промежутки могут быть значительно меньше или больше.",pntHistory:"Теорема была независимо доказана в 1896 году Жаком Адамаром и Шарлем Жаном де ла Валле-Пуссеном. Это один из центральных результатов теории чисел.",meaningTitle:"7. Как это связано с 2027 годом",meaningText:"Четыре определения, относящиеся к 2027 году, описывают разные свойства: простоту самого числа; его пару с соседним простым числом 2029; простоту связанного числа 1013; и простоту его порядкового номера 307. Теорема о простых числах даёт более широкую картину: среди больших натуральных чисел простые встречаются всё реже, но никогда не заканчиваются."},
+lt:{theoryTitle:"Pirminiai skaičiai: pagrindinės sąvokos ir pagrindinė teorema",whatTitle:"1. Kas yra pirminis skaičius?",whatText:"Pirminis skaičius – natūralusis skaičius, didesnis už 1, turintis tik du teigiamus daliklius: 1 ir save patį. Pavyzdžiui, 2, 3, 5, 7 ir 11 yra pirminiai. Sudėtinis skaičius turi daugiau nei du teigiamus daliklius, pavyzdžiui, 12 = 2 × 2 × 3. Skaičius 1 nėra nei pirminis, nei sudėtinis. Skaičius 2 yra vienintelis lyginis pirminis skaičius; visi kiti pirminiai skaičiai yra nelyginiai.",arithTitle:"2. Pagrindinė aritmetikos teorema",arithText:"Kiekvieną natūralųjį skaičių, didesnį už 1, galima išreikšti pirminių skaičių sandauga. Toks išskaidymas yra vienintelis, neatsižvelgiant į dauginamųjų tvarką. Pavyzdžiui, 60 = 2² × 3 × 5. Todėl pirminiai skaičiai laikomi pagrindinėmis natūraliųjų skaičių sudedamosiomis dalimis.",twinTitle:"3. Pirminių skaičių dvyniai",twinText:"Pirminių skaičių dvyniai – dvi pirminių skaičių poros reikšmės, kurių skirtumas lygus 2. Pavyzdžiai: (3, 5), (11, 13) ir (2027, 2029). Šis terminas apibūdina porą, o ne atskirą skaičių.",safeTitle:"4. Saugusis pirminis skaičius",safeText:"Pirminis skaičius p vadinamas saugiuoju, jei (p − 1) / 2 taip pat yra pirminis. Skaičiui 2027 ši reikšmė yra 1013, kuris taip pat pirminis. Susijęs terminas „Sophie Germain pirminis skaičius“ reiškia skaičių q, kai ir q, ir 2q + 1 yra pirminiai. Taigi 1013 yra Sophie Germain pirminis skaičius, o 2027 – jį atitinkantis saugusis pirminis skaičius.",superTitle:"5. Superpirminis skaičius",superText:"Superpirminis skaičius – pirminis skaičius, kurio eilės numeris surikiuotame pirminių skaičių sąraše taip pat yra pirminis. Sąrašo pradžia: 2 (1-asis), 3 (2-asis), 5 (3-iasis), 7 (4-asis), 11 (5-asis) … 2027 yra 307-asis pirminis skaičius, o 307 taip pat pirminis. Todėl 2027 yra superpirminis skaičius.",pntTitle:"6. Pirminių skaičių teorema",pntText:"Pirminių skaičių teorema aprašo, kaip pirminiai skaičiai pasiskirstę tarp natūraliųjų skaičių. Tegul π(x) reiškia pirminių skaičių, ne didesnių už x, kiekį. Teorema teigia, kad esant dideliam x šis kiekis yra apytiksliai lygus x, padalytam iš natūrinio logaritmo ln(x):",pntExplain:"Ženklas „~“ reiškia, kad šių dviejų reiškinių santykis artėja prie 1, kai x neribotai didėja. Natūrinis logaritmas ln(x) yra logaritmas pagrindu e, kur e ≈ 2,71828. Teorema nenurodo tikslios kiekvieno pirminio skaičiaus vietos; ji vis tiksliau įvertina, kiek pirminių skaičių yra iki didelės ribos.",pntExample:"Pavyzdžiui, iki 1 000 000 yra 78 498 pirminiai skaičiai. Aproksimacija x / ln(x) duoda maždaug 72 382. Tai nėra tikslus skaičius, tačiau santykinis įverčio tikslumas didėja didėjant x.",pntDensity:"Tą patį rezultatą galima suprasti kaip tankio taisyklę: netoli didelio skaičiaus x maždaug vienas iš kiekvienų ln(x) sveikųjų skaičių yra pirminis. Kadangi ln(x) auga lėtai, pirminiai skaičiai pasitaiko vis rečiau, tačiau neišnyksta. Tipinis tarpas tarp gretimų pirminių skaičių taip pat yra ln(x) eilės, nors konkretūs tarpai gali būti gerokai mažesni arba didesni.",pntHistory:"Teoremą 1896 m. nepriklausomai įrodė Jacques’as Hadamard’as ir Charles’is-Jeanas de la Vallée Poussinas. Tai vienas svarbiausių skaičių teorijos rezultatų.",meaningTitle:"7. Ką tai reiškia 2027 metams?",meaningText:"Keturi 2027 metams taikomi pavadinimai nusako skirtingas savybes: paties skaičiaus pirminumą; jo porą su artimiausiu pirminiu skaičiumi 2029; susijusio skaičiaus 1013 pirminumą; ir tai, kad jo eilės numeris 307 taip pat pirminis. Pirminių skaičių teorema pateikia platesnį vaizdą: didėjant skaičiams pirminiai skaičiai pasitaiko rečiau, tačiau jų niekada nepritrūksta."},
+de:{theoryTitle:"Primzahlen: Grundbegriffe und der Primzahlsatz",whatTitle:"1. Was ist eine Primzahl?",whatText:"Eine Primzahl ist eine natürliche Zahl größer als 1, die genau zwei positive Teiler hat: 1 und sich selbst. Beispiele sind 2, 3, 5, 7 und 11. Eine zusammengesetzte Zahl hat mehr als zwei positive Teiler, zum Beispiel 12 = 2 × 2 × 3. Die Zahl 1 ist weder prim noch zusammengesetzt. Die 2 ist die einzige gerade Primzahl; alle anderen Primzahlen sind ungerade.",arithTitle:"2. Der Fundamentalsatz der Arithmetik",arithText:"Jede natürliche Zahl größer als 1 lässt sich als Produkt von Primzahlen darstellen. Diese Zerlegung ist bis auf die Reihenfolge der Faktoren eindeutig. Beispiel: 60 = 2² × 3 × 5. Deshalb gelten Primzahlen als grundlegende Bausteine der natürlichen Zahlen.",twinTitle:"3. Primzahlzwillinge",twinText:"Primzahlzwillinge sind zwei Primzahlen, deren Abstand genau 2 beträgt. Beispiele sind (3, 5), (11, 13) und (2027, 2029). Der Begriff bezeichnet ein Zahlenpaar, nicht eine besondere Art einzelner Zahl.",safeTitle:"4. Sichere Primzahl",safeText:"Eine Primzahl p heißt sichere Primzahl, wenn auch (p − 1) / 2 prim ist. Für 2027 ist dieser Wert 1013 und ebenfalls prim. Eine Sophie-Germain-Primzahl q ist eine Primzahl, für die auch 2q + 1 prim ist. Daher ist 1013 eine Sophie-Germain-Primzahl und 2027 die zugehörige sichere Primzahl.",superTitle:"5. Superprimzahl",superText:"Eine Superprimzahl ist eine Primzahl, deren Rang in der geordneten Liste der Primzahlen selbst prim ist. Der Anfang der Liste lautet: 2 (1.), 3 (2.), 5 (3.), 7 (4.), 11 (5.) … 2027 ist die 307. Primzahl, und 307 ist ebenfalls prim. Daher ist 2027 eine Superprimzahl.",pntTitle:"6. Der Primzahlsatz",pntText:"Der Primzahlsatz beschreibt die Verteilung der Primzahlen unter den natürlichen Zahlen. π(x) bezeichnet die Anzahl der Primzahlen, die höchstens x sind. Für große x ist diese Anzahl ungefähr x geteilt durch den natürlichen Logarithmus von x:",pntExplain:"Das Zeichen „~“ bedeutet, dass das Verhältnis der beiden Ausdrücke gegen 1 strebt, wenn x unbegrenzt wächst. Der natürliche Logarithmus ln(x) ist der Logarithmus zur Basis e, wobei e ungefähr 2,71828 beträgt. Der Satz nennt nicht die genaue Position jeder Primzahl, sondern schätzt immer genauer, wie viele Primzahlen bis zu einer großen Grenze vorkommen.",pntExample:"Bis 1.000.000 gibt es beispielsweise 78.498 Primzahlen. Die Näherung x / ln(x) ergibt etwa 72.382. Sie ist nicht exakt, wird relativ gesehen aber mit wachsendem x genauer.",pntDensity:"Dasselbe Ergebnis lässt sich als Dichte-Regel verstehen: In der Nähe einer großen Zahl x ist ungefähr jede ln(x)-te ganze Zahl prim. Da ln(x) langsam wächst, treten Primzahlen immer seltener auf, verschwinden aber nicht. Auch der typische Abstand zwischen benachbarten Primzahlen liegt in der Größenordnung von ln(x), obwohl einzelne Abstände deutlich kleiner oder größer sein können.",pntHistory:"Der Satz wurde 1896 unabhängig von Jacques Hadamard und Charles-Jean de la Vallée Poussin bewiesen. Er gehört zu den zentralen Ergebnissen der Zahlentheorie.",meaningTitle:"7. Bedeutung für das Jahr 2027",meaningText:"Die vier Bezeichnungen für 2027 beschreiben verschiedene Eigenschaften: die Primzahleigenschaft der Zahl selbst; das Primzahlzwillingspaar mit 2029; die Primzahleigenschaft von 1013; und den ebenfalls primen Rang 307. Der Primzahlsatz liefert den größeren Zusammenhang: Primzahlen werden unter größeren Zahlen seltener, aber es gibt unendlich viele."},
+fr:{theoryTitle:"Nombres premiers : notions fondamentales et théorème",whatTitle:"1. Qu’est-ce qu’un nombre premier ?",whatText:"Un nombre premier est un entier naturel supérieur à 1 qui possède exactement deux diviseurs positifs : 1 et lui-même. Par exemple, 2, 3, 5, 7 et 11 sont premiers. Un nombre composé possède plus de deux diviseurs positifs, par exemple 12 = 2 × 2 × 3. Le nombre 1 n’est ni premier ni composé. 2 est le seul nombre premier pair ; tous les autres sont impairs.",arithTitle:"2. Théorème fondamental de l’arithmétique",arithText:"Tout entier naturel supérieur à 1 peut s’écrire comme un produit de nombres premiers, et cette décomposition est unique à l’ordre des facteurs près. Par exemple, 60 = 2² × 3 × 5. Les nombres premiers sont ainsi les briques fondamentales des entiers naturels.",twinTitle:"3. Nombres premiers jumeaux",twinText:"Les nombres premiers jumeaux sont deux nombres premiers dont la différence est exactement 2. Exemples : (3, 5), (11, 13) et (2027, 2029). Le terme désigne une paire, et non une catégorie de nombre isolé.",safeTitle:"4. Nombre premier sûr",safeText:"Un nombre premier p est dit sûr lorsque (p − 1) / 2 est également premier. Pour 2027, cette valeur est 1013, qui est premier. Le terme associé « nombre premier de Sophie Germain » désigne un nombre premier q tel que 2q + 1 soit aussi premier. Ainsi, 1013 est un nombre premier de Sophie Germain et 2027 est le nombre premier sûr correspondant.",superTitle:"5. Nombre superpremier",superText:"Un nombre superpremier est un nombre premier dont le rang dans la liste ordonnée des nombres premiers est lui-même premier. La liste commence par 2 (1er), 3 (2e), 5 (3e), 7 (4e), 11 (5e)… 2027 est le 307e nombre premier et 307 est lui aussi premier. Donc 2027 est superpremier.",pntTitle:"6. Le théorème des nombres premiers",pntText:"Le théorème des nombres premiers décrit la répartition des nombres premiers parmi les entiers naturels. π(x) désigne le nombre de nombres premiers inférieurs ou égaux à x. Pour un grand x, ce nombre est approximativement égal à x divisé par le logarithme naturel de x :",pntExplain:"Le symbole « ~ » signifie que le rapport des deux expressions tend vers 1 lorsque x augmente sans limite. Le logarithme naturel ln(x) est le logarithme de base e, avec e ≈ 2,71828. Le théorème ne donne pas la position exacte de chaque nombre premier ; il estime de mieux en mieux combien il y en a jusqu’à une grande borne.",pntExample:"Jusqu’à 1 000 000, on compte 78 498 nombres premiers. L’approximation x / ln(x) donne environ 72 382. Elle n’est pas exacte, mais sa précision relative s’améliore lorsque x augmente.",pntDensity:"On peut aussi interpréter ce résultat comme une règle de densité : près d’un grand nombre x, environ un entier sur ln(x) est premier. Comme ln(x) augmente lentement, les nombres premiers deviennent moins fréquents, mais ne disparaissent pas. L’écart typique entre deux nombres premiers voisins est également de l’ordre de ln(x), même si certains écarts peuvent être beaucoup plus petits ou plus grands.",pntHistory:"Le théorème a été démontré indépendamment en 1896 par Jacques Hadamard et Charles-Jean de la Vallée Poussin. C’est un résultat central de la théorie des nombres.",meaningTitle:"7. Le lien avec 2027",meaningText:"Les quatre appellations associées à 2027 décrivent des propriétés distinctes : le nombre lui-même est premier ; il forme une paire avec 2029 ; le nombre associé 1013 est premier ; et son rang 307 est premier. Le théorème des nombres premiers donne le contexte général : les nombres premiers deviennent plus rares parmi les grands entiers, mais ils sont en nombre infini."},
+pl:{theoryTitle:"Liczby pierwsze: podstawowe pojęcia i główne twierdzenie",whatTitle:"1. Czym jest liczba pierwsza?",whatText:"Liczba pierwsza to liczba naturalna większa od 1, która ma dokładnie dwa dodatnie dzielniki: 1 i samą siebie. Przykłady to 2, 3, 5, 7 i 11. Liczba złożona ma więcej niż dwa dodatnie dzielniki, np. 12 = 2 × 2 × 3. Liczba 1 nie jest ani pierwsza, ani złożona. 2 jest jedyną parzystą liczbą pierwszą; wszystkie pozostałe są nieparzyste.",arithTitle:"2. Podstawowe twierdzenie arytmetyki",arithText:"Każdą liczbę naturalną większą od 1 można przedstawić jako iloczyn liczb pierwszych. Rozkład ten jest jednoznaczny z dokładnością do kolejności czynników. Na przykład 60 = 2² × 3 × 5. Dlatego liczby pierwsze nazywa się podstawowymi składnikami liczb naturalnych.",twinTitle:"3. Bliźniacze liczby pierwsze",twinText:"Bliźniacze liczby pierwsze to dwie liczby pierwsze, których różnica wynosi dokładnie 2. Przykłady: (3, 5), (11, 13) i (2027, 2029). Termin oznacza parę, a nie szczególny rodzaj pojedynczej liczby.",safeTitle:"4. Bezpieczna liczba pierwsza",safeText:"Liczba pierwsza p jest bezpieczna, jeśli (p − 1) / 2 również jest liczbą pierwszą. Dla 2027 wartość ta wynosi 1013 i jest pierwsza. Powiązany termin „liczba pierwsza Sophie Germain” oznacza liczbę pierwszą q, dla której 2q + 1 również jest pierwsza. Zatem 1013 jest liczbą pierwszą Sophie Germain, a 2027 odpowiadającą jej bezpieczną liczbą pierwszą.",superTitle:"5. Liczba superpierwsza",superText:"Liczba superpierwsza to liczba pierwsza, której pozycja w uporządkowanym ciągu liczb pierwszych sama jest liczbą pierwszą. Początek ciągu: 2 (1.), 3 (2.), 5 (3.), 7 (4.), 11 (5.)… 2027 jest 307. liczbą pierwszą, a 307 również jest pierwsza. Dlatego 2027 jest superpierwsza.",pntTitle:"6. Twierdzenie o liczbach pierwszych",pntText:"Twierdzenie o liczbach pierwszych opisuje rozmieszczenie liczb pierwszych wśród liczb naturalnych. π(x) oznacza liczbę liczb pierwszych nie większych niż x. Dla dużego x liczba ta jest w przybliżeniu równa x podzielonemu przez logarytm naturalny x:",pntExplain:"Symbol „~” oznacza, że stosunek obu wyrażeń dąży do 1, gdy x rośnie bez ograniczeń. Logarytm naturalny ln(x) jest logarytmem o podstawie e, gdzie e ≈ 2,71828. Twierdzenie nie wskazuje dokładnego położenia każdej liczby pierwszej, lecz coraz dokładniej szacuje, ile ich występuje do dużej granicy.",pntExample:"Do 1 000 000 występuje 78 498 liczb pierwszych. Przybliżenie x / ln(x) daje około 72 382. Nie jest to wynik dokładny, ale jego względna dokładność rośnie wraz z x.",pntDensity:"Ten sam wynik można odczytać jako regułę gęstości: w pobliżu dużej liczby x mniej więcej jedna na każde ln(x) liczb całkowitych jest pierwsza. Ponieważ ln(x) rośnie powoli, liczby pierwsze występują coraz rzadziej, ale nie znikają. Typowa odległość między sąsiednimi liczbami pierwszymi jest również rzędu ln(x), choć poszczególne odstępy mogą być znacznie mniejsze lub większe.",pntHistory:"Twierdzenie zostało niezależnie udowodnione w 1896 roku przez Jacques’a Hadamarda i Charles’a-Jeana de la Vallée Poussina. To jeden z najważniejszych wyników teorii liczb.",meaningTitle:"7. Znaczenie dla roku 2027",meaningText:"Cztery określenia dotyczące 2027 opisują różne cechy: pierwszość samej liczby; parę z liczbą pierwszą 2029; pierwszość liczby 1013; oraz pierwszość jej miejsca w szeregu, czyli 307. Twierdzenie o liczbach pierwszych pokazuje szerszy obraz: liczby pierwsze występują coraz rzadziej wśród większych liczb, ale jest ich nieskończenie wiele."},
+es:{theoryTitle:"Números primos: conceptos básicos y el gran teorema",whatTitle:"1. ¿Qué es un número primo?",whatText:"Un número primo es un número natural mayor que 1 que tiene exactamente dos divisores positivos: 1 y él mismo. Por ejemplo, 2, 3, 5, 7 y 11 son primos. Un número compuesto tiene más de dos divisores positivos; por ejemplo, 12 = 2 × 2 × 3. El número 1 no es primo ni compuesto. El 2 es el único número primo par; todos los demás son impares.",arithTitle:"2. Teorema fundamental de la aritmética",arithText:"Todo número natural mayor que 1 puede expresarse como producto de números primos, y esa descomposición es única salvo el orden de los factores. Por ejemplo, 60 = 2² × 3 × 5. Por eso los primos se consideran los elementos fundamentales de los números naturales.",twinTitle:"3. Números primos gemelos",twinText:"Los primos gemelos son dos números primos cuya diferencia es exactamente 2. Ejemplos: (3, 5), (11, 13) y (2027, 2029). El término describe una pareja, no una clase especial de número individual.",safeTitle:"4. Número primo seguro",safeText:"Un número primo p se llama seguro si (p − 1) / 2 también es primo. Para 2027, ese valor es 1013, que también es primo. El término relacionado «primo de Sophie Germain» describe un primo q para el que 2q + 1 también es primo. Por tanto, 1013 es un primo de Sophie Germain y 2027 es su primo seguro asociado.",superTitle:"5. Número superprimo",superText:"Un superprimo es un número primo cuya posición en la lista ordenada de primos también es un número primo. La lista comienza: 2 (1.º), 3 (2.º), 5 (3.º), 7 (4.º), 11 (5.º)… 2027 es el primo número 307 y 307 también es primo. Por eso 2027 es superprimo.",pntTitle:"6. Teorema de los números primos",pntText:"El teorema de los números primos describe cómo se distribuyen los primos entre los números naturales. π(x) representa la cantidad de primos menores o iguales que x. Para valores grandes de x, esta cantidad es aproximadamente x dividido por el logaritmo natural de x:",pntExplain:"El símbolo «~» significa que la razón entre las dos expresiones tiende a 1 cuando x crece sin límite. El logaritmo natural ln(x) es el logaritmo en base e, donde e ≈ 2,71828. El teorema no indica la posición exacta de cada primo; estima con precisión creciente cuántos hay hasta un límite grande.",pntExample:"Hasta 1 000 000 hay 78 498 números primos. La aproximación x / ln(x) da unos 72 382. No es exacta, pero su precisión relativa mejora cuando x aumenta.",pntDensity:"El mismo resultado puede interpretarse como una regla de densidad: cerca de un número grande x, aproximadamente uno de cada ln(x) enteros es primo. Como ln(x) crece lentamente, los números primos aparecen cada vez con menos frecuencia, pero no desaparecen. La distancia típica entre primos consecutivos también es del orden de ln(x), aunque algunas distancias pueden ser mucho menores o mayores.",pntHistory:"El teorema fue demostrado independientemente en 1896 por Jacques Hadamard y Charles-Jean de la Vallée Poussin. Es uno de los resultados centrales de la teoría de números.",meaningTitle:"7. Qué significa esto para 2027",meaningText:"Las cuatro denominaciones de 2027 describen propiedades distintas: que el propio número es primo; que forma pareja con 2029; que 1013 también es primo; y que su posición, 307, es prima. El teorema de los números primos aporta el contexto general: los primos son menos frecuentes entre números grandes, pero nunca se terminan."},
+kk:{theoryTitle:"Жай сандар: негізгі ұғымдар және басты теорема",whatTitle:"1. Жай сан дегеніміз не?",whatText:"Жай сан — 1-ден үлкен және дәл екі оң бөлгіші бар натурал сан: 1 және санның өзі. Мысалы, 2, 3, 5, 7 және 11 — жай сандар. Құрама санның екіден көп оң бөлгіші болады: мысалы, 12 = 2 × 2 × 3. 1 саны жай да, құрама да емес. 2 — жалғыз жұп жай сан; қалған жай сандардың бәрі тақ.",arithTitle:"2. Арифметиканың негізгі теоремасы",arithText:"1-ден үлкен әрбір натурал санды жай сандардың көбейтіндісі түрінде жазуға болады. Көбейткіштердің ретін есептемегенде, мұндай жіктеу бірегей. Мысалы, 60 = 2² × 3 × 5. Сондықтан жай сандар натурал сандардың негізгі құраушы элементтері деп аталады.",twinTitle:"3. Егіз жай сандар",twinText:"Егіз жай сандар — айырмасы дәл 2 болатын екі жай сан. Мысалдар: (3, 5), (11, 13) және (2027, 2029). Бұл атау жеке санның түрін емес, сандар жұбын білдіреді.",safeTitle:"4. Қауіпсіз жай сан",safeText:"Егер (p − 1) / 2 саны да жай болса, p жай саны қауіпсіз жай сан деп аталады. 2027 үшін бұл мән 1013, ол да жай сан. «Софи Жермен жай саны» деген ұғым q саны мен 2q + 1 санының екеуі де жай болған жағдайды білдіреді. Демек, 1013 — Софи Жермен жай саны, ал 2027 — оған сәйкес қауіпсіз жай сан.",superTitle:"5. Супержай сан",superText:"Супержай сан — реттелген жай сандар тізіміндегі реттік орны да жай сан болатын жай сан. Тізбектің басы: 2 (1-ші), 3 (2-ші), 5 (3-ші), 7 (4-ші), 11 (5-ші)… 2027 — 307-ші жай сан, ал 307 де жай сан. Сондықтан 2027 — супержай сан.",pntTitle:"6. Жай сандар теоремасы",pntText:"Жай сандар теоремасы жай сандардың натурал сандар арасында қалай таралатынын сипаттайды. π(x) — x-тен аспайтын жай сандардың саны. Үлкен x үшін бұл сан жуықтап x-ті x-тің натурал логарифміне бөлгенге тең:",pntExplain:"«~» белгісі x шексіз өскенде екі өрнектің қатынасы 1-ге ұмтылатынын білдіреді. ln(x) натурал логарифмі e негізіне ие, мұнда e шамамен 2,71828. Теорема әрбір жай санның нақты орнын көрсетпейді; үлкен шекке дейін қанша жай сан бар екенін барған сайын дәлірек бағалайды.",pntExample:"Мысалы, 1 000 000-ға дейін 78 498 жай сан бар. x / ln(x) жуықтауы шамамен 72 382 береді. Бұл дәл сан емес, бірақ x өскен сайын салыстырмалы дәлдігі артады.",pntDensity:"Бұл нәтижені сандардың тығыздығы туралы ереже ретінде де түсінуге болады: үлкен x санының маңында әрбір ln(x) бүтін санның шамамен біреуі жай сан болады. ln(x) баяу өсетіндіктен, жай сандар сирегірек кездеседі, бірақ жойылып кетпейді. Көршілес жай сандар арасындағы әдеттегі аралық та ln(x) шамасында болады, алайда жекелеген аралықтар әлдеқайда кіші немесе үлкен болуы мүмкін.",pntHistory:"Теореманы 1896 жылы Жак Адамар мен Шарль-Жан де ла Валле-Пуссен бір-бірінен тәуелсіз дәлелдеді. Бұл — сандар теориясының негізгі нәтижелерінің бірі.",meaningTitle:"7. Мұның 2027 жылға қатысы",meaningText:"2027 санына қатысты төрт атау әртүрлі қасиеттерді білдіреді: санның өзінің жай болуы; 2029 санымен егіз жай жұп құрауы; 1013 санының жай болуы; және реттік нөмірі 307-нің де жай болуы. Жай сандар теоремасы жалпы көріністі береді: үлкен сандар арасында жай сандар сирегірек кездеседі, бірақ олардың саны шексіз."}
+};
+
+function setLanguage(lang){
+ const t=translations[lang]||translations.en;
+ const dt=digitTranslations[lang]||digitTranslations.en;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.getAttribute("data-t");
+  if(t[key]!==undefined) el.textContent=t[key];
+ });
+ document.querySelectorAll("[data-d]").forEach(el=>{const key=el.getAttribute("data-d");if(dt[key]!==undefined)el.textContent=dt[key];});
+ const xt=theoryTranslations[lang]||theoryTranslations.en;
+ document.querySelectorAll("[data-x]").forEach(el=>{const key=el.getAttribute("data-x");if(xt[key]!==undefined)el.textContent=xt[key];});
+ document.querySelectorAll(".lang").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+}
+document.querySelectorAll(".lang").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+setLanguage("en");
+</script>
+</body>
+</html>
