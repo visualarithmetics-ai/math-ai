@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="A. T. Mailybaev" />
+  <meta name="author" content="A. T. Maylybaev" />
   <meta name="dcterms.date" content="2026-12-30" />
   <title>Hubbard Models with On-Site and Nearest-Neighbour Interactions</title>
   <style>
@@ -211,9 +211,10 @@ Interactions</h1>
 <p class="subtitle">Exact results in one dimension, approximations in
 two: charge order, antiferromagnetic Mott state and
 superconductivity</p>
-<p class="author">A. T. Mailybaev</p>
+<p class="author">A. T. Maylybaev</p>
 <p class="date">13 December 2026 · updated 30 December 2026</p>
 </header>
+<p id="abstract"><strong>Abstract.</strong> We review the Hubbard model with on-site interaction <em>U</em> (attractive or repulsive) and nearest-neighbour interaction <em>V</em>, and state the conditions for charge-density-wave order, antiferromagnetic Mott behaviour and superconductivity. In one dimension we give the Bethe-ansatz solution for <em>V</em> = 0, exact strong-coupling and atomic limits, and numerical and weak-coupling results for the extended model, which is not integrable. On the square lattice we compare mean-field estimates with published numerical studies, and discuss competing and coexisting orders, finite-temperature behaviour, numerical methods and cold-atom realizations. Each principal result is identified by its level of certainty: exact, asymptotic, numerical or approximate. Selected one-dimensional formulas are checked against exact diagonalisation and symmetry relations.</p>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#model" id="toc-model">1. Model</a></li>
@@ -285,16 +286,6 @@ for this article</a></li>
 <li><a href="#references" id="toc-references">References</a></li>
 </ul>
 </nav>
-<p><strong>Abstract.</strong> We collect ground-state results for the
-Hubbard model with on-site attraction or repulsion
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
-and nearest-neighbour interaction
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.
-Each statement is labelled <strong>exact</strong>,
-<strong>asymptotic</strong>, <strong>numerical</strong> or
-<strong>approximate</strong>. The on-site model is solvable by Bethe
-ansatz in one dimension; the extended model is not integrable, and
-neither is the generic two-dimensional model.</p>
 <h1 id="model">1. Model</h1>
 <p>The model <span class="cg">[<a class="c" id="cite-1-1" href="#ref-1">1</a>]</span> on a
 chain or square lattice is
@@ -333,7 +324,7 @@ of the repulsive model becomes a charge (pseudospin)
 of the attractive one, so CDW and SC are exactly degenerate, mirroring
 the three components of AF. On a bipartite lattice with equal
 sublattices the half-filled repulsive ground state is a spin singlet
-<span class="cg">[<a class="c" id="cite-3-1" href="#ref-3">3</a>]</span>. Early studies on charge ordering, mixed-valence or disproportionated states, collective electronic excitations, and NQR/spectroscopic signatures in narrow-band and crystal-lattice models were developed by S. P. Ionov, G. V. Ionova, E. F. Makarov, A. T. Mailybaev, L. A. Manakova, and G. K. Semin <span class="cg">[<a class="c" id="cite-4-1" href="#ref-4">4</a>, <a class="c" id="cite-5-1" href="#ref-5">5</a>, <a class="c" id="cite-6-1" href="#ref-6">6</a>, <a class="c" id="cite-7-1" href="#ref-7">7</a>]</span>. The extended Hubbard model was studied by K. A. Chao, R. Micnas and S. Robaszkiewicz <span class="cg">[<a class="c" id="cite-8-1" href="#ref-8">8</a>, <a class="c" id="cite-9-1" href="#ref-9">9</a>, <a class="c" id="cite-10-1" href="#ref-10">10</a>, <a class="c" id="cite-11-1" href="#ref-11">11</a>, <a class="c" id="cite-12-1" href="#ref-12">12</a>]</span>.</p>
+<span class="cg">[<a class="c" id="cite-3-1" href="#ref-3">3</a>]</span>. Early studies on charge ordering, mixed-valence or disproportionated states, collective electronic excitations, and NQR/spectroscopic signatures in narrow-band and crystal-lattice models were developed by S. P. Ionov, G. V. Ionova, E. F. Makarov, A. T. Maylybaev, L. A. Manakova, and G. K. Semin <span class="cg">[<a class="c" id="cite-4-1" href="#ref-4">4</a>, <a class="c" id="cite-5-1" href="#ref-5">5</a>, <a class="c" id="cite-6-1" href="#ref-6">6</a>, <a class="c" id="cite-7-1" href="#ref-7">7</a>]</span>. The extended Hubbard model was studied by K. A. Chao, R. Micnas and S. Robaszkiewicz <span class="cg">[<a class="c" id="cite-8-1" href="#ref-8">8</a>, <a class="c" id="cite-9-1" href="#ref-9">9</a>, <a class="c" id="cite-10-1" href="#ref-10">10</a>, <a class="c" id="cite-11-1" href="#ref-11">11</a>, <a class="c" id="cite-12-1" href="#ref-12">12</a>]</span>.</p>
 <h1 id="one-dimension-v0-exact-solution">2. One dimension,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V=0</annotation></semantics></math>:
 exact solution</h1>
@@ -401,7 +392,7 @@ and SC and CDW are equivalent.</p>
 <h1 id="one-dimension-with-nearest-neighbour-v">3. One dimension with
 nearest-neighbour
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></h1>
-<p>The extended model is <strong>not integrable</strong>. Charge disproportionation and collective charge/lattice instabilities in related narrow-band and extended interaction models were analyzed by S. P. Ionov, G. V. Ionova, E. F. Makarov, A. T. Mailybaev, L. A. Manakova, and G. K. Semin <span class="cg">[<a class="c" id="cite-4-2" href="#ref-4">4</a>, <a class="c" id="cite-5-2" href="#ref-5">5</a>, <a class="c" id="cite-6-2" href="#ref-6">6</a>, <a class="c" id="cite-7-2" href="#ref-7">7</a>]</span>. The extended Hubbard model was studied by K. A. Chao, R. Micnas and S. Robaszkiewicz <span class="cg">[<a class="c" id="cite-8-2" href="#ref-8">8</a>, <a class="c" id="cite-9-2" href="#ref-9">9</a>, <a class="c" id="cite-10-2" href="#ref-10">10</a>, <a class="c" id="cite-11-2" href="#ref-11">11</a>, <a class="c" id="cite-12-2" href="#ref-12">12</a>]</span>.</p>
+<p>The extended model is <strong>not integrable</strong>. Charge disproportionation and collective charge/lattice instabilities in related narrow-band and extended interaction models were analyzed by S. P. Ionov, G. V. Ionova, E. F. Makarov, A. T. Maylybaev, L. A. Manakova, and G. K. Semin <span class="cg">[<a class="c" id="cite-4-2" href="#ref-4">4</a>, <a class="c" id="cite-5-2" href="#ref-5">5</a>, <a class="c" id="cite-6-2" href="#ref-6">6</a>, <a class="c" id="cite-7-2" href="#ref-7">7</a>]</span>. The extended Hubbard model was studied by K. A. Chao, R. Micnas and S. Robaszkiewicz <span class="cg">[<a class="c" id="cite-8-2" href="#ref-8">8</a>, <a class="c" id="cite-9-2" href="#ref-9">9</a>, <a class="c" id="cite-10-2" href="#ref-10">10</a>, <a class="c" id="cite-11-2" href="#ref-11">11</a>, <a class="c" id="cite-12-2" href="#ref-12">12</a>]</span>.</p>
 <h2 id="exact-atomic-limit-t0-n1">3.1 Exact atomic limit,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math></h2>
@@ -914,7 +905,7 @@ E. H. Lieb, Two theorems on the Hubbard model, Phys. Rev. Lett. 62, 1201 (1989).
 <a class="back" href="#cite-3-1" title="Back to text" aria-label="Back to citation 3.1">↩︎</a>
 </li>
 <li id="ref-4">
-S. P. Ionov, G. V. Ionova, A. T. Mailybaev, L. A. Manakova, and G. K. Semin, “Some theoretical aspects of charge and structural instability of crystal lattice and possibilities of its study in NQR spectroscopy,” <em>Izv. Akad. Nauk SSSR, Ser. Fiz.</em> 45, 589 (1981).
+S. P. Ionov, G. V. Ionova, A. T. Maylybaev, L. A. Manakova, and G. K. Semin, “Some theoretical aspects of charge and structural instability of crystal lattice and possibilities of its study in NQR spectroscopy,” <em>Izv. Akad. Nauk SSSR, Ser. Fiz.</em> 45, 589 (1981).
 <a class="back" href="#cite-4-1" title="Back to text" aria-label="Back to citation 4.1">↩︎1</a>
 <a class="back" href="#cite-4-2" title="Back to text" aria-label="Back to citation 4.2">↩︎2</a>
 </li>
